@@ -603,3 +603,11 @@
 # SABER common errors → merged into registration guide
 /blog/saber-common-errors.html                    /blog/saber-registration-guide                301
 /blog/saber-common-errors                         /blog/saber-registration-guide                301
+
+# Legacy product tree and home alias left over from earlier builds
+/products/engineering                             /products/                                    301
+/products/engineering/                            /products/                                    301
+/products/engineering/index.html                  /products/                                    301
+/products/engineering/*                           /products/                                    301
+/home                                             /                                             301
+/home.html                                        /                                             301
