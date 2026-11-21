@@ -1559,6 +1559,47 @@ body#yakeen-page .wv-cross .btn--outline:hover {
   color: var(--color-text-tertiary);
 }
 
+/* ============================================================
+   37. REFERENCE CONFIGURATION CARDS (downlight page)
+   2-up photo cards so each verified configuration carries its
+   own visual, not just a parameter row.
+   ============================================================ */
+
+.reference-config-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-auto-rows: 1fr;
+  gap: 20px;
+  margin-top: 48px;
+}
+
+.reference-config-grid .pf-card-cta {
+  margin: auto 28px 30px;
+}
+
+/* Four-column spec tables need room; scroll them instead of crushing the text */
+@media (max-width: 760px) {
+  .beam-table {
+    min-width: 640px;
+  }
+}
+
+/* The global heading reset (body#yakeen-page h3) outranks .pf-card--photo h3,
+   which left photo-card titles sitting flush on the image edge. */
+#yakeen-page .pf-card--photo h3 {
+  margin: 26px 28px 10px;
+}
+
+@media (max-width: 600px) {
+  #yakeen-page .pf-card--photo h3 {
+    margin: 22px 22px 10px;
+  }
+}
+
+@media (max-width: 900px) {
+  .reference-config-grid { grid-template-columns: 1fr; }
+}
+
 .platform-anchor {
   margin-top: 48px;
   padding: 22px 26px;

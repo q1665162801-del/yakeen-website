@@ -86,6 +86,7 @@ const JS_BUNDLES = [
 const ROOT_FILES = [
   'robots.txt',
   'llms.txt',
+  'ai.txt',
   '_headers',
   '_redirects',
   'favicon.svg',

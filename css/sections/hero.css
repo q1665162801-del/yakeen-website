@@ -827,13 +827,3 @@ body#yakeen-page .page-hero .hero-stats-row .hero-stat-divider {
   z-index: var(--z-raised);
   max-width: 680px;
 }
-
-.hero-visual {
-  position: absolute;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 45%;
-  height: 80%;
-  z-index: var(--z-raised);
-}

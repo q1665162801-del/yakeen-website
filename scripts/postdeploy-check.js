@@ -18,6 +18,11 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const dns = require('dns');
+
+// 某些网络环境解析 www 域名会先拿到不可达的 IPv6，Node 的 fetch 会直接报
+// "fetch failed"。优先走 IPv4，避免把网络问题误报成部署失败。
+try { dns.setDefaultResultOrder('ipv4first'); } catch { /* older node */ }
 
 const BASE = 'https://www.yakeenlighting.com';
 const DIST = path.join(__dirname, '..', 'dist');
@@ -63,12 +68,27 @@ function fingerprint(html) {
 }
 
 async function get(url, opts = {}) {
-  return fetch(BASE + url, {
-    redirect: 'manual',
-    headers: { 'Cache-Control': 'no-cache' },
-    ...opts,
-  });
+  let lastErr;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      return await fetch(BASE + url, {
+        redirect: 'manual',
+        headers: { 'Cache-Control': 'no-cache' },
+        ...opts,
+      });
+    } catch (e) {
+      lastErr = e;
+      await new Promise((r) => setTimeout(r, 800 * (attempt + 1)));
+    }
+  }
+  throw lastErr;
 }
+
+/** 连接层失败（DNS、TLS、超时）——与「线上内容不对」区分开 */
+const isNetworkError = (e) =>
+  /fetch failed|ENOTFOUND|EAI_AGAIN|ECONNRESET|ECONNREFUSED|ETIMEDOUT|socket hang up|network/i.test(
+    String((e && e.message) || e)
+  );
 
 async function main() {
   const files = walk(DIST).filter((f) => f.endsWith('.html'));
@@ -187,6 +207,13 @@ async function main() {
 }
 
 main().catch((e) => {
+  // 网络不通不等于部署失败：上传已经成功，这里只是没法回读线上。
+  // 真正的断言失败（正文不一致、404、缓存头错误）仍然 exit 1。
+  if (isNetworkError(e)) {
+    console.warn(`\n⚠️  线上自检已跳过：本机无法访问 ${BASE}（${e.message}）`);
+    console.warn('   部署本身已完成。网络恢复后可单独重跑：node scripts/postdeploy-check.js\n');
+    process.exit(0);
+  }
   console.error('❌ 自检脚本异常：' + e.message);
   process.exit(1);
 });

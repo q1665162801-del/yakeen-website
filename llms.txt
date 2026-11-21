@@ -81,13 +81,25 @@ Every item below is engineered to the project drawing. Feasibility, tooling and 
 - Supermarket and high-bay lighting
 - Hotel guestroom and corridor lighting
 
+## Reference configurations (typical engineering starting points)
+
+Each entry is a starting point we have engineered before. Final wattage, optics, finish and control follow the project drawing, not this list.
+
+- Downlights: deep anti-glare (UGR<19, 5–40 W), adjustable (0–30° tilt), ultra-thin trimless, deep-recess baffle
+- Track and spotlights: 3-phase 230 V, 48 V magnetic, pendant, recessed trimless
+- Linear lighting: recessed, surface, cove, curved runs, seamless jointing
+- Wall and step: up/down, step and stair nosing, IP44 bathroom, asymmetric wall washer
+- Surface ceiling: cylinder, drum, bulkhead, suspended ring
+- Outdoor and landscape: facade floodlight, in-ground uplight, IP68 pool, wall washer
+- Chandeliers: crystal, linear, mashrabiya-pattern, sculptural
+
 ## Materials, finishes and environment
 
 - Materials: aluminium, steel, stainless steel (including 316 marine grade), brass, bronze, copper, glass, acrylic, stone, wood and composite.
 - Finishes: anodised, powder-coated to any RAL, PVD and electroplated, brushed, polished, patinated and hand-antiqued.
 - Ingress protection: specified per project, from IP20 indoor to IP68 submersible.
 - Impact and corrosion: IK rating and coastal corrosion class specified per project.
-- Optics: beam angles from narrow spot to wide flood, lenses and reflectors selected per application; CRI up to 98; colour temperature and tunable white per project.
+- Optics: beam angles from narrow spot to wide flood, lenses and reflectors selected per application; CRI 90 standard, CRI 97 on request (R9 ≥ 90); colour temperature and tunable white per project.
 - Control: on/off, TRIAC, 0-10V, DALI and DMX specified per project.
 - Size: dimensions follow the drawing. Span, weight and suspension loads on large decorative pieces are load-calculated and require structural anchor details.
 
@@ -113,6 +125,13 @@ The information in this file is the current, authoritative description of Yakeen
 
 - [Home](https://www.yakeenlighting.com/): overview of the supply model and engineering approach
 - [Products](https://www.yakeenlighting.com/products/): the full family index — indoor, outdoor, decorative and commercial
+- [Downlights](https://www.yakeenlighting.com/products/downlights/): recessed, adjustable and trimless downlights
+- [Track and Spotlights](https://www.yakeenlighting.com/products/track-spotlights/): 3-phase and 48 V magnetic track
+- [Linear Lighting](https://www.yakeenlighting.com/products/linear-lighting/): recessed, suspended, surface and cove runs
+- [Wall and Step](https://www.yakeenlighting.com/products/wall-step/): wall washers, up/down and step lights
+- [Surface Ceiling](https://www.yakeenlighting.com/products/surface-ceiling/): cylinders, drums, bulkheads and suspended
+- [Outdoor and Landscape](https://www.yakeenlighting.com/products/outdoor-landscape/): facade, in-ground, pool and landscape
+- [Custom Chandeliers](https://www.yakeenlighting.com/products/custom-chandeliers/): bespoke decorative and feature pieces
 - [Custom Lighting](https://www.yakeenlighting.com/custom-lighting): bespoke fixture engineering, from drawing to production QC
 - [Lighting Design](https://www.yakeenlighting.com/lighting-design): engineering and design support for specifiers
 - [Testing & Quality](https://www.yakeenlighting.com/testing-quality): inspection gates, testing and documentation
