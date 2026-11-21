@@ -71,10 +71,9 @@ Allow: /
 User-agent: Meta-ExternalAgent
 Allow: /
 
-# Bytespider = ByteDance AI
+# Bytespider = ByteDance AI — blocked: high-volume crawl, no referral value for GCC B2B
 User-agent: Bytespider
-Allow: /
-Crawl-delay: 2
+Disallow: /
 
 # YouBot = You.com AI search
 User-agent: YouBot
