@@ -1,4 +1,4 @@
-﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿# ============================================================
+﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿# ============================================================
 # Yakeen Lighting — URL Redirects (Cloudflare Pages)
 # Phase 4 URL Architecture Migration
 # ============================================================
@@ -637,3 +637,18 @@
 /products/engineering/*                           /products/                                    301
 /home                                             /                                             301
 /home.html                                        /                                             301
+
+# GSC 404 drilldown 2026-11-22
+/project-makkah-palace                            /projects/                               301
+/project-makkah-palace.html                       /projects/                               301
+/custom-chandeliers                               /products/custom-chandeliers/            301
+/custom-chandeliers.html                          /products/custom-chandeliers/            301
+/resources.html                                   /resources/                              301
+/product-linear-systems                           /products/linear-lighting/               301
+/product-linear-systems.html                      /products/linear-lighting/               301
+/products/start-project.html                      /start-project                           301
+/blog/optical-design-light-distribution.html      /engineering-hub                         301
+/blog/dali-2-lighting-control.html                /blog/                                   301
+/blog/anti-glare-downlight-buying-guide.html      /blog/downlight-buying-guide             301
+/blog/lighting-design-process-steps.html          /blog/custom-lighting-process-step-by-step 301
+/blog/wall-washer-vs-spotlight.html               /blog/wall-washer-light-guide            301
