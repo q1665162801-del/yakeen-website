@@ -1,4 +1,4 @@
-﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿# ============================================================
+﻿﻿﻿﻿﻿﻿﻿﻿﻿# ============================================================
 # Yakeen Lighting — URL Redirects (Cloudflare Pages)
 # Phase 4 URL Architecture Migration
 # ============================================================
@@ -339,7 +339,6 @@
 
 # --- 旧产品列表页 ---
 /products.html                                  /products/                                            301
-/products.html?cat=solar                        /products/                                            301
 /products/df-downlight/collections.html         /products/downlights/                                 301
 /products/led-driver-controller/                /products/                                            301
 /products/led-driver-controller                 /products/                                            301
@@ -378,7 +377,6 @@
 /uae-commercial-lighting-solutions/             /markets/uae                                          301
 /saudi-arabia-commercial-lighting/              /markets/saudi-arabia                                301
 /middle-east-lighting-solutions/                /markets/saudi-arabia                                301
-/middle-east-lighting-solutions/?lang=ar        /markets/saudi-arabia-ar                              301
 
 # --- 工厂参观 + AI 助手旧页面 ---
 /factory-tour                                   /about                                               301
