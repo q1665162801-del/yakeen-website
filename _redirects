@@ -608,6 +608,11 @@
 /admin/*                                         /                                        301
 /admin                                           /                                        301
 
+# --- Legacy solution pages (old site /products/solutions/*) ---
+/products/solutions                               /products/                               301
+/products/solutions/                              /products/                               301
+/products/solutions/*                             /products/                               301
+
 # ============================================================
 # Phase 9 — Content consolidation (thin pages merged into guides)
 # 资源页与低曝光文章正文已并入主指南，旧 URL 永久跳转
