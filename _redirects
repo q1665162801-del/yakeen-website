@@ -1,4 +1,4 @@
-﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿# ============================================================
+﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿# ============================================================
 # Yakeen Lighting — URL Redirects (Cloudflare Pages)
 # Phase 4 URL Architecture Migration
 # ============================================================
@@ -135,43 +135,7 @@
 
 # --- Arabic: /ar/ prefix → -ar.html suffix migration ---
 # Old site used /ar/ subdirectory; new site uses -ar.html suffix
-/ar/index.html                                 /index-ar                                            301
 /ar/                                           /index-ar                                            301
-/ar/about.html                                 /about-ar                                            301
-/ar/contact.html                               /contact-ar                                          301
-/ar/faq.html                                   /faq-ar                                              301
-/ar/about.html                                 /about-ar                                            301
-/ar/start-project.html                         /start-project-ar                                    301
-/ar/request-sample.html                        /request-sample-ar                                   301
-/ar/custom-lighting.html                       /custom-lighting-ar                                  301
-/ar/custom-chandeliers.html                    /custom-lighting-ar                                  301
-/ar/engineering-hub.html                       /engineering-hub-ar                                  301
-/ar/studio.html                                /studio-ar                                           301
-/ar/testing-quality.html                       /testing-quality-ar                                  301
-/ar/lighting-design.html                       /lighting-design-ar                                  301
-/ar/certifications.html                        /certifications-ar                                   301
-/ar/projects.html                              /projects-ar                                         301
-/ar/blog/                                      /blog/index-ar                                       301
-/ar/blog/index.html                            /blog/index-ar                                       301
-/ar/products/                                  /products/index-ar                                   301
-/ar/products/index.html                        /products/index-ar                                   301
-/ar/products/downlights/                       /products/downlights/index-ar                        301
-/ar/products/linear-lighting/                  /products/linear-lighting/index-ar                   301
-/ar/products/track-spotlights/                 /products/track-spotlights/index-ar                  301
-/ar/specification/                             /specification/index-ar                              301
-/ar/resources/                                 /resources/index-ar                                  301
-/ar/solutions/                                 /solutions/index-ar                                  301
-/ar/solutions/hospitality.html                 /solutions/hospitality-ar                            301
-/ar/solutions/retail.html                      /solutions/retail-ar                                 301
-/ar/solutions/luxury-residential.html          /solutions/luxury-residential-ar                     301
-/ar/solutions/restaurants-fnb.html             /solutions/restaurants-fnb-ar                        301
-/ar/markets/saudi-arabia.html                  /markets/saudi-arabia-ar                             301
-/ar/markets/uae.html                           /markets/uae-ar                                      301
-/ar/markets/qatar.html                         /markets/qatar-ar                                    301
-/ar/markets/kuwait.html                        /markets/kuwait-ar                                   301
-/ar/markets/oman.html                          /markets/oman-ar                                     301
-/ar/markets/bahrain.html                       /markets/bahrain-ar                                  301
-/ar/architectural-lighting-manufacturer.html   /architectural-lighting-supplier-ar                  301
 
 # --- Identity slug migration: manufacturer → supplier ---
 # 页面身份是"供应商"，URL 不应继续自称制造商。旧地址永久跳转，保留外链权重。
@@ -188,8 +152,6 @@
 /product-track-spotlights                      /products/track-spotlights/                          301
 /product-linear-lighting.html                  /products/linear-lighting/                           301
 /product-linear-lighting                       /products/linear-lighting/                           301
-/product-downlights.html                       /products/downlights/                                301
-/product-downlights                            /products/downlights/                                301
 
 # Discontinued products → closest live product line (preserve traffic, let user self-serve)
 /product-exterior-facade.html                  /products/outdoor-landscape/                         301
@@ -296,20 +258,6 @@
 /markets/middle-east                           /markets/saudi-arabia                                 301
 
 # --- /ar/ar/ 双重前缀旧路径（旧站 bug，批量修正） ---
-/ar/ar/downloads                                /index-ar                                             301
-/ar/ar/products                                /products/index-ar                                    301
-/ar/ar/certifications                           /certifications-ar                                    301
-/ar/ar/contact                                 /contact-ar                                           301
-/ar/ar/projects-cases                          /projects-ar                                          301
-/ar/ar/blog                                    /blog/index-ar                                        301
-/ar/ar/ai-assistant                            /index-ar                                             301
-/ar/ar/high-temperature-led/                   /index-ar                                             301
-/ar/ar/g-mark-certification                    /blog/g-mark-certification-guide.html                 301
-/ar/ar/led-purchasing-guide                    /blog/index-ar                                        301
-/ar/ar/products/garden-post                    /products/index-ar                                    301
-/ar/ar/products/mini-recessed-downlight        /products/downlights/index-ar                         301
-/ar/ar/products/led-strip                     /products/linear-lighting/index-ar                    301
-/ar/ar/products/high-lumen-track-light         /products/track-spotlights/index-ar                   301
 
 # --- 旧首页版本（index-v*）---
 /index-v2                                      /                                                     301
@@ -319,9 +267,7 @@
 
 # --- privacy-policy/* 旧路径 ---
 /privacy-policy/                               /privacy                                              301
-/privacy-policy/product-linear-systems.html    /products/linear-lighting/                            301
-/privacy-policy/product-wall-washers.html      /products/wall-step/                                  301
-/privacy-policy/start-project.html             /start-project                                        301
+/privacy-policy/* / 301
 
 # --- 项目页旧格式（补充 Phase 6 漏掉的）---
 /project-riyadh-luxury-retail.html             /projects                                             301
@@ -334,75 +280,17 @@
 /project-riyadh-boutique.html                  /projects                                             301
 /project-moscow-office                         /projects                                             301
 /project-moscow-office.html                    /projects                                             301
-/project-villa-palm-jumeirah-ar.html           /projects-ar                                          301
 
 # --- 阿语旧项目 URL ---
-/ar/project-makkah-palace.html                 /projects-ar                                          301
-/ar/project-riyadh-luxury-retail.html          /projects-ar                                          301
 
 # --- FAQ + Cases + Blogs 的 .html → 无后缀（覆盖 CF 自动 308）---
 # FAQ
-/faq/collections.html                          /faq                                                  301
-/faq/index.html                                 /faq                                                  301
-/faq/g-mark-certification-lighting.html        /faq                                                  301
-/faq/commercial-led-lifespan.html              /faq                                                  301
-/faq/commercial-vs-residential-led.html        /faq                                                  301
-/faq/project-references-middle-east.html       /faq                                                  301
-/faq/best-led-downlight-dubai.html             /faq                                                  301
-/faq/beam-angle-track-lighting.html            /faq                                                  301
-/faq/color-temperature-hotel-lighting.html     /faq                                                  301
-/faq/supermarket-lighting-design.html          /faq                                                  301
-/faq/high-bay-lights-warehouse.html            /faq                                                  301
-/faq/cri-clothing-store-lighting.html          /faq                                                  301
-/faq/jewelry-store-lighting.html               /faq                                                  301
-/faq/moq-commercial-led-lighting.html          /faq                                                  301
-/faq/saso-certification-process-led.html       /faq                                                  301
-/faq/mosque-lighting-requirements.html        /faq                                                  301
-/faq/ecas-certification-uae-led.html           /faq                                                  301
-/faq/oem-odm-custom-lighting.html              /faq                                                  301
-/faq/ip-rating-outdoor-lighting-saudi.html     /faq                                                  301
-/faq/custom-lighting-design-project.html       /faq                                                  301
-/faq/quotation-lighting-project.html           /faq                                                  301
-/faq/beam-angle-track-lighting                 /faq                                                  301
-/faq/commercial-vs-residential-led             /faq                                                  301
-/faq/cri-clothing-store-lighting               /faq                                                  301
-/faq/custom-lighting-design-project            /faq                                                  301
-/faq/ecas-certification-uae-led                /faq                                                  301
-/faq/high-bay-lights-warehouse                 /faq                                                  301
-/faq/mosque-lighting-requirements              /faq                                                  301
-/faq/moq-commercial-led-lighting                /faq                                                  301
-/faq/oem-odm-custom-lighting                   /faq                                                  301
-/faq/quotation-lighting-project                /faq                                                  301
+/faq/* /faq 301
 
 # Cases
-/cases/case-dubai-retail-store.html            /projects                                             301
-/cases/case-dubai-retail-store                 /projects                                             301
-/cases/case-kuwait-restaurant.html             /projects                                             301
-/cases/case-kuwait-restaurant                  /projects                                             301
-/cases/case-oman-landscape.html                /projects                                             301
-/cases/case-oman-landscape                     /projects                                             301
-/cases/case-saudi-warehouse.html               /projects                                             301
-/cases/case-saudi-warehouse                    /projects                                             301
-/cases/case-saudi-office-project.html          /projects                                             301
-/cases/case-saudi-office-project               /projects                                             301
-/cases/case-saudi-shopping-mall.html           /projects                                             301
-/cases/case-saudi-shopping-mall                /projects                                             301
-/cases/case-saudi-office-project               /projects                                             301
-/cases/case-qatar-mosque.html                  /projects                                             301
-/cases/case-qatar-mosque                       /projects                                             301
-/cases/case-bahrain-hospital.html              /projects                                             301
-/cases/case-bahrain-hospital                   /projects                                             301
-/cases/case-saudi-shopping-mall                /projects                                             301
+/cases/* /projects/ 301
 
 # --- 旧产品 URL 格式补充 ---
-/product-control-systems.html                   /products/                                            301
-/product-control-systems                        /products/                                            301
-/product-wall-washers.html                      /products/                                            301
-/product-wall-washers                           /products/                                            301
-/product-exterior-facade.html                   /products/                                            301
-/product-exterior-facade                        /products/                                            301
-/product-track-spotlights.html                  /products/track-spotlights/                            301
-/product-track-spotlights                       /products/track-spotlights/                            301
 
 # --- 旧项目列表页 ---
 /projects.html                                 /projects                                             301
@@ -410,10 +298,6 @@
 /projects-cases                                /projects                                             301
 
 # --- 阿语旧产品 URL（query string 版本）---
-/ar/start-project.html?product=track-spotlights /start-project-ar                                    301
-/ar/start-project.html?product=downlights      /start-project-ar                                    301
-/ar/start-project.html?product=exterior-facade  /start-project-ar                                    301
-/ar/start-project.html?product=linear-systems   /start-project-ar                                    301
 
 # --- 博客旧文章补充 ---
 /blog/custom-lighting-cost-timeline.html       /blog/                                               301
@@ -448,37 +332,10 @@
 /blog/saber-registration-guide-led-lighting    /blog/saber-registration-guide                       301
 /blog/saber-registration-guide-led-lighting/   /blog/saber-registration-guide                       301
 /blog/g-mark-certification                     /blog/g-mark-certification-guide                     301
-/blog/lighting-budget-estimation-guide.html    /blog/                                               301
 
 # --- 杂项旧 URL ---
 /about.html                                     /about                                               301
-/ar/index.html                                  /index-ar                                            301
 /ar                                             /index-ar                                            301
-/ar/                                            /index-ar                                            301
-/ar/product-wall-washers.html                  /products/wall-step/index-ar                         301
-/ar/product-exterior-facade.html                /products/outdoor-landscape/index-ar                 301
-/ar/custom-chandeliers.html                     /custom-lighting-ar                                   301
-/ar/custom-lighting.html                        /custom-lighting-ar                                   301
-/ar/lighting-design.html                        /lighting-design-ar                                   301
-/ar/ar                                          /index-ar                                            301
-/ar/ar/                                         /index-ar                                            301
-/ar/led-lighting-supplier-guide/               /index-ar                                            301
-/ar/blog/saber-registration-guide-led-lighting/ /index-ar                                            301
-/ar/china-commercial-lighting/                 /index-ar                                            301
-/ar/blog/saudi-vision-2030-lighting-opportunities/ /index-ar                                        301
-/ar/blog/mosque-led-lighting-design-guide/     /index-ar                                            301
-/ar/blog/why-cheap-led-lighting-costs-more/    /index-ar                                            301
-/ar/blog/china-commercial-lighting-manufacturer-guide/ /index-ar                                        301
-/ar/blog/how-to-verify-chinese-led-factory/    /about                                               301
-/ar/blog/smart-led-lighting-trends-gcc-2026/   /index-ar                                            301
-/ar/blog/saso-certification-guide/             /blog/saso-certification-guide.html                  301
-/ar/blog/ar/g-mark-certification-guide         /blog/g-mark-certification-guide.html                 301
-/ar/blog/ar/led-procurement-guide-middle-east  /blog/                                               301
-/ar/blog/ar/hotel-lighting-design-guide        /blog/hotel-lighting-middle-east.html                 301
-/ar/blog/ar/high-temperature-led-lighting      /blog/                                               301
-/ar/downloads                                   /resources/                                          301
-/ar/downloads/                                  /resources/                                          301
-/ar/compare/                                    /faq                                                  301
 
 # --- 旧产品列表页 ---
 /products.html                                  /products/                                            301
@@ -534,20 +391,10 @@
 /saudi-arabia-ar                                /markets/saudi-arabia-ar                              301
 /kuwait-ar.html                                 /markets/kuwait-ar                                   301
 /oman-ar.html                                   /markets/oman-ar                                     301
-/russia.html                                    /studio                                              301
 /products/Yakeen-Portfolio-2025.pdf             /resources/                                          301
 /cdn-cgi/l/email-protection                     /                                                     301
 
 # --- ar/ 产品旧 URL 补充 ---
-/ar/products/wall-washer/                       /products/                                            301
-/ar/products/linear-lighting/index.html         /products/linear-lighting/index-ar                    301
-/ar/products/track-spotlights/index.html        /products/track-spotlights/index-ar                   301
-/ar/products/mini-recessed-downlight            /products/downlights/index-ar                         301
-/ar/products/garden-post                        /products/index-ar                                    301
-/ar/products/led-strip                          /products/linear-lighting/index-ar                    301
-/ar/products/high-lumen-track-light             /products/track-spotlights/index-ar                   301
-/ar/products/certifications.html                /certifications-ar                                   301
-/ar/products/certifications                     /certifications-ar                                   301
 
 # --- Bing 2026-10 新发现 404 ---
 /compare                                        /faq                                                  301
@@ -567,7 +414,6 @@
 /company.html                                    /about                                   301
 /contact-us/                                     /contact                                 301
 /contact-us.html                                 /contact                                 301
-/products.html                                   /products/                               301
 /news/                                           /blog/                                   301
 /news.html                                       /blog/                                   301
 /articles/                                       /blog/                                   301
@@ -577,12 +423,6 @@
 /home/                                           /                                        301
 
 # --- Old page paths → new paths (AR) ---
-/ar/about-us/                                    /about-ar                                301
-/ar/contact-us/                                  /contact-ar                              301
-/ar/products.html                                /products/index-ar                       301
-/ar/news/                                        /blog/index-ar                           301
-/ar/articles/                                    /blog/index-ar                           301
-/ar/services/                                    /products/index-ar                       301
 
 # --- Old /en/ prefix → root (previous site used /en/ for English) ---
 /en/                                             /                                        301
@@ -596,7 +436,6 @@
 # --- Old single-product detail URLs (not /products/*) → products index ---
 /product/*                                       /products/                               301
 /en/product/*                                    /products/                               301
-/ar/product/*                                    /products/index-ar                       301
 
 # --- Old blog/article detail URLs → blog index ---
 /blog/post/*                                     /blog/                                   301
@@ -654,7 +493,6 @@
 /blog/wall-washer-vs-spotlight.html               /blog/wall-washer-light-guide            301
 
 # GSC new-domain 404 drilldown 2026-11-22
-/products/wall-light/ /products/wall-step/ 301
 /markets/middle-east/ / 301
 /blog/china-commercial-lighting-manufacturer-guide/ /blog/ 301
 /blog/led-procurement-guide-middle-east/ /blog/ 301
@@ -662,15 +500,13 @@
 /blog/dali-vs-0-10v-dimming-guide/product-solar-outdoor.html /blog/ 301
 /blog/hotel-lighting-design-guide/ /blog/ 301
 /blog/saudi-vision-2030-lighting-opportunities/ /blog/ 301
-/downloads/index.html /resources/ 301
+/downloads/* /resources/ 301
 /blog/high-temperature-led-lighting/ /blog/ 301
 /project-jeddah-flagship-ar /projects/ 301
 /blog/mosque-lighting-design-saudi-arabia /blog/ 301
 /blog/mosque-led-lighting-design-guide/ /blog/ 301
-/custom-chandeliers /products/custom-chandeliers/ 301
 /blog/smart-led-lighting-trends-gcc-2026/ /blog/ 301
 /blog/southeast-asia-lighting-guide.html /blog/ 301
-/downloads/product-control-systems.html /resources/ 301
 /products/df-downlight/product-downlights.html /products/downlights/ 301
 /products/solar-street/project-riyadh-luxury-retail.html /products/outdoor-landscape/ 301
 /products/panel-light /products/outdoor-landscape/ 301
@@ -679,8 +515,6 @@
 /blog/led-procurement-guide-middle-east /blog/ 301
 /compare/ /delta-light-comparison 301
 /blog/solar-led-street-lighting-off-grid-saudi /blog/ 301
-/product-linear-systems.html / 301
-/downloads/start-project.html /resources/ 301
 /blog/china-commercial-lighting-manufacturer-guide /blog/ 301
 /blog/led-driver-quality-guide /blog/ 301
 /blog/warehouse-lighting-gcc-logistics /blog/ 301
@@ -690,242 +524,71 @@
 /blog/anti-glare-downlight-buying-guide /blog/ 301
 /products/russia.html /products/ 301
 /blog/hotel-lighting-design-middle-east /blog/ 301
-/products/solar-street/ /products/outdoor-landscape/ 301
 /products/custom-design.html /products/ 301
 /blog/testing-quality.html /blog/ 301
-/blog/anti-glare-downlight-buying-guide.html /blog/ 301
-/custom-chandeliers.html / 301
 /blog/high-temperature-led-lighting /blog/ 301
 /blog/saudi-vision-2030-lighting-opportunities /blog/ 301
-/privacy-policy/products/track-spotlights/index.html / 301
 /blog/mosque-led-lighting-design-guide /blog/ 301
 /blog/smart-led-lighting-trends-gcc-2026 /blog/ 301
-/ar/blog/led-procurement-guide-middle-east/ /blog/index-ar 301
 /blog/oman-muscat-lighting-guide.html /blog/ 301
 /blog/products/track-spotlights/index.html /blog/ 301
 /blog/journal.html /blog/ 301
-/privacy-policy/product-wall-washers.html / 301
-/ar/blog/mosque-led-lighting-design-guide/ /blog/index-ar 301
 /blog/solutions/retail.html /blog/ 301
 /blog/markets/bahrain.html /blog/ 301
 /blog/solutions/restaurants-fnb.html /blog/ 301
 /blog/blog/index.html /blog/ 301
 /blog/engineering/index.html /blog/ 301
 /blog/markets/uae.html /blog/ 301
-/privacy-policy/ / 301
 /blog/products/downlights/index.html /blog/ 301
 /blog/products/linear-lighting/index.html /blog/ 301
-/blog/markets/kuwait.html /blog/ 301
-/ar/engineering.html /index-ar 301
 /project-riyadh-boutique-ar.html /projects/ 301
 /blog/project-dubai-hotel.html /blog/ 301
 /blog/why-cheap-led-lighting-costs-more /blog/ 301
-/ar/collections.html /index-ar 301
-/ar/project-makkah-palace.html /index-ar 301
 /products/certifications.html /products/ 301
-/privacy-policy/custom-chandeliers.html / 301
 /led-lighting-supplier-guide / 301
-/ar/journal.html /index-ar 301
 /llms.txt / 301
-/privacy-policy/solutions/hospitality.html / 301
-/blog/custom-lighting-cost-timeline.html /blog/ 301
-/ar/custom-chandeliers.html /index-ar 301
 /products/vietnam.html /products/ 301
-/downloads/vietnam.html /resources/ 301
 /blog/bahrain-lighting-manama.html /blog/ 301
 /markets/middle-east/projects.html / 301
 /blog/dali-vs-0-10v-dimming-guide/start-project.html /blog/ 301
-/products/led-strip/saudi-arabia.html /products/linear-lighting/ 301
-/kuwait-ar.html /markets/kuwait-ar 301
-/products/df-downlight/collections.html /products/downlights/ 301
-/faq/collections.html /faq 301
-/products/solar-street/markets/uae.html /products/outdoor-landscape/ 301
-/products/solar-street /products/outdoor-landscape/ 301
 /blog/dali-vs-0-10v-dimming-guide/product-wall-washers.html /blog/ 301
-/faq/product-exterior-facade.html /faq 301
-/faq/index.html /faq 301
-/oman-ar.html /markets/oman-ar 301
 /blog/led-flood-light-buyer-guide-middle-east /blog/ 301
 /ai-assistant/ / 301
-/ar/products/linear-lighting/index.html /index-ar 301
-/blog/custom-vs-standard-lighting.html /blog/ 301
-/product-linear-systems / 301
-/ar/custom-lighting.html /custom-lighting-ar 301
-/ar/lighting-design.html /lighting-design-ar 301
-/blog/dubai-retail-lighting-guide.html /blog/ 301
-/ar/product-wall-washers.html /index-ar 301
-/blog/luxury-retail-lighting-guide.html /blog/ 301
-/index-v3.html / 301
-/compare /delta-light-comparison 301
-/product-track-spotlights.html / 301
 /blog/how-to-verify-chinese-led-factory /blog/ 301
-/products/garden-bollard/ /products/outdoor-landscape/ 301
-/project-villa-palm-jumeirah-ar.html /projects/ 301
-/blog/hotel-lighting-design-middle-east.html /blog/ 301
-/blog/lighting-budget-estimation-guide.html /blog/ 301
-/product-control-systems.html / 301
-/product-wall-washers.html / 301
-/product-exterior-facade.html / 301
 /blog/outdoor-led-lighting-middle-east-climate /blog/ 301
-/blog/certifications.html /blog/ 301
-/blog/chandelier-custom-design-guide.html /blog/ 301
-/ar/index.html /index-ar 301
-/project-jeddah-flagship-ar.html /projects/ 301
-/blog/kuwait-lighting-design-guide.html /blog/ 301
-/project-jeddah-flagship /projects/ 301
-/blog/custom-lighting.html /blog/ 301
-/products/Yakeen-Portfolio-2025.pdf /products/ 301
-/blog/custom-lighting-manufacturing-process.html /blog/ 301
-/blog/custom-chandeliers.html /blog/ 301
-/blog/qatar-hotel-lighting-lusail.html /blog/ 301
-/blog/project-riyadh-luxury-retail.html /blog/ 301
-/blog/lighting-roi-business-case.html /blog/ 301
-/blog/hospitality-lighting-design-trends.html /blog/ 301
-/ar/product-exterior-facade.html /index-ar 301
-/blog/dubai-hotel-lighting-design.html /blog/ 301
-/products/start-project.html /products/ 301
-/engineering/index.html / 301
-/blog/saudi-hotel-resort-lighting.html /blog/ 301
-/ar/products/track-spotlights/index.html /index-ar 301
-/privacy-policy/start-project.html / 301
-/blog/track-lighting-systems-comparison.html /blog/ 301
 /blog/project-makkah-palace.html /blog/ 301
-/uae-commercial-lighting-solutions/ / 301
-/ar / 301
-/ar/ /index-ar 301
-/ar/compare/ /index-ar 301
-/blog/g-mark-certification /blog/ 301
 /blog/high-temperature-led /blog/ 301
-/faq/g-mark-certification-lighting.html /faq 301
-/faq/commercial-led-lifespan.html /faq 301
-/faq/commercial-vs-residential-led.html /faq 301
-/ar/led-lighting-supplier-guide/ /index-ar 301
-/ar/blog/saber-registration-guide-led-lighting/ /blog/index-ar 301
-/ar/china-commercial-lighting/ /index-ar 301
-/ar/blog/saudi-vision-2030-lighting-opportunities/ /blog/index-ar 301
-/products/led-driver-controller/ /products/ 301
-/ar/blog/why-cheap-led-lighting-costs-more/ /blog/index-ar 301
-/products/led-driver-controller /products/ 301
-/products/mini-recessed-downlight /products/downlights/ 301
-/ar/blog/china-commercial-lighting-manufacturer-guide/ /blog/index-ar 301
-/ar/blog/how-to-verify-chinese-led-factory/ /blog/index-ar 301
-/faq/ecas-certification-uae-led.html /faq 301
-/products/garden-post/ /products/outdoor-landscape/ 301
-/faq/project-references-middle-east.html /faq 301
 /blog/led-purchasing-guide/ /blog/ 301
 /blog/led-purchasing-guide /blog/ 301
 /blog/outdoor-led-lighting-middle-east-climate.html /blog/ 301
-/ar/blog/smart-led-lighting-trends-gcc-2026/ /blog/index-ar 301
-/middle-east-lighting-solutions/ / 301
-/ar/downloads /index-ar 301
-/cases/case-dubai-retail-store.html /projects/ 301
-/faq/best-led-downlight-dubai.html /faq 301
-/ar/blog/dali-vs-0-10v-dimming-guide/ /blog/index-ar 301
-/faq/beam-angle-track-lighting.html /faq 301
-/faq/color-temperature-hotel-lighting.html /faq 301
-/faq/supermarket-lighting-design.html /faq 301
-/faq/project-references-middle-east /faq 301
-/faq/high-bay-lights-warehouse.html /faq 301
-/faq/cri-clothing-store-lighting.html /faq 301
-/faq/jewelry-store-lighting.html /faq 301
-/cases/case-kuwait-restaurant.html /projects/ 301
-/faq/moq-commercial-led-lighting.html /faq 301
-/blog/office-lighting-design-saudi-productivity.html /blog/ 301
-/products/high-lumen-track-light/ /products/track-spotlights/ 301
-/saudi-arabia-commercial-lighting/ / 301
 /blog/led-downlight-buying-guide-middle-east.html /blog/ 301
 /blog/mosque-lighting-design-saudi-arabia.html /blog/ 301
 /blog/high-temperature-led/ /blog/ 301
-/cases/case-oman-landscape.html /projects/ 301
-/cases/case-saudi-warehouse.html /projects/ 301
-/faq/saso-certification-process-led.html /faq 301
-/faq/mosque-lighting-requirements.html /faq 301
-/projects-cases.html /projects/ 301
-/products.html /products/ 301
-/faq/custom-lighting-design-project.html /faq 301
-/faq/ip-rating-outdoor-lighting-saudi.html /faq 301
 /blog/dialux-lighting-simulation-guide /blog/ 301
 /blog/smart-lighting-systems-middle-east-guide.html /blog/ 301
-/blog/retail-mall-lighting-design-middle-east.html /blog/ 301
-/ai-assistant.html / 301
 /blog/dialux-lighting-simulation-guide.html /blog/ 301
 /blog/hotel-lighting-design /blog/ 301
 /blog/g-mark-certification/ /blog/ 301
-/products/mini-recessed-downlight/ /products/downlights/ 301
 /blog/energy-efficiency-commercial-lighting-saudi.html /blog/ 301
-/cases/case-bahrain-hospital.html /projects/ 301
 /blog/commercial-lighting-saudi-arabia-guide.html /blog/ 301
-/faq/best-led-downlight-dubai /faq 301
 /blog/choose-led-supplier-china-guide.html /blog/ 301
-/about.html / 301
-/cases/case-saudi-office-project.html /projects/ 301
-/cases/case-qatar-mosque.html /projects/ 301
-/faq/moq-commercial-led-lighting /faq 301
 /markets/me / 301
-/search.html / 301
-/ar/markets /index-ar 301
 /markets/ae / 301
 /markets/sa / 301
 /blog/hotel-lighting-design-saudi-arabia-luxury.html /blog/ 301
-/faq/ecas-certification-uae-led /faq 301
 /blog/saso-certification-led-lighting-saudi-guide.html /blog/ 301
 /blog.html /blog/ 301
-/ar/downloads/ /index-ar 301
-/ar/blog/ar/g-mark-certification-guide /blog/g-mark-certification-guide 301
-/ar/blog/ar/led-procurement-guide-middle-east /blog/index-ar 301
-/faq/oem-odm-custom-lighting /faq 301
 /blog/warehouse-high-bay-lighting-uae-qatar.html /blog/ 301
-/cases/case-saudi-shopping-mall.html /projects/ 301
-/faq/oem-odm-custom-lighting.html /faq 301
-/cases/case-dubai-retail-store /projects/ 301
-/cases/case-kuwait-restaurant /projects/ 301
-/faq/beam-angle-track-lighting /faq 301
-/products/led-strip /products/linear-lighting/ 301
-/ar/blog/ar/hotel-lighting-design-guide /blog/index-ar 301
-/ar/blog/ar/high-temperature-led-lighting /blog/index-ar 301
-/faq/mosque-lighting-requirements /faq 301
-/cases/case-oman-landscape /projects/ 301
-/faq/ip-rating-outdoor-lighting-saudi /faq 301
-/ar/products/mini-recessed-downlight /index-ar 301
-/faq/custom-lighting-design-project /faq 301
 /blog/saso-certification-led-lighting-saudi-guide /blog/ 301
-/ar/blog/saso-certification-guide /blog/saso-certification-guide-ar 301
-/faq/supermarket-lighting-design /faq 301
-/faq/high-bay-lights-warehouse /faq 301
-/faq/color-temperature-hotel-lighting /faq 301
-/faq/cri-clothing-store-lighting /faq 301
-/ar/ar/downloads /index-ar 301
 /blog/hotel-lighting-design-saudi-arabia-luxury /blog/ 301
-/ar/blog/g-mark-certification /blog/index-ar 301
 /blog/office-lighting-design-saudi-productivity /blog/ 301
-/products/adjustable-gimbal-downlight /products/downlights/ 301
 /blog/commercial-lighting-saudi-arabia-guide /blog/ 301
 /blog/energy-efficiency-commercial-lighting-saudi /blog/ 301
 /blog/smart-lighting-systems-middle-east-guide /blog/ 301
-/factory-tour /about 301
-/cases/case-saudi-warehouse /projects/ 301
-/cases/case-saudi-office-project /projects/ 301
-/ar/blog/high-temperature-led/ /blog/index-ar 301
-/ar/blog/led-purchasing-guide /blog/index-ar 301
-/ar/products/garden-post /index-ar 301
-/products/garden-post /products/outdoor-landscape/ 301
-/ar/products/led-strip /index-ar 301
-/ar/products/high-lumen-track-light /index-ar 301
-/ar/ar /index-ar 301
-/faq/quotation-lighting-project.html /faq 301
-/cases/case-saudi-shopping-mall /projects/ 301
-/faq/saso-certification-process-led /faq 301
 /blog/warehouse-high-bay-lighting-uae-qatar /blog/ 301
-/ar/ar/products /index-ar 301
-/cases/case-bahrain-hospital /projects/ 301
-/cases/case-qatar-mosque /projects/ 301
 /blog/retail-mall-lighting-design-middle-east /blog/ 301
 /blog/choose-led-supplier-china-guide /blog/ 301
-/ar/ar/certifications /certifications-ar 301
 /blog/led-downlight-buying-guide-middle-east /blog/ 301
-/ar/ar/contact /contact-ar 301
-/ar/ar/blog /index-ar 301
-/ar/ar/projects-cases /index-ar 301
-/ar/blog/hotel-lighting-design /blog/index-ar 301
-/ar/ar/ai-assistant /index-ar 301
 /product-wall-washer.html / 301
+/ar/blog/* /blog/index-ar 301
+/ar/* /index-ar 301
