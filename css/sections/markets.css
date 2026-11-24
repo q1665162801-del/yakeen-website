@@ -30,6 +30,63 @@
   font-weight: 600;
 }
 
+/* --- Phase 4: Country page cluster blocks (2026-11-24) --- */
+.cluster-block {
+  margin: 1.5rem auto;
+  max-width: 760px;
+  padding: 1.1rem 1.5rem;
+  border-radius: 6px;
+}
+.cluster-block--products {
+  border-left: 3px solid #1a5276;
+  background: #f0f6fa;
+}
+.cluster-block--certs {
+  border-left: 3px solid #B8904A;
+  background: #faf7f1;
+}
+.cluster-block h3 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin: 0 0 0.4rem 0;
+  letter-spacing: 0.01em;
+}
+.cluster-block--products h3 { color: #1a5276; }
+.cluster-block--certs h3 { color: #7a5c1e; }
+.cluster-block p {
+  font-size: 0.85rem;
+  color: #555;
+  margin: 0 0 0.75rem 0;
+  line-height: 1.55;
+}
+.cluster-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.75rem;
+}
+.cluster-links a {
+  font-size: 0.82rem;
+  color: #1a5276;
+  text-decoration: none;
+  background: #fff;
+  border: 1px solid #d4dce4;
+  padding: 0.28rem 0.65rem;
+  border-radius: 4px;
+  transition: border-color 0.15s, background 0.15s;
+}
+.cluster-block--certs .cluster-links a {
+  color: #7a5c1e;
+  border-color: #e0d4b8;
+}
+.cluster-links a:hover {
+  border-color: #1a5276;
+  background: #eaf2f8;
+}
+.cluster-block--certs .cluster-links a:hover {
+  border-color: #B8904A;
+  background: #f5ecd9;
+}
+
 /* --- Footer GCC serve line --- */
 .footer-serve-gcc {
   font-size: 0.85rem;
