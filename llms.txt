@@ -23,6 +23,8 @@
 ## What Yakeen is not
 
 - Yakeen does not operate a manufacturing facility. Production is carried out by specialist factories to Yakeen's specification.
+- Factory access is arranged as an audit, not an open visit. Three routes: (1) 30–40 min video walkthrough with written record; (2) third-party inspection via SGS / Bureau Veritas / TÜV / Intertek (cost 300–800 USD, report goes to client archive); (3) on-site visit under NDA limited to project-specific processes only. Yakeen does not issue open factory invitations.
+- During sampling and engineering, Yakeen is the single point of contact — drawings are project-only assets that cannot leave the team. During mass production, Yakeen can arrange a technical factory interface for process, capacity and scheduling questions. Commercial terms, drawings, certification documents and QC responsibilities remain with Yakeen at all times.
 - Yakeen is not a catalogue or stock reseller. There is no fixed product list to order from; every fixture is produced per project.
 - Yakeen is not a lighting design practice. Yakeen supports designers and consultants with engineering, compliance and submittal work.
 - Yakeen does not publish photometric files for fixtures that have not yet been engineered. Photometric data, calculations and submittal documents are prepared per project on request.
