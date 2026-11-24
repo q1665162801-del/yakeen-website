@@ -4,6 +4,13 @@
 # ============================================================
 
 # --- Security Headers (all pages) ---
+# NOTE: Cache-Control on /* REMOVED because Cloudflare Pages MERGES header
+# directives from every matching rule instead of replacing. If /* declares
+# Cache-Control, it bleeds "must-revalidate" into /images/*.webp and
+# /css/*.css, overriding their "immutable" directive every time and forcing
+# cf-cache-status: REVALIDATED on requests that should be HIT. HTML pages
+# should not be long-cached — that's handled in the Cloudflare Pages
+# dashboard via cacheTtl: 0 for HTML routes.
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN
@@ -11,15 +18,6 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), interest-cohort=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://challenges.cloudflare.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://cloudflareinsights.com https://challenges.cloudflare.com https://www.google-analytics.com https://region1.google-analytics.com; frame-src https://challenges.cloudflare.com; frame-ancestors 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
-  # HTML is never edge-cached by Cloudflare Pages: /, /index.html, /blog/ all
-  # return cf-cache-status: DYNAMIC even with s-maxage set (verified against
-  # production). So this stays as a browser-side revalidation instruction only.
-  # Do NOT add s-maxage / stale-while-revalidate here: _headers MERGES the
-  # directives of every matching rule instead of replacing them, so anything
-  # declared on /* leaks into /sw.js, /manifest.webmanifest, /robots.txt and the
-  # immutable asset rules — it stripped "no-cache" from sw.js and duplicated the
-  # Cache-Control on the manifest.
-  Cache-Control: public, no-cache, must-revalidate
 
 # --- Image caching (1 year, immutable) ---
 /images/*.jpg
