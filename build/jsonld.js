@@ -271,16 +271,29 @@ function buildPageSchema(fm, base) {
   // Country / Market page schema — coverage signals for AI crawlers.
   // Deliberately a Service, not a LocalBusiness: Yakeen has no office or
   // entity in the GCC, so a LocalBusiness with a GCC address would state
-  // something untrue. Coverage is expressed via areaServed + provider.
+  // something untrue. Coverage is expressed via areaServed + provider + geo.
   if (type === 'country') {
+    // GCC country center coordinates — used for geoShape so Google and AI
+    // engines can map which physical markets we cover. Lat/long are the
+    // approximate geographic center of each country for a 300km service radius.
+    const GCC_GEO = {
+      'Saudi Arabia':   { lat: 23.8859, lng: 45.0792 },
+      'United Arab Emirates': { lat: 24.4539, lng: 54.3773 },
+      'Qatar':          { lat: 25.3548, lng: 51.1839 },
+      'Kuwait':         { lat: 29.3759, lng: 47.9774 },
+      'Oman':           { lat: 20.5937, lng: 55.9754 },
+      'Bahrain':        { lat: 26.0667, lng: 50.5577 },
+    };
+    const countryName = fm.countryName || '';
+    const geoCoord = GCC_GEO[countryName];
     const service = {
       '@context': 'https://schema.org',
       '@type': 'Service',
-      name: `Yakeen Lighting — ${fm.countryName || fm.title}`,
+      name: `Yakeen Lighting — ${countryName || fm.title}`,
       description: fm.description,
       url: fm.canonical,
       image: absUrl(fm.ogImage),
-      areaServed: fm.countryName ? [{ '@type': 'Country', name: fm.countryName }] : [],
+      areaServed: countryName ? [{ '@type': 'Country', name: countryName }] : [],
       provider: {
         '@type': 'Organization',
         name: 'Yakeen Lighting',
@@ -291,6 +304,13 @@ function buildPageSchema(fm, base) {
           addressRegion: 'Shanxi',
           addressCountry: 'CN',
         },
+        // Service-area geo polygon — tells Google "this provider covers
+        // GCC country X" without inventing a physical GCC office address.
+        // One circle per country center, 300km radius covers major cities.
+        areaServed: countryName && geoCoord ? [{
+          '@type': 'GeoShape',
+          circle: `${geoCoord.lat}, ${geoCoord.lng} 300000`,
+        }] : [],
       },
     };
 

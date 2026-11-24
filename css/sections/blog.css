@@ -1,4 +1,45 @@
 ﻿﻿/* ============================================================
+   GCC CERTIFICATION & SPECIFICATION CLUSTER — cross-link block
+   Injected by _inject-cluster.js into 14 cert/spec pages so Google
+   establishes a tight semantic network around GCC lighting certifications.
+   ============================================================ */
+.related-cluster {
+  margin: 3rem auto;
+  max-width: 720px;
+  padding: 1.5rem 2rem;
+  border-left: 3px solid #D4A963; /* Yakeen gold */
+  background: #F7F4EE; /* paper warm */
+  border-radius: 0 8px 8px 0;
+}
+.related-cluster h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1a2942;
+  margin: 0 0 0.75rem 0;
+  letter-spacing: 0.02em;
+}
+.related-cluster-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.5rem 1rem;
+}
+.related-cluster-list li a {
+  display: inline-block;
+  color: #1a2942;
+  font-size: 0.92rem;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.15s ease;
+}
+.related-cluster-list li a:hover {
+  border-bottom-color: #D4A963;
+  color: #2c4a72;
+}
+
+/* ============================================================
    BLOG / JOURNAL — Section Styles
    Blog index page: hero subtitle, stats, filters, article grid
    Blog article pages: hero, meta, TOC, body content, CTA
