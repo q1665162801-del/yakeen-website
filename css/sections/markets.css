@@ -45,6 +45,14 @@
   border-left: 3px solid #B8904A;
   background: #faf7f1;
 }
+.cluster-block--countries {
+  border-left: 3px solid #2e86c1;
+  background: #eaf4fb;
+}
+.cluster-block--solutions {
+  border-left: 3px solid #27ae60;
+  background: #eafaf1;
+}
 .cluster-block h3 {
   font-size: 0.9rem;
   font-weight: 600;
@@ -53,6 +61,8 @@
 }
 .cluster-block--products h3 { color: #1a5276; }
 .cluster-block--certs h3 { color: #7a5c1e; }
+.cluster-block--countries h3 { color: #1a5276; }
+.cluster-block--solutions h3 { color: #1e8449; }
 .cluster-block p {
   font-size: 0.85rem;
   color: #555;
