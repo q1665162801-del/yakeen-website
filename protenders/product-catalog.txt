@@ -1,0 +1,197 @@
+Yakeen Lighting — Product Summary
+===================================
+(For ProTenders supplier profile — copy & paste sections below)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+COMPANY DESCRIPTION (ProTenders "About" field)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Yakeen Lighting is a specification-grade architectural lighting supplier
+exclusively serving GCC construction projects — Saudi Arabia, UAE, Qatar,
+Kuwait, Oman, and Bahrain. We design, engineer, and supply seven product
+lines covering the full scope of interior and exterior architectural lighting.
+
+Our engineering-led team handles photometry, certification documentation,
+and quality control from one office. Every project is supported with IES
+photometric files, Dialux-ready layouts, SASO / G-Mark / MOIAT ECAS
+compliance documentation, and pre-shipment QC reporting.
+
+We do not hold a static catalog — every fixture family is configured to
+the project specification. Beam angles, colour temperatures, finishes,
+dimming protocols, and power ratings are selected per aiming point, not
+from a fixed stock list.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PRODUCT FAMILIES (ProTenders product catalog — 7 lines)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. DOWNLIGHTS — Interior Architectural Recessed Lighting
+   6 variants: Mini, Standard, Wall Wash, Adjustable, Square, Trimless
+   - Cutouts: 40mm to 200mm apertures
+   - Power: 5W – 45W
+   - UGR<19 anti-glare certified (Standard)
+   - CRI 95+ museum-grade colour rendering
+   - Flicker-free (IEEE 1789 compliant)
+   - DALI, 0-10V, DMX dimming protocols
+   - Beam angles: 10° – 60°
+
+2. TRACK & SPOTLIGHTS — Accent & Retail Lighting
+   5 variants: 3-Phase Track, 48V Magnetic Track, Surface Spots,
+   Recessed Spots, Pendant Track
+   - 230V 3-circuit + 48V DC magnetic systems
+   - Power: 8W – 50W
+   - CRI 95+ (R9 > 50 minimum)
+   - 10+ beam optics including zoom 15°–60°
+   - Trim & trimless, round & square options
+   - RAL / PVD finish matching
+
+3. LINEAR LIGHTING SYSTEMS — Continuous Architectural Lines
+   6 variants: Recessed, Surface, Suspended, Curved, Cove, Linear Pendant
+   - Cut & curved to project dimensions
+   - Seamless zero-dark-spot joints
+   - 25–100mm profile widths
+   - Single & double-sided emission
+   - Tunable white + static CCT options
+   - Plaster-in or trim options for recessed
+
+4. OUTDOOR & LANDSCAPE — Gulf-Climate Exterior Lighting
+   6 variants: Facade Floodlight, In-Ground Uplight, Landscape Bollard,
+   Garden Spike Spot, Linear Wall Washer, Underwater Pool Light
+   - IP65 – IP68 ingress protection
+   - Ta 55°C ambient temperature rated
+   - C5-M coastal corrosion class
+   - Asymmetric facade optics (10×60° to 60°)
+   - DMX/RDM + RGBW options
+   - IK08 / IK10 impact resistance
+   - 316 stainless steel trim on in-ground variants
+
+5. WALL & STEP — Vertical Surfaces & Circulation Edges
+   6 variants: Wall Washer, Up/Down Wall Light, Step & Riser Light,
+   Bathroom IP44, Cove Light, Cabinet / Joinery Light
+   - Asymmetric wall-wash optics (no scalloping)
+   - IP44+ bathroom zones 1 and 2
+   - 24V SELV step lights
+   - Separate up/down circuits on wall lights
+   - RAL any finish on die-cast aluminium bodies
+
+6. SURFACE & CEILING — Slab & Non-Recessed Ceilings
+   6 variants: Surface Cylinder, Square Surface Box, Ceiling Drum,
+   Bulkhead IP65, Pendant Surface, Surface Linear
+   - No ceiling cut-out required
+   - UGR<19 on standard cylinder
+   - Fixed or 0–30° tilt options
+   - Opal diffuser / cone reflector variants
+   - IP65 bulkhead for parking & plant rooms
+   - IK10 polycarbonate on high-wear variants
+
+7. CUSTOM & BESPOKE — Chandeliers & Feature Pieces
+   8 chandelier types: Cluster, Crystal, Islamic, Linear, Minimal,
+   Sculptural, Custom Form, Load-Calculated Feature
+   - 100% bespoke, one-off fabrication
+   - 1:1 prototype before production
+   - Load-calculated for ceiling structure
+   - Same CCT / CRI / dimming as rest of project
+   - Consolidated shipping with architectural fixtures
+   - One warranty contact for the whole villa/project
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+CERTIFICATIONS (ProTenders "Accreditations" — list all that apply)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+GCC Market Certification:
+• SASO 2902 — Saudi Arabia (energy efficiency + safety)
+• SABER Platform registered (Saudi customs clearance)
+• G-Mark — GCC-wide (Kuwait, Oman, Bahrain, Qatar)
+• MOIAT ECAS — UAE (Emirates Quality Mark)
+
+International Test Reports:
+• CB Test Reports — IEC 60598 (international safety)
+• CELVD + EMC — EU LVD / EMC Directive
+• RoHS — restricted substance compliance
+
+Performance Standards:
+• IES Photometric LM-63 — flux, efficacy, CCT, CRI verified per batch
+• LM-80 — LED lumen maintenance lifetime reporting
+• LM-79 — electrical + photometric verification per production batch
+• MacAdam 3 — tight colour binning (≤3 steps)
+• IEEE 1789 — flicker-free performance (Pst LM < 1.0, SVM < 0.4)
+
+Reference Standards We Spec To:
+• ERCO reference standard
+• Flos reference standard
+• Zumtobel reference standard
+• Louis Poulsen reference standard
+• Bega reference standard
+• iguzzini reference standard
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PROJECT EXPERIENCE (ProTenders "Project Portfolio" — 4 entries)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Project #1 — JEDDAH LUXURY VILLA (Saudi Arabia)
+  Type: Full interior + exterior lighting package
+  Scope: Facade floodlights (IP66, asymmetric 10×60°), linear cove
+         systems (recessed plaster-in, seamless), downlight family
+         (trimless, CRI 95+, UGR<19), custom chandelier in majlis
+         (cluster type, load-calculated), garden spike spots
+  Certification: SASO 2902 + SABER customs documentation provided
+  Delivery: 2025
+
+Project #2 — DUBAI HOSPITALITY LOBBY (UAE)
+  Type: Five-star hotel lobby and circulation
+  Scope: Suspended linear systems (double-sided, up to 3m lengths),
+         track spotlight system (3-phase 230V, CRI 98 museum-grade,
+         zoom optics 15°–60°), downlights in guest corridors
+  Certification: MOIAT ECAS + full IES photometric package
+  Delivery: 2025
+
+Project #3 — MAKKAH MOSQUE FEATURE CHANDELIER (Saudi Arabia)
+  Type: Custom Islamic chandelier for landmark building
+  Scope: Bespoke fabricated chandelier (Islamic geometric pattern),
+         full load-calculation for ceiling structure, 1:1 prototype
+         approved before production, 12-month warranty
+  Certification: SASO 2902 + mechanical engineering certification
+  Delivery: 2024
+
+Project #4 — RIYADH BOUTIQUE FLAGSHIP (Saudi Arabia)
+  Type: High-end retail flagship store lighting
+  Scope: Trimless downlights (trim-to-ceiling detail), magnetic track
+         system (48V DC, ultra-slim, CRI 95+), wall wash downlights
+         on feature perimeter, surface spots in back-of-house
+  Certification: SASO 2902 + SABER
+  Delivery: 2025
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+KEY TECHNICAL SPECIFICATIONS (ProTenders "Technical Capabilities")
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Gulf-Climate Engineering:
+  • Ta 55°C ambient temperature rating (not just "tolerated")
+  • C5-M coastal corrosion class powder coat (80µm)
+  • Die-cast aluminium bodies (sand-abrasion resistant)
+  • Cable glands rated to fixture ingress class
+  • Sand-jet wash capable (IP66+)
+
+Engineering Deliverables Per Project:
+  • IES photometric files (LM-63 format, Dialux / Relux compatible)
+  • Photometric calculations per aiming point
+  • BOQ / technical specification package
+  • Certification documentation (PCCoC, SCoC, test reports)
+  • Pre-shipment QC inspection report
+  • Fixture layout drawings (if requested)
+
+Quality Control:
+  • Hi-pot + grounding verification (IEC 60598)
+  • Flux / efficacy / CCT / CRI verified per production batch
+  • Colour temperature binning within 2-step MacAdam ellipse
+  • Flicker performance tested per IEEE 1789
+  • Visual inspection of build, finish, sealing and labelling
+  • Release inspection against approved submittal
+
+Order Process:
+  • Send BOQ / lighting layout / specification section → engineer responds
+  • Proposal with technical details + budget estimate → within 1 business day
+  • Sample units available before production commitment
+  • Lead times confirmed in writing with quotation
+  • Consolidated shipping for whole-project orders
+  • One warranty contact for entire project scope

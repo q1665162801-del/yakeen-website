@@ -11,7 +11,7 @@
 
 body#yakeen-page .home-hero {
   position: relative;
-  min-height: 100vh;
+  min-height: 80vh;
   display: flex;
   align-items: center;
   justify-content: flex-start;
@@ -26,15 +26,15 @@ body#yakeen-page .home-hero-bg {
   background-size: cover;
   background-position: center center;
   z-index: var(--z-base);
-  filter: saturate(0.85) brightness(0.95);
+  filter: saturate(0.85) brightness(0.88);
 }
 
 body#yakeen-page .home-hero-overlay {
   position: absolute;
   top: 0; left: 0; right: 0; bottom: 0;
   background:
-    linear-gradient(105deg, rgba(26, 20, 12, 0.65) 0%, rgba(26, 20, 12, 0.5) 20%, rgba(26, 20, 12, 0.3) 40%, rgba(26, 20, 12, 0.12) 60%, rgba(26, 20, 12, 0.04) 80%, rgba(26, 20, 12, 0) 100%),
-    linear-gradient(180deg, rgba(26, 20, 12, 0.25) 0%, rgba(26, 20, 12, 0) 25%, rgba(26, 20, 12, 0) 65%, rgba(26, 20, 12, 0.35) 100%);
+    linear-gradient(105deg, rgba(26, 20, 12, 0.72) 0%, rgba(26, 20, 12, 0.56) 20%, rgba(26, 20, 12, 0.34) 40%, rgba(26, 20, 12, 0.14) 60%, rgba(26, 20, 12, 0.04) 80%, rgba(26, 20, 12, 0) 100%),
+    linear-gradient(180deg, rgba(26, 20, 12, 0.3) 0%, rgba(26, 20, 12, 0) 25%, rgba(26, 20, 12, 0) 65%, rgba(26, 20, 12, 0.4) 100%);
   z-index: var(--z-raised);
 }
 
@@ -543,6 +543,23 @@ body#yakeen-page .page-hero .hero-stats-row .hero-stat-divider {
 }
 
 /* ============================================================
+   Home Trust Bar — stats moved outside hero as clean strip
+   ============================================================ */
+
+body#yakeen-page .home-trust-bar {
+  padding: 20px 0;
+  background: var(--color-bg-darker);
+  border-top: 1px solid rgba(245, 240, 227, 0.08);
+}
+
+body#yakeen-page .home-trust-bar .hero-stats-bar {
+  margin-top: 0;
+  padding: 12px 0;
+  border-top: none;
+  min-height: auto;
+}
+
+/* ============================================================
    响应式
    ============================================================ */
 
@@ -591,7 +608,7 @@ body#yakeen-page .page-hero .hero-stats-row .hero-stat-divider {
 
   body#yakeen-page .home-hero,
   body#yakeen-page .hero-global {
-    min-height: auto;
+    min-height: 100vh;
   }
 
   body#yakeen-page .home-hero-inner,

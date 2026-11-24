@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a1628"/>
+      <stop offset="50%" stop-color="#1a2a4a"/>
+      <stop offset="100%" stop-color="#0d1f3c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="85%" cy="40%" r="45%">
+      <stop offset="0%" stop-color="rgba(255,180,80,0.35)"/>
+      <stop offset="50%" stop-color="rgba(255,140,60,0.15)"/>
+      <stop offset="100%" stop-color="rgba(255,100,40,0)"/>
+    </radialGradient>
+    <linearGradient id="textGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5d78a"/>
+      <stop offset="100%" stop-color="#d4a843"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="500" fill="url(#bg)"/>
+  <rect width="1200" height="500" fill="url(#glow)"/>
+
+  <!-- subtle grid -->
+  <g stroke="rgba(255,255,255,0.04)" stroke-width="1">
+    <line x1="0" y1="100" x2="1200" y2="100"/>
+    <line x1="0" y1="200" x2="1200" y2="200"/>
+    <line x1="0" y1="300" x2="1200" y2="300"/>
+    <line x1="0" y1="400" x2="1200" y2="400"/>
+  </g>
+
+  <!-- abstract building silhouettes -->
+  <g fill="rgba(255,255,255,0.08)">
+    <rect x="850" y="180" width="60" height="280"/>
+    <rect x="920" y="120" width="45" height="340"/>
+    <rect x="975" y="200" width="50" height="260"/>
+    <rect x="1035" y="80" width="55" height="380"/>
+    <rect x="1100" y="160" width="40" height="300"/>
+  </g>
+
+  <!-- warm window lights -->
+  <g fill="rgba(255,180,80,0.55)">
+    <rect x="860" y="200" width="8" height="8"/>
+    <rect x="880" y="200" width="8" height="8"/>
+    <rect x="860" y="230" width="8" height="8"/>
+    <rect x="880" y="230" width="8" height="8"/>
+    <rect x="860" y="260" width="8" height="8"/>
+    <rect x="880" y="260" width="8" height="8"/>
+    <rect x="860" y="290" width="8" height="8"/>
+    <rect x="880" y="290" width="8" height="8"/>
+    <rect x="860" y="320" width="8" height="8"/>
+    <rect x="880" y="320" width="8" height="8"/>
+    <rect x="860" y="350" width="8" height="8"/>
+    <rect x="880" y="350" width="8" height="8"/>
+    <rect x="860" y="380" width="8" height="8"/>
+    <rect x="880" y="380" width="8" height="8"/>
+    <rect x="930" y="140" width="6" height="6"/>
+    <rect x="942" y="140" width="6" height="6"/>
+    <rect x="930" y="170" width="6" height="6"/>
+    <rect x="942" y="170" width="6" height="6"/>
+    <rect x="930" y="200" width="6" height="6"/>
+    <rect x="942" y="200" width="6" height="6"/>
+    <rect x="930" y="230" width="6" height="6"/>
+    <rect x="942" y="230" width="6" height="6"/>
+    <rect x="930" y="260" width="6" height="6"/>
+    <rect x="942" y="260" width="6" height="6"/>
+    <rect x="930" y="290" width="6" height="6"/>
+    <rect x="942" y="290" width="6" height="6"/>
+    <rect x="930" y="320" width="6" height="6"/>
+    <rect x="942" y="320" width="6" height="6"/>
+    <rect x="930" y="350" width="6" height="6"/>
+    <rect x="942" y="350" width="6" height="6"/>
+    <rect x="930" y="380" width="6" height="6"/>
+    <rect x="942" y="380" width="6" height="6"/>
+    <rect x="930" y="410" width="6" height="6"/>
+    <rect x="942" y="410" width="6" height="6"/>
+  </g>
+
+  <!-- decorative light beam -->
+  <polygon points="500,0 520,0 650,500 470,500" fill="rgba(255,200,100,0.04)"/>
+
+  <!-- separator line -->
+  <rect x="80" y="295" width="60" height="2" fill="url(#textGold)"/>
+
+  <!-- YAKEEN LIGHTING brand -->
+  <text x="80" y="230" font-family="Georgia, 'Times New Roman', serif" font-size="72" font-weight="bold" fill="white" letter-spacing="2">YAKEEN</text>
+  <text x="80" y="310" font-family="Georgia, 'Times New Roman', serif" font-size="72" font-weight="bold" fill="url(#textGold)" letter-spacing="2">LIGHTING</text>
+
+  <!-- slogan -->
+  <text x="80" y="370" font-family="Arial, sans-serif" font-size="18" fill="rgba(255,255,255,0.85)" letter-spacing="3">SPECIFICATION-GRADE ARCHITECTURAL LIGHTING</text>
+
+  <!-- GCC markets -->
+  <text x="80" y="420" font-family="Arial, sans-serif" font-size="14" fill="rgba(255,255,255,0.6)" letter-spacing="2">SAUDI ARABIA  ·  UAE  ·  QATAR  ·  KUWAIT  ·  OMAN  ·  BAHRAIN</text>
+</svg>
