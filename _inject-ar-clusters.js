@@ -49,18 +49,20 @@ const GCC_COUNTRIES_M = COUNTRIES_AR.map(([code, name]) =>
 ).join('\n');
 
 const CERTS_GCC_COMMON = [
-  ['g-mark-certification-guide', 'علامة الخليج (G-Mark)'],
-  ['saso-2902-complete-guide', 'ساسو ٢٩٠٢ (السعودية)'],
-  ['saber-registration-guide', 'تسجيل سابر'],
-  ['esma-ecas-uae-lighting-guide', 'نظام ECAS الإماراتي'],
-  ['photometric-testing-ies-files', 'الاختبار الضوئي وملفات IES'],
+  // [blogSlug, label] — use *-ar.html only if file exists, otherwise EN .html
+  ['g-mark-certification-guide', 'علامة الخليج (G-Mark)', false],  // no AR blog
+  ['saso-certification-guide', 'شهادات ساسو', true],
+  ['saber-registration-guide', 'تسجيل سابر', true],
+  ['esma-ecas-uae-lighting-guide', 'نظام ECAS الإماراتي', true],
+  ['photometric-testing-ies-files', 'الاختبار الضوئي وملفات IES', true],
 ];
 
 function certLinksForProducts(depth) {
   const prefix = depth === 1 ? '../' : '../../';
-  const items = CERTS_GCC_COMMON.map(([slug, label]) =>
-    `      <a href="${prefix}blog/${slug}-ar.html">${label}</a>`
-  ).join('\n');
+  const items = CERTS_GCC_COMMON.map(([slug, label, hasAr]) => {
+    const ext = hasAr ? '-ar.html' : '.html';
+    return `      <a href="${prefix}blog/${slug}${ext}">${label}</a>`;
+  }).join('\n');
   return items + `\n      <a href="${prefix}certifications-ar.html">جميع شهادات دول الخليج</a>`;
 }
 
