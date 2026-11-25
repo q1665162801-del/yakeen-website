@@ -276,16 +276,18 @@ function buildPageSchema(fm, base) {
     // GCC country center coordinates — used for geoShape so Google and AI
     // engines can map which physical markets we cover. Lat/long are the
     // approximate geographic center of each country for a 300km service radius.
+    // Lookup by countryCode (ISO 3166-1 alpha-2) so both EN and AR pages find
+    // the same coordinates regardless of language.
     const GCC_GEO = {
-      'Saudi Arabia':   { lat: 23.8859, lng: 45.0792 },
-      'United Arab Emirates': { lat: 24.4539, lng: 54.3773 },
-      'Qatar':          { lat: 25.3548, lng: 51.1839 },
-      'Kuwait':         { lat: 29.3759, lng: 47.9774 },
-      'Oman':           { lat: 20.5937, lng: 55.9754 },
-      'Bahrain':        { lat: 26.0667, lng: 50.5577 },
+      SA: { lat: 23.8859, lng: 45.0792 },
+      AE: { lat: 24.4539, lng: 54.3773 },
+      QA: { lat: 25.3548, lng: 51.1839 },
+      KW: { lat: 29.3759, lng: 47.9774 },
+      OM: { lat: 20.5937, lng: 55.9754 },
+      BH: { lat: 26.0667, lng: 50.5577 },
     };
     const countryName = fm.countryName || '';
-    const geoCoord = GCC_GEO[countryName];
+    const geoCoord = GCC_GEO[fm.countryCode || ''];
     const service = {
       '@context': 'https://schema.org',
       '@type': 'Service',
