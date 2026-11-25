@@ -116,6 +116,41 @@ function buildPageSchema(fm, base) {
     if (fm.expertiseLevel) article.educationalLevel = fm.expertiseLevel;
 
     schemas.push(article);
+
+    // Blog GeoShape — opt-in via front-matter countryCode.
+    // When an article focuses on a specific GCC market, emit a lightweight
+    // Service+GeoShape so AI engines know which country the content covers.
+    // Same GCC_GEO lookup as country pages (ISO alpha-2 keys, language-agnostic).
+    if (fm.countryCode) {
+      const BLOG_GEO = {
+        SA: { lat: 23.8859, lng: 45.0792 },
+        AE: { lat: 24.4539, lng: 54.3773 },
+        QA: { lat: 25.3548, lng: 51.1839 },
+        KW: { lat: 29.3759, lng: 47.9774 },
+        OM: { lat: 20.5937, lng: 55.9754 },
+        BH: { lat: 26.0667, lng: 50.5577 },
+      };
+      const geoCoord = BLOG_GEO[fm.countryCode];
+      if (geoCoord) {
+        schemas.push({
+          '@context': 'https://schema.org',
+          '@type': 'Service',
+          name: fm.title,
+          description: fm.description,
+          url: fm.canonical,
+          provider: {
+            '@type': 'Organization',
+            name: 'Yakeen Lighting',
+            url: SITE_BASE,
+          },
+          areaServed: [{
+            '@type': 'GeoShape',
+            circle: `${geoCoord.lat}, ${geoCoord.lng} 300000`,
+          }],
+          serviceType: 'Lighting Certification Guidance',
+        });
+      }
+    }
   }
 
   // Product pages use Service schema — Yakeen sells custom lighting engineering
