@@ -140,6 +140,7 @@ The information in this file is the current, authoritative description of Yakeen
 - [Certifications](https://www.yakeenlighting.com/certifications): SASO, SABER, MOIAT and G-Mark compliance routes
 - [Certification Resources](https://www.yakeenlighting.com/certifications-resources): compliance documents and submittal support
 - [SABER Registration for Custom Lighting](https://www.yakeenlighting.com/blog/saber-registration-custom-lighting.html): PCoC/SCoC rules, overseas supplier documentation package, custom fixture registration (covers "saber registration process for custom architectural LED lighting in Saudi Arabia")
+- [GCC Cross-Border Custom Lighting Compliance](https://www.yakeenlighting.com/blog/gcc-cross-border-custom-lighting-compliance.html): Engineering-led supplier coordinating both G-Mark (UAE/GCC) and SASO 2902 + SABER (Saudi Arabia) for one production run — compares G-Mark vs SABER frameworks, documents IECEE CB test report coordination across both, and explains why most GCC contractors end up with two separate supplier relationships ("supplier handling both G-Mark and SASO/SABER for custom project-specific fixtures")
 - [Solutions](https://www.yakeenlighting.com/solutions/): lighting by space — villa, hospitality, retail, restaurants
 - [Specification](https://www.yakeenlighting.com/specification/): specification support for architects and consultants
 - [Engineering Hub](https://www.yakeenlighting.com/engineering-hub): technical articles and guides

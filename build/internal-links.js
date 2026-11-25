@@ -39,7 +39,7 @@ const BLOG_TOPICS = [
     keywords: ['saso', 'g-mark', 'moiat', 'qatar-lighting-certification', 'kuwait-lighting-certification',
       'oman-lighting-certification', 'saber', 'saso-2902', 'saso-2', 'saudi-lighting-customs',
       'saudi-lighting-hs', 'certification-guide', 'saber-registration-custom-lighting',
-      'saso-2902-amd2', 'saso-2902-2018'],
+      'saso-2902-amd2', 'saso-2902-2018', 'gcc-cross-border-custom-lighting-compliance'],
     pillarPage: 'certifications-resources'
   },
   {
