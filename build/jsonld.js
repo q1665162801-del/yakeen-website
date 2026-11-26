@@ -379,8 +379,10 @@ function buildPageSchema(fm, base) {
     schemas.push(service);
   }
 
-  // FAQ schema (opt-in via front-matter faq: true)
-  if (fm.faq === true) {
+  // FAQ schema (opt-in via front-matter faq: true). Skipped when the page
+  // already provides its own extractable FAQ section (hasOwnFaq), so two
+  // competing FAQPage schemas are never emitted for the same URL.
+  if (fm.faq === true && !fm.hasOwnFaq) {
     const faqSchema = {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
@@ -534,11 +536,16 @@ function extractFaqSchema(html, canonical) {
 
   // Strategy 3: heading containing "FAQ" / "Frequently Asked" (legacy pattern)
   if (!faqSection) {
-    const faqHeadingRegex = /<h[23][^>]*>\s*.*?(FAQ|Frequently Asked Questions|Frequently Asked).*?<\/h[23]>/i;
+    const faqHeadingRegex = /<h[23][^>]*>\s*.*?(FAQ|Frequently Asked Questions|Frequently Asked|الأسئلة الشائعة|أسئلة شائعة).*?<\/h[23]>/i;
     const faqMatch = html.match(faqHeadingRegex);
     if (faqMatch) {
       const start = faqMatch.index + faqMatch[0].length;
-      const end = html.indexOf('</section>', start);
+      // Stop at the earliest plausible boundary so trailing blocks (CTA, related
+      // links) are not mistaken for Q&A pairs.
+      const boundaries = ['</section>', '</article>', 'class="article-cta"']
+        .map(marker => html.indexOf(marker, start))
+        .filter(idx => idx !== -1);
+      const end = boundaries.length ? Math.min(...boundaries) : -1;
       faqSection = html.slice(start, end !== -1 ? end : undefined);
     }
   }

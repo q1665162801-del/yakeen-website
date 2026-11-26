@@ -180,6 +180,10 @@ function buildPage(pagePath, templates, buildAssets = {}) {
     ? buildBreadcrumbSchema(breadcrumbItems, canonical)
     : '';
 
+  // Prefer the page's own FAQ section. The curated site-level FAQ (declared via
+  // `faq: true`) is only a fallback for pages with no extractable FAQ.
+  const ownFaq = extractFaqSchema(pageContent, canonical);
+
   // Template variables
   const vars = {
     title: fm.title || 'Yakeen Lighting',
@@ -199,11 +203,11 @@ function buildPage(pagePath, templates, buildAssets = {}) {
     pageClass: `${autoPageClass}${fm.pageClass ? ' ' + fm.pageClass : ''}${fm.type === 'country' ? ' gcc-country-page' : ''}`.trim(),
     canonical,
     hreflangTags,
-    pageSchema: buildPageSchema({ ...fm, canonical }, base),
+    pageSchema: buildPageSchema({ ...fm, canonical, hasOwnFaq: !!ownFaq }, base),
     breadcrumbSchema,
-    // Pages that declare `faq: true` already get a curated FAQPage schema from
-    // buildPageSchema — skip auto-extraction to avoid emitting it twice.
-    faqSchema: fm.faq === true ? '' : extractFaqSchema(pageContent, canonical),
+    // Emit the page's own extracted FAQ when present; buildPageSchema skips its
+    // curated fallback in that case, so the FAQPage is never emitted twice.
+    faqSchema: ownFaq,
     arSwitchUrl,
     hasArVersion,
     arPartialClass: hasArVersion ? '' : 'nav-link--ar-partial',
