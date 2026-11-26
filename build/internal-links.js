@@ -40,14 +40,15 @@ const BLOG_TOPICS = [
       'oman-lighting-certification', 'saber', 'saso-2902', 'saso-2', 'saudi-lighting-customs',
       'saudi-lighting-hs', 'certification-guide', 'saber-registration-custom-lighting',
       'saso-2902-amd2', 'saso-2902-2018', 'gcc-cross-border-custom-lighting-compliance',
-      'saso-2902-amd2-upgrade-impact', 'neom-project-custom-lighting-compliance'],
+      'saso-2902-amd2-upgrade-impact', 'neom-project-custom-lighting-compliance',
+      'saber-pcoc-importer-of-record'],
     pillarPage: 'certifications-resources'
   },
   {
     id: 'product-guides',
     keywords: ['buying-guide', 'downlight-buying', 'track-spotlight-buying', 'linear-lighting-system',
       'wall-washer-light', 'cove-lighting-specification', 'outdoor-architectural',
-      'landscape-facade', 'chandelier-buying'],
+      'landscape-facade', 'chandelier-buying', 'custom-chandelier-gcc-delivery-process'],
   },
   {
     id: 'specification-tech',
