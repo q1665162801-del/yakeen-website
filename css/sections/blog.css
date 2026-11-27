@@ -290,6 +290,30 @@
 }
 
 /* ============================================================
+   ARTICLE FIGURE — one supporting image inside the article body
+   ============================================================ */
+
+.article-figure {
+  margin: 32px 0;
+}
+
+.article-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+}
+
+.article-figure figcaption {
+  margin-top: 10px;
+  font-family: var(--font-mono, 'Inter', sans-serif);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--color-text-tertiary, var(--color-text-secondary));
+}
+
+/* ============================================================
    ARTICLE DECISION BLOCK — budget band / lead time / inputs
    Sits immediately before the end-of-article CTA. Uses logical
    properties so the gold rail flips correctly on RTL pages.
