@@ -403,6 +403,56 @@
   border-bottom: none;
 }
 
+/* Article-body tables: same visual system as .compare-table, left-aligned for prose.
+   .article-table = older posts; .checklist-table = checklist-style conversions. */
+.article-table,
+.checklist-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin: 24px 0;
+}
+
+.article-table th, .article-table td,
+.checklist-table th, .checklist-table td {
+  padding: 12px 16px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.article-table th,
+.checklist-table th {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wider);
+  color: var(--color-text-tertiary);
+  font-weight: 500;
+  background: var(--color-bg-surface);
+}
+
+.article-table tbody tr:last-child td,
+.checklist-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+[dir="rtl"] .article-table th, [dir="rtl"] .article-table td,
+[dir="rtl"] .checklist-table th, [dir="rtl"] .checklist-table td {
+  text-align: right;
+}
+
+@media (max-width: 640px) {
+  .article-table, .checklist-table, .compare-table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
 .check-mark {
   color: #0A7A50;
   font-weight: 600;
