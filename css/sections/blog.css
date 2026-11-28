@@ -422,6 +422,23 @@
   gap: 12px;
 }
 
+.article-decision-download {
+  margin: 18px 0 0;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.article-decision-download a {
+  color: var(--color-gold-primary);
+  text-decoration: none;
+  border-bottom: 1px solid var(--color-border-gold);
+}
+
+.article-decision-download a:hover {
+  color: var(--color-gold-dark);
+  border-bottom-color: var(--color-gold-dark);
+}
+
 @media (max-width: 640px) {
   .article-decision {
     padding: 24px 20px;
