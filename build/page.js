@@ -335,7 +335,10 @@ ${scripts}
   const outPath = path.join(DIST, relPath);
   writeFile(outPath, html);
 
-  return { relPath, title: fm.title, lang, navVariant };
+  // Expose robots + canonical to sitemap builder so noindex pages stay out
+  // of the list (GSC flags 404/noindex conflict when sitemap points to pages
+  // that ask crawlers not to index — terms/privacy are the regular ones here).
+  return { relPath, title: fm.title, lang, navVariant, robots: fm.robots, canonical };
 }
 
 // ─── Load templates from disk ───

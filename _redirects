@@ -1,5 +1,14 @@
-﻿﻿﻿﻿﻿﻿﻿﻿﻿# ============================================================
+# ============================================================
 # Yakeen Lighting — URL Redirects (Cloudflare Pages)
+# ============================================================
+
+# ── MUST STAY AT TOP: GSC-reported broken redirects override all phases ──
+# saso-certification-guide is the #1 GSC complaint (404 after 301 to index-ar)
+# CF Pages matches top-down; put it here BEFORE any /ar/blog/* wildcard
+/ar/blog/saso-certification-guide/   /blog/saso-2902-complete-guide-ar   301
+/ar/blog/saso-certification-guide    /blog/saso-2902-complete-guide-ar   301
+
+# ============================================================
 # Phase 4 URL Architecture Migration
 # ============================================================
 # IMPORTANT: Source files for these old URLs have been moved to _archive/legacy-pages/
@@ -587,5 +596,20 @@
 /blog/choose-led-supplier-china-guide /blog/ 301
 /blog/led-downlight-buying-guide-middle-east /blog/ 301
 /product-wall-washer.html / 301
+
+# ============================================================
+# Phase 9.5 — GSC 旧 slug 精确跳转（必须在 Phase 6 通配规则之前）
+# 通配规则 /ar/blog/* 在 Phase 6 会吞掉所有旧博客 slug，精确规则必须先匹配
+# 数据采集日期：2026-12-04
+# ============================================================
+
+# 旧 AI 助手页 — 废弃旧功能，跳首页
+/ar/ai-assistant/                                  /index-ar                                              301
+/ar/ai-assistant                                   /index-ar                                              301
+
+# 旧首页版本 — 保险起见补两条
+/index-v2                                          /                                                      301
+/index-v2.html                                     /                                                      301
+
 /ar/blog/* /blog/index-ar 301
 /ar/* /index-ar 301

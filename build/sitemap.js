@@ -83,6 +83,10 @@ function buildSitemap(pages) {
     const relPath = page.relPath.replace(/\\/g, '/'); // Normalize to forward slashes for URLs
     if (relPath === '404.html' || relPath === 'offline.html' || relPath === 'thank-you.html') continue;
 
+    // P0: skip noindex pages — GSC flags 404/noindex conflict when sitemap lists
+    // pages that ask crawlers not to index. terms, privacy are the two regular pages with this.
+    if (page.robots && /noindex/i.test(page.robots)) continue;
+
     const urlPath = toUrlPath(relPath);
     const loc = SITE_BASE + urlPath;
     const lang = page.lang || 'en';
