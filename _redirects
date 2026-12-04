@@ -9,6 +9,30 @@
 /ar/blog/saso-certification-guide    /blog/saso-2902-complete-guide-ar   301
 
 # ============================================================
+# Phase 9.6 — GSC "已抓取·尚未编入索引" 91 条修复
+# 数据采集日期：2026-12-04
+# 这些精确规则必须在底部 /ar/blog/* 和 /ar/* 通配规则之前
+# ============================================================
+
+# 4 个真 404 + noindex → 有对应新页的精确跳转
+/blog/hotel-lighting-design/                    /blog/gcc-hotel-lighting                 301
+/blog/hotel-lighting-design                     /blog/gcc-hotel-lighting                 301
+/blog/hotel-lighting-design-guide               /blog/hotel-lighting-specification-guide 301
+/blog/hotel-lighting-design-guide/              /blog/hotel-lighting-specification-guide 301
+/china-commercial-lighting/                     /china-vs-european-lighting              301
+/china-commercial-lighting                      /china-vs-european-lighting              301
+/led-lighting-supplier-guide/                   /architectural-lighting-supplier         301
+/led-lighting-supplier-guide                    /architectural-lighting-supplier         301
+
+# 3 个被通配规则吞掉的旧 slug → 精确对应新页
+/ar/blog/g-mark-certification-guide             /blog/g-mark-certification-guide-ar      301
+/ar/blog/g-mark-certification-guide/            /blog/g-mark-certification-guide-ar      301
+/ar/privacy-policy                              /privacy                                 301
+/ar/privacy-policy/                             /privacy                                 301
+/ar/certifications                              /certifications-ar                       301
+/ar/certifications/                             /certifications-ar                       301
+
+# ============================================================
 # Phase 4 URL Architecture Migration
 # ============================================================
 # IMPORTANT: Source files for these old URLs have been moved to _archive/legacy-pages/
