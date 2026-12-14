@@ -46,6 +46,8 @@ dateModified: "2026-12-04"
     <li><a href="#false-color">Reading false color maps</a></li>
     <li><a href="#mistakes">Common mistakes in calculations</a></li>
     <li><a href="#reporting">Presenting results to clients</a></li>
+    <li><a href="#maintenance">Maintenance factor</a></li>
+    <li><a href="#submission">What a submission has to contain</a></li>
     <li><a href="#support">How Yakeen supports calculation work</a></li>
   </ul>
       </aside>
@@ -233,6 +235,67 @@ dateModified: "2026-12-04"
 
 <p>A report built this way answers the review questions before they are asked, and it survives value engineering without losing the design intent.</p>
 
+<h2 id="maintenance">Maintenance factor: the quiet number in every file</h2>
+
+<p>Every result in a DIALux report is divided by a maintenance factor before it reaches the page. The factor covers three things at once: dirt on the luminaire, dirt on the room surfaces, and the lumen depreciation of the source over the maintenance cycle. It is a planning decision rather than a calculation output, and it should be agreed in the specification before anyone runs the file.</p>
+
+<ul>
+  <li><strong>0.80</strong> &mdash; clean interior, planned cleaning cycle, sealed luminaires, a source with a flat depreciation curve. Plant rooms and service corridors rarely sit here.</li>
+  <li><strong>0.70</strong> &mdash; the usual planning value for GCC interiors: dust load, continuous air-conditioning cycling, and a cleaning schedule that exists on paper more often than in the calendar.</li>
+  <li><strong>0.60</strong> &mdash; inaccessible positions: atria, domes, double-height lobbies and facades where the cleaning interval is measured in years rather than months.</li>
+</ul>
+
+<p>The difference is not academic. A 0.70 factor applied instead of 0.80 takes roughly one eighth off the delivered illuminance, which on a 300 lx target is the difference between passing and failing a handover measurement. A file run at 0.80 for a dome cove will report a number the building cannot deliver on the day it opens; the same file at 0.60 shows that the design needs more light, which is the point of running it at all.</p>
+
+<p>Agree the factor, the cleaning interval and the depreciation assumption at design stage, write all three into the specification, and the calculation stops being a negotiating document at handover.</p>
+
+<h2 id="submission">What a calculation submission has to contain</h2>
+
+<p>A reviewer cannot approve a number without the assumptions behind it. Six items turn a DIALux output into a submission that closes a submittal:</p>
+
+<ol>
+  <li><strong>The luminaire, not a placeholder.</strong> Each fixture in the model must carry the photometric file of the actual specified model and variant. A generic downlight with plausible numbers produces a plausible report for a product nobody is buying.</li>
+  <li><strong>The room as built.</strong> Reflectances for ceiling, walls and floor, the real ceiling height, and the working plane height. A 2.7 m model of a 3.4 m room is a different project.</li>
+  <li><strong>The maintenance factor</strong> with the cleaning interval it assumes.</li>
+  <li><strong>The measuring grid.</strong> Grid spacing, its offset from the walls, and whether the figure quoted is an average, a minimum or a uniformity ratio. Average illuminance alone hides a dark corner.</li>
+  <li><strong>Daylight stated separately.</strong> If the model includes daylight, the report has to say which hour and which sky it assumed, or the electric lighting result cannot be read out of it.</li>
+  <li><strong>The zones that fail.</strong> A submission that shows only the compliant rooms is incomplete by definition.</li>
+</ol>
+
+<table class="compare-table">
+  <thead>
+    <tr>
+      <th>Item</th>
+      <th>What a reviewable file shows</th>
+      <th>What gets sent back</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Photometry</td>
+      <td>IES file named to the specified model and variant</td>
+      <td>A catalogue family average, or a similar-looking product</td>
+    </tr>
+    <tr>
+      <td>Maintenance</td>
+      <td>Factor stated with its cleaning interval</td>
+      <td>A default left at 0.80 for an inaccessible ceiling</td>
+    </tr>
+    <tr>
+      <td>Results</td>
+      <td>Average, minimum and uniformity, grid stated</td>
+      <td>One average figure for the whole floor plate</td>
+    </tr>
+    <tr>
+      <td>Scope</td>
+      <td>Every room in the package, including the ones that fail</td>
+      <td>Only the rooms that pass</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Where the specification is decorative rather than task-based &mdash; a chandelier over a majlis, for instance &mdash; the calculation still matters, but it is measuring an effect rather than a task. The load and fixing side of the same fixture is covered on <a href="/products/custom-chandeliers/">the bespoke chandelier range</a>, and a worked package is set out in <a href="/projects/hotel-lobby-lighting/">the hotel lobby project profile</a>.</p>
+
 <h2 id="support">How Yakeen supports calculation work</h2>
 
 <p>We provide complete calculation support for architects, lighting designers, and MEP consultants working on projects with our fixtures. Our process:</p>
@@ -265,6 +328,21 @@ dateModified: "2026-12-04"
       <div class="faq-item">
         <h3>Can calculations replace a mock-up?</h3>
         <p>No. Calculations verify levels and uniformity; a mock-up verifies appearance, finish and shadow behaviour.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>What maintenance factor should a GCC project use?</h3>
+        <p>0.70 is the usual planning value for conditioned interiors with a real cleaning cycle. Use 0.60 for inaccessible positions such as domes, atria and facades, and 0.80 only where the cleaning interval and the sealed luminaire construction both support it.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Can a DIALux file be used for a building permit submission?</h3>
+        <p>Not on its own. A calculation verifies the design; a permit or energy-compliance submission normally needs the registered product, the test report and the certificate for that model. Use the calculation to confirm the design before those documents are raised.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>How long does a lighting calculation take to produce?</h3>
+        <p>One room type is a few days once the layout and the fixture selection are fixed. A full package of twenty room types takes longer for a different reason: each one needs its own reflectance set, working plane and grid, and those have to come from the drawings rather than from a template.</p>
       </div>
 
     </div>

@@ -41,6 +41,7 @@ dateModified: "2026-12-04"
     <li><a href="#saso">SASO IECEE Recognition Certificate</a></li>
     <li><a href="#g-mark">G-Mark (GCC Conformity Marking)</a></li>
     <li><a href="#energy">Energy efficiency requirements</a></li>
+    <li><a href="#timeline">How long each step takes</a></li>
     <li><a href="#verify">How to verify certification</a></li>
     <li><a href="#pitfalls">Common pitfalls and how to avoid them</a></li>
   </ul>
@@ -146,6 +147,54 @@ dateModified: "2026-12-04"
   effective date.
 </p>
 
+<h2 id="timeline">How long each step takes, and what can overlap</h2>
+
+<p>The steps are serial in one direction only: the model has to exist before it can be tested, and the certificate has to exist before a consignment certificate can be raised. Everything else can overlap, and most of the schedule saving on a Saudi project comes from deciding what to run in parallel rather than from chasing the body.</p>
+
+<table class="compare-table">
+  <thead>
+    <tr>
+      <th>Step</th>
+      <th>Typical duration</th>
+      <th>What it can overlap</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>CB test report, new model</td>
+      <td>Weeks, not days</td>
+      <td>Mechanical and optical design freeze</td>
+    </tr>
+    <tr>
+      <td>SASO IECEE recognition</td>
+      <td>After the CB report is complete</td>
+      <td>Energy efficiency testing on the same sample</td>
+    </tr>
+    <tr>
+      <td>Energy efficiency registration</td>
+      <td>Weeks, per model and variant</td>
+      <td>Production, but not shipment</td>
+    </tr>
+    <tr>
+      <td>G-Mark, where required</td>
+      <td>Longest of the set, because of the site audit</td>
+      <td>Everything else, if started at design stage</td>
+    </tr>
+    <tr>
+      <td>SABER PCoC</td>
+      <td>Days once the document set is complete</td>
+      <td>Nothing &mdash; it is the gate</td>
+    </tr>
+    <tr>
+      <td>SCoC, per consignment</td>
+      <td>Days, per shipment</td>
+      <td>Freight booking and customs filing</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Durations vary by body, by model family and by whether the laboratory has already seen the product, so treat the column as a planning shape rather than a promise. What does not vary is the dependency: a driver substituted on the line after certification changes the model, and every document downstream of it has to be raised again.</p>
+
 <h2 id="verify">How to verify certification</h2>
 
 <p>Any lighting provider can say their products are certified. Verifying it takes a bit more work. Here is what to check:</p>
@@ -216,6 +265,16 @@ dateModified: "2026-12-04"
       <div class="faq-item">
         <h3>Is SASO 2902 mandatory for every fixture?</h3>
         <p>No. Several categories are exempt under AMD2, but the exemption must be stated in the SABER record.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>How long does SASO certification take for a new fixture?</h3>
+        <p>The sequence is the schedule: CB report, then recognition, then energy registration, then the consignment certificate. Each step is measured in weeks for a new model family and in days where a valid report already exists. Only the first step needs the finished product; the rest can overlap with production.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Can a shipment leave before the SCoC is issued?</h3>
+        <p>It can leave, but it cannot clear. The consignment certificate is raised against the shipment, so the documents have to exist before the goods reach the port. Raising it after arrival converts a compliance task into a storage cost.</p>
       </div>
 
     </div>
