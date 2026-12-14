@@ -169,6 +169,13 @@
   align-items: start;
 }
 
+/* Single-column article (no TOC): keep the reading measure instead of
+   stretching the text across the whole container. */
+.article-container--single {
+  grid-template-columns: minmax(0, 820px);
+  justify-content: center;
+}
+
 .article-toc {
   position: sticky;
   top: 120px;

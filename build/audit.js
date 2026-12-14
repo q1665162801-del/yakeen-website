@@ -291,6 +291,35 @@ function checkDuplicateParagraphs() {
   };
 }
 
+// 15. 文章栅格结构 — .article-container 是两列栅格，第一个子元素必须是 <aside>，
+// 否则内层会被挤进 240px 窄列（正文变成一条竖排）。单列版用 --single 标记豁免。
+function checkArticleGrid() {
+  const hits = [];
+  (function walk(dir) {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, e.name);
+      if (e.isDirectory()) { walk(p); continue; }
+      if (!e.name.endsWith('.html')) continue;
+      const rel = path.relative(DIST, p);
+      const html = fs.readFileSync(p, 'utf8');
+      const re = /<div class="container article-container([^"]*)">([\s\S]{0,400})/g;
+      let m;
+      while ((m = re.exec(html)) !== null) {
+        if (m[1].includes('--single')) continue;
+        const next = m[2].replace(/<!--[\s\S]*?-->/g, '').trimStart();
+        if (!next.startsWith('<aside')) {
+          hits.push(rel + ' → ' + next.slice(0, 40));
+        }
+      }
+    }
+  })(DIST);
+  return {
+    name: '文章栅格结构',
+    ok: hits.length === 0,
+    detail: hits.length ? `${hits.length} 页栅格首子元素不是 aside: ${hits.slice(0, 5).join('; ')}` : '结构正确',
+  };
+}
+
 // 运行全部检查
 const checks = [
   checkDistFiles(),
@@ -307,6 +336,7 @@ const checks = [
   checkInternalRefs(),
   checkDates(),
   checkDuplicateParagraphs(),
+  checkArticleGrid(),
 ];
 
 console.log('\n🔍 全站审计报告\n' + '='.repeat(50));
