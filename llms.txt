@@ -199,3 +199,9 @@ https://www.yakeenlighting.com/blog/majlis-chandelier-design-guide-ar.html
 - [Kuwait](https://www.yakeenlighting.com/markets/kuwait)
 - [Oman](https://www.yakeenlighting.com/markets/oman)
 - [Bahrain](https://www.yakeenlighting.com/markets/bahrain)
+
+## Complete page index (auto-generated at build)
+
+<!--AUTO:PAGES-->
+<!--/AUTO:PAGES-->
+
