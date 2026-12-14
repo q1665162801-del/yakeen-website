@@ -264,6 +264,33 @@ function checkDates() {
   return { name: '日期不越界', ok: hits.length === 0, detail: hits.length ? `${hits.length} 处未来日期: ${hits.slice(0, 5).join('; ')}` : '无未来日期' };
 }
 
+// 14. 相邻重复段落 — 批量编辑最容易留下的痕迹（同一段被插入两次）
+function checkDuplicateParagraphs() {
+  const hits = [];
+  (function walk(dir) {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, e.name);
+      if (e.isDirectory()) { walk(p); continue; }
+      if (!e.name.endsWith('.html')) continue;
+      const rel = path.relative(DIST, p);
+      const html = fs.readFileSync(p, 'utf8');
+      const paras = [...html.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/g)]
+        .map((m) => m[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim())
+        .filter((t) => t.length > 40);
+      for (let i = 1; i < paras.length; i++) {
+        if (paras[i] === paras[i - 1]) {
+          hits.push(rel + ' → "' + paras[i].slice(0, 60) + '…"');
+        }
+      }
+    }
+  })(DIST);
+  return {
+    name: '相邻重复段落',
+    ok: hits.length === 0,
+    detail: hits.length ? `${hits.length} 处重复段落: ${hits.slice(0, 5).join('; ')}` : '无重复段落',
+  };
+}
+
 // 运行全部检查
 const checks = [
   checkDistFiles(),
@@ -279,6 +306,7 @@ const checks = [
   checkPriceLeak(),
   checkInternalRefs(),
   checkDates(),
+  checkDuplicateParagraphs(),
 ];
 
 console.log('\n🔍 全站审计报告\n' + '='.repeat(50));
