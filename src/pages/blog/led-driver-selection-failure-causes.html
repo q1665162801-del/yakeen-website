@@ -1,0 +1,154 @@
+---
+title: "LED Driver Selection: 7 Causes of Early Failure"
+description: "Seven root causes of early driver failure in GCC projects — ambient derating, surge exposure, dimming compatibility, harmonic load and enclosure tightness."
+navVariant: "transparent"
+lang: "en"
+ogImage: "https://www.yakeenlighting.com/images/blog/dali-0-10v-dimming.jpg"
+canonical: "https://www.yakeenlighting.com/blog/led-driver-selection-failure-causes.html"
+type: "article"
+datePublished: "2026-12-14"
+dateModified: "2026-12-14"
+countryCode: "SA"
+---
+<!-- Article Hero -->
+  <section class="article-hero">
+    <div class="container">
+      <div class="article-meta">
+        <a href="/blog/index" class="article-breadcrumb">Insights</a>
+        <span class="article-dot">&middot;</span>
+        <span class="article-category">Specification</span>
+        <span class="article-dot">&middot;</span>
+        <span class="article-read-time">10 min read</span>
+      </div>
+      <h1 class="article-title">LED Driver Selection: Seven Causes of Early Failure</h1>
+      <p class="article-subtitle">In GCC projects, the driver is the component that fails first — and almost never because it was a poor product. It fails because it was selected for the wrong conditions.</p>
+      <div class="article-author">
+        <span class="article-author-label">Reviewed by</span>
+        <a class="article-author-name" href="../about.html">Alan Ma, Founder &amp; Lead Engineer</a>
+        <span class="article-author-note">10 years in architectural lighting engineering — optics, thermal and GCC certification</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Article Body -->
+  <article class="article-body">
+    <div class="container article-container">
+
+      <!-- Answer-first block -->
+      <p><strong>Short answer.</strong> Seven causes cover most early driver failures: ambient derating ignored, surge and transient exposure, dimming compatibility untested, load and inrush behaviour at low dim levels, enclosure heat, output current chosen without margin, and moisture paths through a housing that is not as sealed as its rating claims.</p>
+
+      <!-- Table of Contents -->
+      <aside class="article-toc">
+        <h4>In this article</h4>
+        <ul>
+          <li><a href="#why-driver">Why the driver fails first</a></li>
+          <li><a href="#seven-causes">The seven causes</a></li>
+          <li><a href="#cause-table">Cause, how it presents, what to specify</a></li>
+          <li><a href="#selecting">Selecting on conditions, not on paper</a></li>
+        </ul>
+      </aside>
+
+      <!-- Article Content -->
+      <div class="article-content">
+
+        <figure class="article-figure">
+          <img src="/images/blog/dali-0-10v-dimming.jpg" alt="Dimmable LED driver with control interface wiring" loading="lazy">
+          <figcaption>The driver is a power supply with an operating envelope. Almost every failure is a question about that envelope.</figcaption>
+        </figure>
+
+        <h2 id="why-driver">Why the driver fails first</h2>
+
+        <p>LED packages are robust components with a long rated life, provided their junction temperature is controlled. The driver is a power electronics assembly containing electrolytic capacitors, and those capacitors age on a curve driven by temperature — roughly halving in life for every sustained ten degrees above their design point.</p>
+
+        <p>On a GCC project, four conditions push the driver outside the envelope it was selected against:</p>
+
+        <ul>
+          <li><strong>The ambient is higher and less ventilated than assumed.</strong> A driver in a sealed ceiling void, next to insulation, in a facade cassette, or in a recessed niche sees air far above the reference used in a datasheet.</li>
+          <li><strong>The supply is not clean.</strong> Switching of large loads, lift motors and chillers produce transients that reach the lighting final circuit unless they are diverted.</li>
+          <li><strong>The control system is chosen later.</strong> The dimming protocol and the dimming depth are often agreed after the driver series is locked, and compatibility is assumed rather than tested.</li>
+          <li><strong>Nobody owns the enclosure.</strong> The driver is specified by one party, its housing by another, and the thermal interface between them by neither.</li>
+        </ul>
+
+        <h2 id="seven-causes">The seven causes</h2>
+
+        <ol>
+          <li><strong>Ambient derating ignored.</strong> Every driver has a maximum case temperature and a derating threshold. If the site ambient sits above that threshold and output is not reduced, the unit runs at its limit from day one. Ask for the derating curve and place it against the measured void temperature, not against a room temperature.</li>
+          <li><strong>Surge and transient exposure.</strong> A driver with no surge protection device upstream absorbs whatever reaches it. On projects with large motor loads, external surge protection at the panel or at the fitting is a selection decision, not an accessory.</li>
+          <li><strong>Dimming compatibility assumed.</strong> Trailing-edge, leading-edge, 0-10V sinking behaviour, DALI addressing and PWM depth all interact with the driver's input stage. A driver that dims smoothly on the bench can flicker, drop out or buzz at five per cent on the installed control gear.</li>
+          <li><strong>Load behaviour at low output.</strong> At deep dim levels, some drivers become unstable, lose regulation or emit audible noise, and inrush at switch-on can trip protection when many units share a circuit. Both effects are invisible in a single-unit test.</li>
+          <li><strong>Enclosure heat and stacking.</strong> Drivers mounted in a closed box, stacked in a plant room, or wrapped in insulation run hotter than the same driver in free air. The enclosure is part of the thermal design, and it should be specified as such.</li>
+          <li><strong>Output current without margin.</strong> A driver selected to deliver exactly the module's rated current has no headroom for tolerance or for a future module change. Margin also protects against output drift as components age.</li>
+          <li><strong>Moisture paths through a housing that is not sealed in practice.</strong> The failure is rarely the electronics itself; it is condensation entering through a gland, a poorly compressed gasket, or a housing installed with the cable entry facing upward. Orientation and gland selection belong in the installation requirement.</li>
+        </ol>
+
+        <h2 id="cause-table">Cause, how it presents, what to specify</h2>
+
+        <p>The middle column is what the maintenance team actually reports. It rarely names the cause, which is why the specification has to anticipate it.</p>
+
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Cause</th>
+              <th>How it presents on site</th>
+              <th>What to specify</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Ambient derating</td>
+              <td>Failures clustered in one hot ceiling zone</td>
+              <td>Derating curve against measured void temperature</td>
+            </tr>
+            <tr>
+              <td>Surge exposure</td>
+              <td>Multiple units dead after a supply event</td>
+              <td>Surge protection level and location</td>
+            </tr>
+            <tr>
+              <td>Dimming compatibility</td>
+              <td>Flicker or drop-out at the bottom of the range</td>
+              <td>Tested compatibility with the named control gear</td>
+            </tr>
+            <tr>
+              <td>Low-output behaviour</td>
+              <td>Audible buzz, nuisance trips on switch-on</td>
+              <td>Minimum stable level and inrush limit per circuit</td>
+            </tr>
+            <tr>
+              <td>Enclosure heat</td>
+              <td>Drivers hot to touch, early capacitor ageing</td>
+              <td>Enclosure type and mounting condition</td>
+            </tr>
+            <tr>
+              <td>Output current margin</td>
+              <td>Output drift, colour shift over the run</td>
+              <td>Headroom above rated module current</td>
+            </tr>
+            <tr>
+              <td>Moisture ingress</td>
+              <td>Corrosion and intermittent start in humid months</td>
+              <td>Gland type, orientation, sealing method</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2 id="selecting">Selecting on conditions, not on paper</h2>
+
+        <p>Four items belong in the driver specification, and each one converts a failure cause into a verifiable requirement:</p>
+
+        <ul>
+          <li><strong>The series, not the description.</strong> Name the driver series and confirm it in the quotation, so a substitution cannot happen between approval and production.</li>
+          <li><strong>The ambient the selection assumes.</strong> State it per zone, and require the derating position to be shown for that ambient.</li>
+          <li><strong>The control gear it must work with.</strong> Name the protocol and the control system, and require compatibility to be demonstrated, not asserted.</li>
+          <li><strong>The enclosure condition.</strong> Describe how the driver is housed and mounted, since that changes its effective ambient more than the room temperature does.</li>
+        </ul>
+
+        <p>Thermal context is the other half of this argument — <a href="/blog/high-ambient-lighting-thermal-design">the high-ambient thermal factors</a> explain how the driver's derating position is calculated. Where the driver fails inside the liability period, the evidence route is <a href="/blog/lighting-warranty-claim-process">the warranty claim steps</a>, and the point where a wrong driver should have been caught is <a href="/blog/supplier-audit-factory-visit-checklist">the site visit</a>.</p>
+
+        <p>Dimming behaviour is tested at commissioning, so the protocol decision has a direct handover consequence — see <a href="/blog/dali-vs-0-10v-dimming">DALI versus 0-10V versus DMX</a> and <a href="/blog/lighting-commissioning-checklist">the commissioning checklist</a>. For the document set these requirements belong to, see <a href="/blog/lighting-submittal-package-checklist">the submittal package checklist</a>.</p>
+
+        <p>For the wider supply view, see <a href="/architectural-lighting-supplier">the architectural lighting supplier overview</a>.</p>
+
+      </div>
+    </div>
+  </article>
