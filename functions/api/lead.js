@@ -54,7 +54,10 @@ const LIMITS = {
   lang: 5,
 };
 
-const HONEYPOTS = ['_honey', '_gotcha', '_hp', 'aG9uZXlwb3Q'];
+// The live forms carry the first entry; the rest are the names bot scripts
+// still guess from old tutorials. Browsers autofill by field name, so the
+// visible honeypot uses a meaningless one.
+const HONEYPOTS = ['_yk_ref_code', '_honey', '_gotcha', '_hp', 'aG9uZXlwb3Q'];
 
 // Form kind drives both validation and how the lead reads downstream:
 //   newsletter — email only          (journal signup)
@@ -425,6 +428,21 @@ async function sendToFormSubmit(lead, env, kind) {
   });
 
   if (res.status >= 400) throw new Error('FormSubmit responded ' + res.status);
+
+  // FormSubmit answers 200 even when it refuses the message (destination not
+  // activated, quota, blocked sender) — the real outcome only lives in the
+  // JSON body. Reading the status alone counted those as delivered, so the KV
+  // fallback never fired and the lead disappeared without a trace.
+  const raw = await res.text();
+  let parsed = null;
+  try {
+    parsed = JSON.parse(raw);
+  } catch (e) {
+    // Not JSON: an older relay response. The 2xx status is all we have.
+  }
+  if (parsed && String(parsed.success) !== 'true') {
+    throw new Error('FormSubmit rejected: ' + String(parsed.message || raw).slice(0, 200));
+  }
 }
 
 /* ------------------------------------------------------------------
@@ -557,7 +575,9 @@ export async function onRequestPost(context) {
     // probing bots cannot tell the checks apart.
     const elapsed = parseInt(lead.elapsed, 10);
     if (!elapsed || elapsed < 2000) return json({ ok: true });
-    if (await rateLimited(env, request, 'rl2:', 2)) return json({ ok: true });
+    // Two per hour dropped real enquiries from shared corporate NATs (a whole
+    // office shares one address in the Gulf). Five still stops a flood.
+    if (await rateLimited(env, request, 'rl2:', 5)) return json({ ok: true });
   } else if (await rateLimited(env, request, 'rl:', MAX_PER_HOUR)) {
     return fail(lead.lang,
       'Too many submissions from this connection. Please try again later or email us directly at ' + DEFAULT_NOTIFY,

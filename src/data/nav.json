@@ -25,6 +25,7 @@
       "label": "Solutions",
       "labelAr": "الحلول",
       "children": [
+        { "label": "Architectural Lighting", "labelAr": "الإضاءة المعمارية", "href": "architectural-lighting-supplier.html", "hrefAr": "architectural-lighting-supplier-ar.html" },
         { "label": "Whole-Villa Lighting", "labelAr": "إضاءة الفيلا الكاملة", "href": "solutions/luxury-residential.html", "hrefAr": "solutions/luxury-residential-ar.html" },
         { "label": "Hospitality", "labelAr": "الضيافة والفنادق", "href": "solutions/hospitality.html", "hrefAr": "solutions/hospitality-ar.html" },
         { "label": "Retail", "labelAr": "المتاجر والتجزئة", "href": "solutions/retail.html", "hrefAr": "solutions/retail-ar.html" },

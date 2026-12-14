@@ -4,6 +4,10 @@
 # Secrets — never commit
 .dev.vars
 .secrets.json
+scripts/gsc/credentials.json
+
+# GSC data snapshots (local only, regenerated via scripts/gsc/pull.js)
+gsc-data/
 
 # Dependencies
 node_modules/

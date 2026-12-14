@@ -1,7 +1,13 @@
 // functions/_middleware.js — Cloudflare Pages Functions middleware
 // Case 1-3: canonicalize pages.dev / bare / hyphenated host → www
-// Case 4: legacy URL map (exact + prefix) as fallback when _redirects
-//         parsing aborts on the production domain.
+// Case 4: legacy URL map (exact + prefix).
+//
+// _redirects 只写在根目录一处，构建时展开成 _redirect-map.js（见
+// build/hash-assets.js）。不直接用平台的 _redirects 是因为它只解析文件前
+// 约 32 KB，超出部分静默忽略：本项目 97 KB / 984 条规则里三分之二从未生效。
+// 下面手写的 LEGACY / WILDCARD 是历史兜底，仅在生成映射未命中时使用。
+
+import { EXACT, SPLAT } from './_redirect-map.js';
 
 const LEGACY = {
   "/saudi-arabia.html": "/markets/saudi-arabia",
@@ -409,6 +415,73 @@ const LEGACY = {
   "/blog/choose-led-supplier-china-guide": "/blog/",
   "/blog/led-downlight-buying-guide-middle-east": "/blog/",
   "/product-wall-washer.html": "/",
+
+  // ── GSC 404 清理 2026-12-14 ──
+  // Coverage drilldown listed 303 dead URLs; 236 already redirect. These 62
+  // still answered 404 when probed live on 2026-12-14. Old blog posts map to
+  // the closest existing article, retired overseas markets to /studio.
+  "/blog/custom-lighting-saudi-arabia.html": "/blog/saudi-arabia-architectural-lighting",
+  "/blog/uae-custom-lighting-solutions.html": "/blog/architectural-lighting-dubai",
+  "/blog/saudi-vision-2030-lighting.html": "/markets/saudi-arabia",
+  "/blog/best-color-temperature-for-each-room.html": "/blog/cri-cct-ugr-guide",
+  "/blog/lighting-design-vs-interior-design.html": "/blog/what-is-architectural-lighting",
+  "/blog/lighting-design-software-tools.html": "/blog/lighting-calculations-dialux",
+  "/blog/art-gallery-museum-lighting.html": "/solutions/hospitality",
+  "/blog/lighting-specifications-guide.html": "/blog/lighting-specification-checklist",
+  "/blog/how-to-choose-lighting-supplier.html": "/architectural-lighting-supplier",
+  "/blog/abu-dhabi-palace-lighting.html": "/blog/villa-palace-lighting-design",
+  "/blog/commercial-vs-residential-lighting.html": "/blog/what-is-architectural-lighting",
+  "/blog/thermal-management-led-lighting.html": "/blog/engineering-managed-production",
+  "/blog/led-driver-selection-guide.html": "/blog/custom-linear-lighting-guide",
+  "/blog/south-africa-lighting-joburg.html": "/studio",
+  "/blog/dubai-lighting-companies-top.html": "/blog/architectural-lighting-dubai",
+  "/blog/russia-lighting-market-moscow.html": "/studio",
+  "/blog/egypt-lighting-cairo.html": "/studio",
+  "/blog/saudi-arabia-lighting-companies.html": "/blog/saudi-arabia-architectural-lighting",
+  "/blog/linear-lighting-design-guide.html": "/blog/linear-lighting-system-guide",
+  "/blog/how-we-work-factory-network-model.html": "/blog/engineering-managed-production",
+  "/blog/malaysia-lighting-kuala-lumpur.html": "/studio",
+  "/blog/vietnam-lighting-ho-chi-minh.html": "/studio",
+  "/blog/saudi-villa-lighting-cost-guide.html": "/blog/how-much-does-architectural-lighting-cost",
+  "/blog/dali-vs-dmx-vs-knx.html": "/blog/dali-vs-0-10v-dimming",
+  "/blog/saudi-arabia-lighting-market-guide.html": "/markets/saudi-arabia",
+  "/blog/wall-light-sconce-guide.html": "/blog/custom-wall-and-step-lighting-guide",
+  "/blog/dubai-facade-lighting.html": "/blog/landscape-facade-lighting",
+  "/blog/landscape-architectural-lighting.html": "/blog/landscape-facade-lighting",
+  "/blog/how-to-light-interior-design.html": "/blog/what-is-architectural-lighting",
+  "/blog/dmx512-dynamic-lighting.html": "/blog/dali-vs-0-10v-dimming",
+  "/blog/lusail-city-lighting-projects.html": "/markets/qatar",
+  "/blog/cove-lighting-indirect-guide.html": "/blog/cove-lighting-specification-guide",
+  "/blog/qatar-lighting-market-doha.html": "/blog/lighting-suppliers-doha",
+  "/blog/lighting-maintenance-long-term-care.html": "/blog/how-long-does-custom-lighting-take",
+  "/blog/kazakhstan-lighting-almaty.html": "/studio",
+  "/blog/dubai-villa-penthouse-lighting.html": "/blog/villa-lighting-design-guide",
+  "/blog/outdoor-facade-lighting-guide.html": "/blog/outdoor-architectural-lighting-guide",
+  "/blog/indonesia-lighting-jakarta.html": "/studio",
+  "/blog/healthcare-hospital-lighting.html": "/solutions/hospitality",
+  "/blog/common-lighting-design-mistakes.html": "/blog/lighting-specification-mistakes",
+  "/blog/erco-iguzzini-alternatives.html": "/delta-light-comparison",
+  "/blog/uae-dubai-abu-dhabi-lighting.html": "/markets/uae",
+  "/blog/uzbekistan-lighting-tashkent.html": "/studio",
+  "/blog/turkey-lighting-istanbul.html": "/studio",
+  "/blog/yacht-marine-lighting-design.html": "/solutions/hospitality",
+  "/blog/brazil-lighting-sao-paulo.html": "/studio",
+  "/blog/ip-rating-outdoor-lighting.html": "/blog/outdoor-architectural-lighting-guide",
+  "/blog/how-to-choose-lighting-for-home.html": "/blog/custom-downlight-guide",
+  "/blog/european-vs-chinese-lighting.html": "/architectural-lighting-supplier",
+  "/blog/lighting-warranty-guide.html": "/blog/how-long-does-custom-lighting-take",
+  "/blog/russian-lighting-market.html": "/studio",
+  "/blog/saudi-mosque-lighting-guide.html": "/blog/mosque-lighting-specification-guide",
+  "/products/product-linear-systems.html": "/products/linear-lighting/",
+  "/collections-ar.html": "/products/downlights/index-ar",
+  "/solutions.html": "/solutions/",
+  "/product-solar-outdoor.html": "/products/outdoor-landscape/",
+  "/social-media-strategy.html": "/about",
+  "/customization.html": "/custom-lighting",
+  "/custom-design-ar": "/custom-lighting-ar",
+  "/product-high-bay.html": "/products/",
+  "/products/magnetic-track/": "/products/track-spotlights/",
+  "/products/magnetic-track": "/products/track-spotlights/",
 };
 
 const WILDCARD = [
@@ -430,7 +503,15 @@ const WILDCARD = [
 ];
 
 function legacyTarget(pathname) {
+  // 生成映射优先：它就是 _redirects 的全量展开，代表线上原本应有的行为。
+  if (EXACT[pathname]) return EXACT[pathname];
   if (LEGACY[pathname]) return LEGACY[pathname];
+  for (const [prefix, target] of SPLAT) {
+    if (pathname.startsWith(prefix)) {
+      const rest = pathname.slice(prefix.length);
+      return target.includes(':splat') ? target.replace(':splat', rest) : target;
+    }
+  }
   for (const [prefix, target] of WILDCARD) {
     if (pathname.startsWith(prefix)) return target;
   }
