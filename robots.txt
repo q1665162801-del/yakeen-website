@@ -83,6 +83,28 @@ Allow: /
 User-agent: Applebot
 Allow: /
 
+# Applebot-Extended = Apple Intelligence training
+User-agent: Applebot-Extended
+Allow: /
+
+# Amazonbot = Amazon Alexa / Rufus answer engine
+User-agent: Amazonbot
+Allow: /
+Crawl-delay: 2
+
+# DuckAssistBot = DuckDuckGo AI answers
+User-agent: DuckAssistBot
+Allow: /
+
+# MistralAI-User = Mistral Le Chat retrieval
+User-agent: MistralAI-User
+Allow: /
+
+# Diffbot = knowledge-graph extraction used by several AI answer layers
+User-agent: Diffbot
+Allow: /
+Crawl-delay: 2
+
 # ============================================================
 # Bad crawlers — block (SEO scrapers, not AI search)
 # ============================================================
