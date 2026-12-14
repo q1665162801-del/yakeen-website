@@ -26,7 +26,7 @@ try { dns.setDefaultResultOrder('ipv4first'); } catch { /* older node */ }
 
 const BASE = 'https://www.yakeenlighting.com';
 const DIST = path.join(__dirname, '..', 'dist');
-const NON_INDEXABLE = new Set(['404.html', 'offline.html', 'thank-you.html']);
+const NON_INDEXABLE = new Set(['404.html', 'offline.html', 'thank-you.html', 'privacy.html', 'terms.html']);
 
 const walk = (dir) =>
   fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
@@ -129,7 +129,12 @@ async function main() {
   // ── 3. 缓存头 ──────────────────────────────────────────────
   const html = await get('/');
   const htmlCC = (html.headers.get('cache-control') || '').toLowerCase();
-  if (!htmlCC.includes('no-cache')) failures.push(`HTML Cache-Control 缺少 no-cache：${htmlCC}`);
+  // _headers 里刻意不写 /* 的 Cache-Control：Pages 会把多条规则合并，
+  // 写上去就会把 must-revalidate 渗进 /images/* 的 immutable 里。所以 HTML
+  // 只剩 Pages 默认的 public, max-age=0, must-revalidate —— 效果等同 no-cache
+  // （每次使用前必须回源校验），这里两种写法都接受。
+  const htmlNoCache = htmlCC.includes('no-cache') || (/max-age=0/.test(htmlCC) && htmlCC.includes('must-revalidate'));
+  if (!htmlNoCache) failures.push(`HTML Cache-Control 未强制回源校验：${htmlCC}`);
 
   const sw = await get('/sw.js');
   const swCC = (sw.headers.get('cache-control') || '').toLowerCase();
