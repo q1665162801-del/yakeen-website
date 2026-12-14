@@ -103,5 +103,57 @@ const startAt = text.indexOf(START);
 const endAt = text.indexOf(END);
 text = text.slice(0, startAt) + START + '\n\n' + block + '\n\n' + text.slice(endAt);
 
+// 去重：全文件范围，任何 URL 只保留首次出现（手写区优先，自动区其次）
+// 手写章节里既有绝对 URL，也有以 / 开头的站内相对链接，两者都要归一化
+const BASE_HOST = 'https://www.yakeenlighting.com';
+const norm = (u) => {
+  let s = u.startsWith('/') ? u.slice(1) : u.replace(BASE_HOST, '').replace(/^\/+/, '');
+  return s.replace(/\/$/, '').replace(/index\.html$/, '').replace(/\.html$/, '');
+};
+
+const seen = new Set();
+let dropped = 0;
+const lines = text.split('\n');
+const kept = [];
+
+for (const line of lines) {
+  if (!line.startsWith('- [')) {
+    kept.push(line);
+    continue;
+  }
+  const u = (line.match(/\((https?:\/\/[^)\s]+|\/[^)\s]*)\)/) || [])[1];
+  if (!u) {
+    kept.push(line);
+    continue;
+  }
+  const k = norm(u);
+  if (seen.has(k)) {
+    dropped += 1;
+    continue;
+  }
+  seen.add(k);
+  kept.push(line);
+}
+
+// 删除因去重而变空的章节标题
+const cleaned = [];
+for (let i = 0; i < kept.length; i += 1) {
+  const line = kept[i];
+  if (/^###\s/.test(line)) {
+    let j = i + 1;
+    while (j < kept.length && kept[j].trim() === '') j += 1;
+    const nextIsBullet = j < kept.length && kept[j].startsWith('- [');
+    const nextIsHeading = j >= kept.length || /^#{2,3}\s/.test(kept[j]);
+    if (!nextIsBullet && nextIsHeading) {
+      i = j - 1;
+      continue;
+    }
+  }
+  cleaned.push(line);
+}
+
+text = cleaned.join('\n').replace(/\n{3,}/g, '\n\n').trimEnd() + '\n';
+if (dropped) console.log(`🧹 llms.txt 去重：移除 ${dropped} 条重复页面链接`);
+
 fs.writeFileSync(FILE, text, 'utf8');
 console.log(`✅ llms.txt 自动索引：${pages.length} 页（EN ${pages.filter((p) => p.lang === 'en').length} / AR ${pages.filter((p) => p.lang === 'ar').length}）`);
