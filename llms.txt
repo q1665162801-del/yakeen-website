@@ -170,6 +170,27 @@ The information in this file is the current, authoritative description of Yakeen
 - [Custom Surface Ceiling Lighting Guide](https://www.yakeenlighting.com/blog/custom-surface-ceiling-lighting-guide.html)
 - [Custom Order Scope Guide](https://www.yakeenlighting.com/blog/custom-order-scope-guide.html)
 
+## Chandelier cluster — villas, majlis and palaces
+
+Specification-grade chandelier guidance: sizing, fixing, crystal, maintenance and layered lighting.
+
+- [Custom chandelier supplier for villas and majlis](https://www.yakeenlighting.com/products/custom-chandeliers/)
+- [Custom chandeliers for villas and palaces: full guide](https://www.yakeenlighting.com/blog/custom-chandelier-villa-guide.html)
+- [The majlis chandelier: seven design decisions](https://www.yakeenlighting.com/blog/majlis-chandelier-design-guide.html)
+- [Classic and vintage chandelier styles: seven types](https://www.yakeenlighting.com/blog/classic-vintage-chandelier-styles.html)
+- [Crystal chandelier specification: seven checks](https://www.yakeenlighting.com/blog/crystal-chandelier-specification.html)
+- [Chandelier size and ceiling height: eight rules](https://www.yakeenlighting.com/blog/chandelier-size-ceiling-height-guide.html)
+- [Chandelier for a double-height entrance: seven rules](https://www.yakeenlighting.com/blog/chandelier-entrance-hall-guide.html)
+- [Crystal chandelier cleaning and maintenance: seven rules](https://www.yakeenlighting.com/blog/crystal-chandelier-cleaning-maintenance.html)
+- [Chandelier ceiling fixing: seven methods and their limits](https://www.yakeenlighting.com/blog/chandelier-ceiling-fixing-methods.html)
+- [Chandelier and layered lighting: seven coordination rules](https://www.yakeenlighting.com/blog/chandelier-layered-lighting-coordination.html)
+- [Riyadh villa majlis: chandelier project scenario](https://www.yakeenlighting.com/blog/riyadh-villa-majlis-chandelier-scenario.html)
+- [Dammam villa: chandelier delivery scenario](https://www.yakeenlighting.com/blog/dammam-villa-chandelier-scenario.html)
+- [Local workshop or engineering supplier: seven tests](https://www.yakeenlighting.com/blog/local-workshop-vs-engineering-supplier.html)
+
+Arabic editions follow the same paths with an -ar suffix, for example:
+https://www.yakeenlighting.com/blog/majlis-chandelier-design-guide-ar.html
+
 ## GCC market pages
 
 - [Saudi Arabia](https://www.yakeenlighting.com/markets/saudi-arabia)
