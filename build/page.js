@@ -8,10 +8,10 @@ const path = require('path');
 
 const { PAGES, DIST, ROOT, SITE_BASE } = require('./config');
 const { readFile, writeFile, parseFrontMatter, getBasePath, render } = require('./utils');
-const { buildPageSchema, buildBreadcrumbSchema, extractFaqSchema } = require('./jsonld');
+const { buildPageSchema, buildBreadcrumbSchema, extractFaqSchema, buildMarketCertificationSchema } = require('./jsonld');
 const { renderPlatformTables } = require('./fixture-platforms');
 const { buildAnalyticsHead } = require('./analytics');
-const { renderNav } = require('./nav');
+const { renderNav, renderProductFooterLinks, buildProductItemList } = require('./nav');
 const { optimizeImages } = require('./images');
 const { EMAIL, PHONE_DISPLAY, PHONE_TEL, WHATSAPP_NUMBER, WHATSAPP_DISPLAY } = require('./site-config');
 
@@ -236,6 +236,16 @@ function buildPage(pagePath, templates, buildAssets = {}) {
     // Emit the page's own extracted FAQ when present; buildPageSchema skips its
     // curated fallback in that case, so the FAQPage is never emitted twice.
     faqSchema: ownFaq,
+    // Extra structured data that is not part of the site-level graph:
+    // ItemList on the catalogue hub, Certification on the market pages.
+    extraSchema: [
+      (normPath === 'products/index.html' || normPath === 'products/index-ar.html')
+        ? buildProductItemList(lang, canonical, SITE_BASE)
+        : '',
+      buildMarketCertificationSchema(normPath, canonical),
+    ].filter(Boolean).join('\n  '),
+    // Footer product column, generated from nav.json so nav and footer cannot drift.
+    productFooterLinks: renderProductFooterLinks(base, lang),
     arSwitchUrl,
     hasArVersion,
     arPartialClass: hasArVersion ? '' : 'nav-link--ar-partial',

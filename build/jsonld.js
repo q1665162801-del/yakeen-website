@@ -588,4 +588,34 @@ function extractFaqSchema(html, canonical) {
   return `<script type="application/ld+json">${JSON.stringify(schema)}</script>`;
 }
 
-module.exports = { buildPageSchema, buildBreadcrumbSchema, extractFaqSchema };
+// ─── Market certification schema ───
+// Market pages state the GCC compliance route in prose only. When an answer engine
+// extracts "which certifications apply in Saudi Arabia", it had nothing structured
+// to quote, so the claim was only as reliable as the paragraph it sat in.
+const MARKET_CERTS = {
+  'saudi-arabia': ['SASO 2902', 'SABER product registration', 'G-Mark (GCC)'],
+  uae: ['MOIAT ECAS', 'G-Mark (GCC)'],
+  qatar: ['G-Mark (GCC)'],
+  kuwait: ['KUCAS', 'G-Mark (GCC)'],
+  oman: ['G-Mark (GCC)'],
+  bahrain: ['G-Mark (GCC)'],
+};
+
+function buildMarketCertificationSchema(relPath, canonical) {
+  const norm = relPath.replace(/\\/g, '/');
+  const m = norm.match(/^markets\/([a-z-]+?)(-ar)?\.html$/);
+  if (!m) return '';
+  const certs = MARKET_CERTS[m[1]];
+  if (!certs) return '';
+
+  const graph = certs.map((name, i) => ({
+    '@type': 'Certification',
+    '@id': `${canonical}#certification-${i + 1}`,
+    name,
+    description: 'Held at factory level for the product families supplied, and applied per order.',
+  }));
+
+  return `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })}</script>`;
+}
+
+module.exports = { buildPageSchema, buildBreadcrumbSchema, extractFaqSchema, buildMarketCertificationSchema };

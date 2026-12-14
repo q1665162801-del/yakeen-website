@@ -120,4 +120,51 @@ ${items}
   </nav>`;
 }
 
-module.exports = { renderNav, loadNavData };
+// ─── Product line list, taken from the same nav data ───
+// The footer used to be a hand-written copy of the product links, so a new line
+// could exist in the nav and be missing in the footer (or the reverse). Both now
+// read nav.json, which keeps one source of truth.
+function getProductChildren() {
+  const data = loadNavData();
+  const products = data.items.find((i) => i.type === 'dropdown' && i.label === 'Products');
+  return products ? products.children : [];
+}
+
+function renderProductFooterLinks(base, lang) {
+  return getProductChildren()
+    .map((c) => `          <a href="${base + getHref(c, lang)}">${getLabel(c, lang)}</a>`)
+    .join('\n');
+}
+
+// ─── ItemList for the product catalogue ───
+// Without this, an answer engine reading the page has to infer "how many product
+// lines exist" from prose. The list mirrors the nav, so it cannot drift.
+function buildProductItemList(lang, canonical, siteBase) {
+  const children = getProductChildren();
+  if (!children.length) return '';
+
+  const toUrl = (href) => {
+    let s = href.replace(/^\/+/, '');
+    s = s.replace(/\/index(-ar)?\.html$/, (m, ar) => (ar ? '/index-ar' : '/'));
+    s = s.replace(/\.html$/, '');
+    return siteBase + (s.startsWith('/') ? s : '/' + s);
+  };
+
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    '@id': canonical + '#product-lines',
+    name: lang === 'ar' ? 'خطوط المنتجات' : 'Product lines',
+    numberOfItems: children.length,
+    itemListElement: children.map((c, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: getLabel(c, lang),
+      url: toUrl(getHref(c, lang)),
+    })),
+  };
+
+  return `<script type="application/ld+json">${JSON.stringify(schema)}</script>`;
+}
+
+module.exports = { renderNav, loadNavData, renderProductFooterLinks, buildProductItemList };
