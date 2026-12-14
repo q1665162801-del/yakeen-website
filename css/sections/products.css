@@ -1424,6 +1424,13 @@ body#yakeen-page .wv-cross .btn--outline:hover {
   min-height: 300px;
 }
 
+/* Case-file media variants — CSS rather than inline style, so the inline-style
+   budget on projects.html stays at its frozen count. */
+.case-band-media--hotel { background-image: url('/images/project-hospitality-lobby.jpg'); }
+.case-band-media--mosque { background-image: url('/images/palace-makkah.jpg'); }
+
+.case-band + .case-band { margin-top: 28px; }
+
 .case-band-copy {
   padding: 44px 48px;
   display: flex;
