@@ -74,6 +74,12 @@ const groups = [
   { key: 'markets', head: '### GCC market pages', test: (p) => p.rel.startsWith('markets/') && p.lang === 'en' },
   { key: 'blog-en', head: '### Insights — English', test: (p) => p.rel.startsWith('blog/') && p.lang === 'en' },
   { key: 'blog-ar', head: '### Insights — Arabic (RTL)', test: (p) => p.rel.startsWith('blog/') && p.lang === 'ar' },
+  // Arabic siblings of every non-blog section used to be missing entirely: the
+  // index only ever grouped AR blog posts, so 40 AR pages (products, markets,
+  // solutions, resources, core) were invisible to any model reading llms.txt.
+  { key: 'products-ar', head: '### Product pages — Arabic (RTL)', test: (p) => p.rel.startsWith('products/') && p.lang === 'ar' },
+  { key: 'solutions-ar', head: '### Sector and solution pages — Arabic (RTL)', test: (p) => p.rel.startsWith('solutions/') && p.lang === 'ar' },
+  { key: 'markets-ar', head: '### GCC market pages — Arabic (RTL)', test: (p) => p.rel.startsWith('markets/') && p.lang === 'ar' },
 ];
 
 const out = [];
@@ -93,6 +99,18 @@ const other = pages.filter(
 if (other.length) {
   out.push('### Core pages', '');
   for (const p of other.sort((a, b) => a.title.localeCompare(b.title))) {
+    out.push(`- [${p.title}](${p.url})${p.desc ? `: ${p.desc}` : ''}`);
+  }
+  out.push('');
+}
+
+// Arabic core pages (home, about, contact, resources, specification, projects)
+const otherAr = pages.filter(
+  (p) => p.lang === 'ar' && !groups.some((g) => g.test(p))
+);
+if (otherAr.length) {
+  out.push('### Core pages — Arabic (RTL)', '');
+  for (const p of otherAr.sort((a, b) => a.title.localeCompare(b.title))) {
     out.push(`- [${p.title}](${p.url})${p.desc ? `: ${p.desc}` : ''}`);
   }
   out.push('');
@@ -157,3 +175,13 @@ if (dropped) console.log(`🧹 llms.txt 去重：移除 ${dropped} 条重复页�
 
 fs.writeFileSync(FILE, text, 'utf8');
 console.log(`✅ llms.txt 自动索引：${pages.length} 页（EN ${pages.filter((p) => p.lang === 'en').length} / AR ${pages.filter((p) => p.lang === 'ar').length}）`);
+
+// 覆盖守卫：分组规则是新的静默失败点（AR 非博客页曾整批漏登 40 页）。
+// 任何一页没出现在最终文本里都必须报出来，而不是靠人去数。
+const missingPages = pages.filter((p) => p.url !== BASE && !text.includes(p.url));
+if (missingPages.length) {
+  console.warn(`⚠️  llms.txt 覆盖不全：${missingPages.length} 页未列入`);
+  for (const p of missingPages.slice(0, 20)) console.warn(`    ${p.url}`);
+} else {
+  console.log(`   ✓ 覆盖校验：${pages.length} 页全部出现在 llms.txt`);
+}
