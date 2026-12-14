@@ -8,7 +8,7 @@ const path = require('path');
 
 const { PAGES, DIST, ROOT, SITE_BASE } = require('./config');
 const { readFile, writeFile, parseFrontMatter, getBasePath, render } = require('./utils');
-const { buildPageSchema, buildBreadcrumbSchema, extractFaqSchema, buildMarketCertificationSchema } = require('./jsonld');
+const { buildPageSchema, buildBreadcrumbSchema, extractFaqSchema, buildMarketCertificationSchema, buildPageImageSchema } = require('./jsonld');
 const { renderPlatformTables } = require('./fixture-platforms');
 const { buildAnalyticsHead } = require('./analytics');
 const { renderNav, renderProductFooterLinks, buildProductItemList } = require('./nav');
@@ -242,7 +242,8 @@ function buildPage(pagePath, templates, buildAssets = {}) {
       (normPath === 'products/index.html' || normPath === 'products/index-ar.html')
         ? buildProductItemList(lang, canonical, SITE_BASE)
         : '',
-      buildMarketCertificationSchema(normPath, canonical),
+      buildMarketCertificationSchema(normPath, canonical, fm.certifications),
+      buildPageImageSchema(fm, canonical),
     ].filter(Boolean).join('\n  '),
     // Footer product column, generated from nav.json so nav and footer cannot drift.
     productFooterLinks: renderProductFooterLinks(base, lang),

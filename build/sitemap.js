@@ -42,6 +42,73 @@ function toUrlPath(relPath) {
   return p;
 }
 
+// ─── Image entries (Google image sitemap extension) ───
+// Images never appeared in the sitemap at all, so Google had nothing but the
+// rendered markup to go on, and no caption/title metadata existed anywhere.
+// Extracting from the built HTML keeps this aligned with what actually ships —
+// a hand-written list would drift the first time a page was edited.
+const SKIP_IMG = /(logo|favicon|icon[-_.]|sprite|placeholder|\.svg($|\?))/i;
+
+function stripTags(s) {
+  return String(s).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function xmlEscape(s) {
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+function extractImages(relPath) {
+  const file = path.join(DIST, relPath);
+  if (!fs.existsSync(file)) return [];
+  const html = fs.readFileSync(file, 'utf8');
+
+  // figure → figcaption, so the caption can travel with the image into the sitemap
+  const captions = new Map();
+  for (const f of html.matchAll(/<figure[\s\S]*?<\/figure>/gi)) {
+    const block = f[0];
+    const cap = (block.match(/<figcaption[^>]*>([\s\S]*?)<\/figcaption>/i) || [])[1];
+    const src = (block.match(/<img[^>]+src="([^"]+)"/i) || [])[1];
+    if (cap && src) captions.set(src.split('?')[0], stripTags(cap));
+  }
+
+  const seen = new Set();
+  const out = [];
+  for (const m of html.matchAll(/<img\b[^>]*>/gi)) {
+    const tag = m[0];
+    const rawSrc = (tag.match(/\bsrc="([^"]+)"/i) || [])[1];
+    const alt = (tag.match(/\balt="([^"]*)"/i) || [])[1] || '';
+    if (!rawSrc) continue;
+    if (/^(data:|mailto:)/i.test(rawSrc)) continue;
+    if (/^https?:\/\//i.test(rawSrc) && !/^https?:\/\/www\.yakeenlighting\.com/i.test(rawSrc)) continue;
+    if (SKIP_IMG.test(rawSrc)) continue;
+
+    const clean = rawSrc.split('?')[0].replace(/^https?:\/\/www\.yakeenlighting\.com/i, '');
+    let rootRel = clean;
+    if (!rootRel.startsWith('/')) {
+      const dir = path.posix.dirname('/' + relPath);
+      rootRel = path.posix.normalize(dir + '/' + clean);
+    }
+    if (seen.has(rootRel)) continue;
+    seen.add(rootRel);
+
+    // Only list images that actually exist in the build output
+    if (!fs.existsSync(path.join(DIST, rootRel))) continue;
+
+    out.push({
+      url: SITE_BASE + rootRel.replace(/^\/+/, ''),
+      title: stripTags(alt),
+      caption: captions.get(clean) || '',
+    });
+    if (out.length >= 30) break;
+  }
+  return out;
+}
+
 function getPriority(relPath) {
   if (relPath === 'index.html') return '1.0';
   if (relPath.startsWith('products/')) return '0.9';
@@ -78,6 +145,7 @@ function getLastModified(relPath) {
 
 function buildSitemap(pages) {
   const entries = [];
+  let imageCount = 0;
 
   for (const page of pages) {
     const relPath = page.relPath.replace(/\\/g, '/'); // Normalize to forward slashes for URLs
@@ -124,23 +192,34 @@ function buildSitemap(pages) {
       : SITE_BASE;
     alternates.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${xDefaultUrl}" />`);
 
+    const imgs = extractImages(relPath);
+    const imageXml = imgs.map((i) => {
+      let node = `    <image:image>\n      <image:loc>${xmlEscape(i.url)}</image:loc>`;
+      if (i.title) node += `\n      <image:title>${xmlEscape(i.title)}</image:title>`;
+      if (i.caption) node += `\n      <image:caption>${xmlEscape(i.caption)}</image:caption>`;
+      node += `\n    </image:image>`;
+      return node;
+    }).join('\n');
+    imageCount += imgs.length;
+
     entries.push(`  <url>
     <loc>${loc}</loc>
     <lastmod>${getLastModified(relPath)}</lastmod>
     <changefreq>${getChangefreq(relPath)}</changefreq>
     <priority>${getPriority(relPath)}</priority>
 ${alternates.join('\n')}
+${imageXml}
   </url>`);
   }
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${entries.join('\n')}
 </urlset>
 `;
 
   fs.writeFileSync(path.join(DIST, 'sitemap.xml'), xml);
-  console.log(`🗺️  Sitemap: ${entries.length} URLs`);
+  console.log(`🗺️  Sitemap: ${entries.length} URLs · ${imageCount} image entries`);
 
   // Also emit sitemap-index.xml (required by some crawlers like Bing)
   const indexXml = `<?xml version="1.0" encoding="UTF-8"?>

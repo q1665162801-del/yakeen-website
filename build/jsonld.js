@@ -601,12 +601,16 @@ const MARKET_CERTS = {
   bahrain: ['G-Mark (GCC)'],
 };
 
-function buildMarketCertificationSchema(relPath, canonical) {
+function buildMarketCertificationSchema(relPath, canonical, declared) {
   const norm = relPath.replace(/\\/g, '/');
   const m = norm.match(/^markets\/([a-z-]+?)(-ar)?\.html$/);
   if (!m) return '';
-  const certs = MARKET_CERTS[m[1]];
-  if (!certs) return '';
+
+  // Prefer what the page declares in front-matter (`certifications:`) so the
+  // structured data and the visible text cannot disagree; fall back to the table.
+  const source = declared ? String(declared).split(',') : (MARKET_CERTS[m[1]] || []);
+  const certs = source.map((s) => s.trim()).filter(Boolean);
+  if (!certs.length) return '';
 
   const graph = certs.map((name, i) => ({
     '@type': 'Certification',
@@ -618,4 +622,26 @@ function buildMarketCertificationSchema(relPath, canonical) {
   return `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })}</script>`;
 }
 
-module.exports = { buildPageSchema, buildBreadcrumbSchema, extractFaqSchema, buildMarketCertificationSchema };
+// ─── Representative image for product and market pages ───
+// Article pages already carry an ImageObject via buildPageSchema. Product and
+// market pages had none, so their hero image was only ever a CSS background or
+// a bare <img> — nothing an image-aware answer engine could quote.
+function buildPageImageSchema(fm, canonical) {
+  if (!fm || !fm.ogImage) return '';
+  if (fm.type !== 'product' && fm.type !== 'country') return '';
+
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'ImageObject',
+    '@id': canonical + '#primaryimage',
+    contentUrl: fm.ogImage,
+    url: fm.ogImage,
+    name: fm.title || undefined,
+    caption: fm.description || undefined,
+    representativeOfPage: true,
+  };
+
+  return `<script type="application/ld+json">${JSON.stringify(schema)}</script>`;
+}
+
+module.exports = { buildPageSchema, buildBreadcrumbSchema, extractFaqSchema, buildMarketCertificationSchema, buildPageImageSchema };
