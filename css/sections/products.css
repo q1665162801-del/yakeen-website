@@ -1389,6 +1389,16 @@ body#yakeen-page .wv-cross .btn--outline:hover {
   color: var(--color-gold-dark);
 }
 
+/* Chandelier band — media image carried by CSS, not an inline style */
+.bespoke-band-media--chandelier {
+  background-image: url('../images/hero-chandeliers-v3f.webp');
+}
+
+/* Lead position: the band sits above the product grid */
+.bespoke-band--lead {
+  margin-bottom: 28px;
+}
+
 @media (max-width: 900px) {
   .bespoke-band { grid-template-columns: 1fr; }
   .bespoke-band-media { min-height: 200px; }

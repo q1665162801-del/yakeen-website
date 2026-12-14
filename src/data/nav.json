@@ -7,11 +7,18 @@
   },
   "items": [
     {
+      "type": "link",
+      "label": "Chandeliers",
+      "labelAr": "الثريات",
+      "href": "products/custom-chandeliers/index.html",
+      "hrefAr": "products/custom-chandeliers/index-ar.html"
+    },
+    {
       "type": "dropdown",
       "label": "Products",
       "labelAr": "المنتجات",
       "children": [
-        { "label": "Custom & Bespoke", "labelAr": "مخصص وطلب خاص", "href": "products/custom-chandeliers/index.html", "hrefAr": "products/custom-chandeliers/index-ar.html", "featured": true },
+        { "label": "Chandeliers & Bespoke", "labelAr": "الثريات والمخصص", "href": "products/custom-chandeliers/index.html", "hrefAr": "products/custom-chandeliers/index-ar.html", "featured": true },
         { "label": "Downlights", "labelAr": "الإضاءة المدمجة", "href": "products/downlights/index.html", "hrefAr": "products/downlights/index-ar.html" },
         { "label": "Linear Lighting", "labelAr": "الإضاءة الخطية", "href": "products/linear-lighting/index.html", "hrefAr": "products/linear-lighting/index-ar.html" },
         { "label": "Track & Spotlights", "labelAr": "أضواء المسار والسبوت", "href": "products/track-spotlights/index.html", "hrefAr": "products/track-spotlights/index-ar.html" },
