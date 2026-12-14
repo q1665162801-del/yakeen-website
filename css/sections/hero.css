@@ -51,7 +51,10 @@ body#yakeen-page .home-hero-img {
   height: 100%;
   object-fit: cover;
   object-position: center center;
-  filter: saturate(0.85) brightness(0.88);
+  /* The old grading (saturate 0.85 / brightness 0.88) was written for a very
+     dark photo. On a brass-and-crystal frame it flattened the gold and read as
+     dull, so the image now keeps its colour and the overlay does the darkening. */
+  filter: saturate(1.02) brightness(0.96) contrast(1.02);
 }
 
 body#yakeen-page .home-hero-overlay {
