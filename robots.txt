@@ -105,6 +105,77 @@ User-agent: Diffbot
 Allow: /
 Crawl-delay: 2
 
+# ChatGPT-User = user-initiated browsing inside ChatGPT (link opened by a person)
+User-agent: ChatGPT-User
+Allow: /
+
+# Claude-SearchBot / Claude-User = Anthropic retrieval and user-initiated fetches
+User-agent: Claude-SearchBot
+Allow: /
+Crawl-delay: 2
+
+User-agent: Claude-User
+Allow: /
+
+# Perplexity-User = user-initiated fetch from Perplexity
+User-agent: Perplexity-User
+Allow: /
+
+# Meta-ExternalFetcher = Meta AI link fetcher (separate from ExternalAgent)
+User-agent: Meta-ExternalFetcher
+Allow: /
+
+# AI2Bot / Ai2Bot-Dolma = Allen Institute for AI
+User-agent: AI2Bot
+Allow: /
+
+User-agent: Ai2Bot-Dolma
+Allow: /
+
+# Google-CloudVertexBot = Vertex AI grounding fetch
+User-agent: Google-CloudVertexBot
+Allow: /
+
+# Bytespider-adjacent regional AI crawlers that still return answer traffic
+User-agent: PanguBot
+Allow: /
+Crawl-delay: 2
+
+User-agent: PetalBot
+Allow: /
+Crawl-delay: 2
+
+# Knowledge-graph and dataset crawlers feeding AI answer layers
+User-agent: Timpibot
+Allow: /
+
+User-agent: ImagesiftBot
+Allow: /
+
+User-agent: Omgilibot
+Allow: /
+
+User-agent: Omgili
+Allow: /
+
+User-agent: VelenPublicWebCrawler
+Allow: /
+
+User-agent: Webzio-Extended
+Allow: /
+Crawl-delay: 2
+
+User-agent: ICC-Crawler
+Allow: /
+
+# AI search engines that index directly
+User-agent: Kagibot
+Allow: /
+
+User-agent: ExaBot
+Allow: /
+Crawl-delay: 2
+
 # ============================================================
 # Bad crawlers — block (SEO scrapers, not AI search)
 # ============================================================
