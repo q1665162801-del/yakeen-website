@@ -310,6 +310,10 @@ function checkArticleGrid() {
         if (!next.startsWith('<aside')) {
           hits.push(rel + ' → ' + next.slice(0, 40));
         }
+        // 两列栅格里必须有正文列包装，否则每个段落都会变成独立的栅格项
+        if (!html.includes('class="article-content"')) {
+          hits.push(rel + ' → 缺少 .article-content 包装');
+        }
       }
     }
   })(DIST);
@@ -317,6 +321,31 @@ function checkArticleGrid() {
     name: '文章栅格结构',
     ok: hits.length === 0,
     detail: hits.length ? `${hits.length} 页栅格首子元素不是 aside: ${hits.slice(0, 5).join('; ')}` : '结构正确',
+  };
+}
+
+// 16. 标签配平 — 缺一个 </div> 或 </li> 不会报错，但会把后面的区块整段吞进错误容器
+function checkTagBalance() {
+  const hits = [];
+  const tags = ['div', 'section', 'article', 'aside', 'ul', 'li', 'table', 'tr', 'td', 'figure'];
+  (function walk(dir) {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, e.name);
+      if (e.isDirectory()) { walk(p); continue; }
+      if (!e.name.endsWith('.html')) continue;
+      const rel = path.relative(DIST, p);
+      const body = fs.readFileSync(p, 'utf8').split('<body')[1] || '';
+      for (const t of tags) {
+        const o = (body.match(new RegExp('<' + t + '\\b', 'g')) || []).length;
+        const c = (body.match(new RegExp('</' + t + '>', 'g')) || []).length;
+        if (o !== c) hits.push(`${rel}: <${t}> ${o}/${c}`);
+      }
+    }
+  })(DIST);
+  return {
+    name: '标签配平',
+    ok: hits.length === 0,
+    detail: hits.length ? `${hits.length} 处不平衡: ${hits.slice(0, 5).join('; ')}` : '全部配平',
   };
 }
 
@@ -337,6 +366,7 @@ const checks = [
   checkDates(),
   checkDuplicateParagraphs(),
   checkArticleGrid(),
+  checkTagBalance(),
 ];
 
 console.log('\n🔍 全站审计报告\n' + '='.repeat(50));
