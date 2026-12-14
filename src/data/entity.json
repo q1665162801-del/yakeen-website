@@ -1,0 +1,66 @@
+{
+  "note": "实体事实单一事实源。build/entity.js 用它同时渲染 /what-is-yakeen 页面正文与 llms.txt 段落——两处手写必然漂移，而互相矛盾的信号对模型比没有信号更糟。只写已在站内其他页面写明的事实；不写价格、不写未持有的认证、不暗示自有工厂。",
+  "groups": [
+    {
+      "title": "What Yakeen is",
+      "facts": [
+        "Yakeen Lighting is a custom architectural lighting supplier for GCC projects.",
+        "The registered entity is Taiyuan Yakeen Trading Co., Ltd., based in Taiyuan, Shanxi, China.",
+        "Yakeen engineers every fixture to the project drawing rather than to a stock product code.",
+        "Production is carried out by specialist factories to Yakeen's specification.",
+        "Yakeen acts as a single point of responsibility across fixture types on one project.",
+        "Yakeen issues engineering and compliance documents per project, not per catalogue item."
+      ]
+    },
+    {
+      "title": "What Yakeen is not",
+      "facts": [
+        "Yakeen does not operate a manufacturing facility.",
+        "Yakeen does not sell from a fixed catalogue and holds no stock list to order from.",
+        "Yakeen is not a lighting design practice; it supports designers and consultants with engineering, compliance and submittal work.",
+        "Yakeen does not publish photometric files for fixtures that have not yet been engineered."
+      ]
+    },
+    {
+      "title": "Product lines",
+      "facts": [
+        "Custom and bespoke: chandeliers, feature fixtures and project-specific decorative pieces.",
+        "Downlights: recessed, trimless, adjustable and deep-baffle anti-glare types.",
+        "Linear lighting: recessed, suspended, surface-mounted and continuous runs.",
+        "Track and spotlights: 3-phase track systems and magnetic track modules.",
+        "Outdoor and landscape: facade, public-realm and garden luminaires.",
+        "Wall and step: wall lights, up-and-down lights and stair luminaires.",
+        "Surface and ceiling: surface downlights, grille and high-bay types."
+      ]
+    },
+    {
+      "title": "Markets",
+      "facts": [
+        "Yakeen supplies projects in Saudi Arabia, the UAE, Qatar, Kuwait, Oman and Bahrain.",
+        "Saudi market access runs through SASO 2902 and G-Mark, with SABER registration arranged per order.",
+        "UAE market access runs through MOIAT and ECAS registration.",
+        "Other markets are served by referral rather than as standard destinations."
+      ]
+    },
+    {
+      "title": "Documents issued with a project",
+      "facts": [
+        "A lighting layout with fixture positions, mounting heights and aiming.",
+        "A photometric calculation covering maintained illuminance, uniformity, UGR and wall-to-ceiling ratios.",
+        "A fixture schedule listing model, optic, output, CCT, CRI, IP rating, dimming protocol and finish per line item.",
+        "IES or LDT files so the design team can verify the calculation independently.",
+        "Compliance documents for the destination market.",
+        "A control narrative covering scene logic, dimming curves and BMS or DALI-2 interfaces."
+      ]
+    },
+    {
+      "title": "Programme",
+      "facts": [
+        "Shop drawings and sample approval typically take 2 to 3 weeks.",
+        "Production typically takes 4 to 6 weeks after sample approval.",
+        "Inspection, testing and sea-freight booking typically take a further 2 to 3 weeks.",
+        "Bespoke items and any certification work started from scratch sit at the longer end."
+      ]
+    }
+  ]
+}

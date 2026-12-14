@@ -101,6 +101,12 @@ async function build() {
   // Auto-generate sitemap.xml
   buildSitemap(built);
 
+  // Render the canonical entity facts into both outputs that quote them:
+  // /what-is-yakeen and llms.txt. Single source is src/data/entity.json.
+  console.log('\n🧾  Rendering entity facts...');
+  const { buildEntity } = require('./entity');
+  buildEntity();
+
   // Build internal link network (SEO) — must be BEFORE PurgeCSS
   // so injected CSS classes are preserved in the purged stylesheet
   console.log('\n🔗 Building internal link network...');

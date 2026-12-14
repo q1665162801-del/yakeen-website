@@ -11,13 +11,13 @@
       "label": "Products",
       "labelAr": "المنتجات",
       "children": [
+        { "label": "Custom & Bespoke", "labelAr": "مخصص وطلب خاص", "href": "products/custom-chandeliers/index.html", "hrefAr": "products/custom-chandeliers/index-ar.html", "featured": true },
         { "label": "Downlights", "labelAr": "الإضاءة المدمجة", "href": "products/downlights/index.html", "hrefAr": "products/downlights/index-ar.html" },
         { "label": "Linear Lighting", "labelAr": "الإضاءة الخطية", "href": "products/linear-lighting/index.html", "hrefAr": "products/linear-lighting/index-ar.html" },
         { "label": "Track & Spotlights", "labelAr": "أضواء المسار والسبوت", "href": "products/track-spotlights/index.html", "hrefAr": "products/track-spotlights/index-ar.html" },
         { "label": "Outdoor & Landscape", "labelAr": "الخارجي واللاندسكيب", "href": "products/outdoor-landscape/index.html", "hrefAr": "products/outdoor-landscape/index-ar.html" },
         { "label": "Wall & Step", "labelAr": "الجدران والدرجات", "href": "products/wall-step/index.html", "hrefAr": "products/wall-step/index-ar.html" },
-        { "label": "Surface & Ceiling", "labelAr": "السطحية والسقفية", "href": "products/surface-ceiling/index.html", "hrefAr": "products/surface-ceiling/index-ar.html" },
-        { "label": "Custom & Bespoke", "labelAr": "مخصص وطلب خاص", "href": "products/custom-chandeliers/index.html", "hrefAr": "products/custom-chandeliers/index-ar.html" }
+        { "label": "Surface & Ceiling", "labelAr": "السطحية والسقفية", "href": "products/surface-ceiling/index.html", "hrefAr": "products/surface-ceiling/index-ar.html" }
       ]
     },
     {
