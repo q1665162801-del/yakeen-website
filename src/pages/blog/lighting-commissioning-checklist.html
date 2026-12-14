@@ -1,0 +1,159 @@
+---
+title: "Lighting Commissioning Checklist: 8 Steps Before Handover"
+description: "Eight commissioning steps that turn an installed scheme into a working one — dim range, flicker, scene records, illuminance checks and the handover pack."
+navVariant: "transparent"
+lang: "en"
+ogImage: "https://www.yakeenlighting.com/images/blog/dali-0-10v-dimming.jpg"
+canonical: "https://www.yakeenlighting.com/blog/lighting-commissioning-checklist.html"
+type: "article"
+datePublished: "2026-12-14"
+dateModified: "2026-12-14"
+countryCode: "SA"
+---
+<!-- Article Hero -->
+  <section class="article-hero">
+    <div class="container">
+      <div class="article-meta">
+        <a href="/blog/index" class="article-breadcrumb">Insights</a>
+        <span class="article-dot">&middot;</span>
+        <span class="article-category">Specification</span>
+        <span class="article-dot">&middot;</span>
+        <span class="article-read-time">9 min read</span>
+      </div>
+      <h1 class="article-title">Lighting Commissioning: Eight Steps Before You Hand Over</h1>
+      <p class="article-subtitle">Commissioning is not switching the lights on and confirming they work. It is the eight measurements and records that make the scheme defensible after the site team leaves.</p>
+      <div class="article-author">
+        <span class="article-author-label">Reviewed by</span>
+        <a class="article-author-name" href="../about.html">Alan Ma, Founder &amp; Lead Engineer</a>
+        <span class="article-author-note">10 years in architectural lighting engineering — optics, thermal and GCC certification</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Article Body -->
+  <article class="article-body">
+    <div class="container article-container">
+
+      <!-- Answer-first block -->
+      <p><strong>Short answer.</strong> Commission in the order the faults appear: address and verify every circuit, then set scenes, then test the bottom of the dim range, then measure illuminance against the design values, then prove the emergency duration. Every step must leave a record, because the handover pack is what protects the design after practical completion.</p>
+
+      <!-- Table of Contents -->
+      <aside class="article-toc">
+        <h4>In this article</h4>
+        <ul>
+          <li><a href="#why-it-fails">Why commissioning fails at handover</a></li>
+          <li><a href="#eight-steps">The eight steps</a></li>
+          <li><a href="#evidence-table">Step, evidence, common failure</a></li>
+          <li><a href="#handover-pack">The handover pack</a></li>
+        </ul>
+      </aside>
+
+      <!-- Article Content -->
+      <div class="article-content">
+
+        <figure class="article-figure">
+          <img src="/images/blog/dali-0-10v-dimming.jpg" alt="Control system and dimming interface being commissioned on site" loading="lazy">
+          <figcaption>Most commissioning failures are addressing and low-end behaviour, not failed fixtures.</figcaption>
+        </figure>
+
+        <h2 id="why-it-fails">Why commissioning fails at handover</h2>
+
+        <p>Commissioning is usually compressed into the last few days of a programme, after the finishes are complete and the pressure is on to hand over. Under that pressure, three shortcuts get taken and all three surface later:</p>
+
+        <ul>
+          <li><strong>Scenes are set by eye.</strong> The controls are adjusted until the space looks acceptable in the afternoon, with no record of the levels. Nobody can reproduce the result, and nobody can prove it matches the design.</li>
+          <li><strong>Only the top of the dim range is tested.</strong> Full output is confirmed, low output is assumed. The flicker and colour shift that appear at 5% are discovered by the first occupant, not the commissioning engineer.</li>
+          <li><strong>No illuminance measurement.</strong> The scheme is judged visually. When the client asks three months later whether the space meets the design levels, there is no data either way.</li>
+        </ul>
+
+        <p>The eight steps below exist to close those three gaps, plus the emergency lighting and documentation requirements that handover formalises.</p>
+
+        <h2 id="eight-steps">The eight steps</h2>
+
+        <ol>
+          <li><strong>Pre-functional check.</strong> Before any control work: confirm circuit allocation matches the panel schedule, every fixture type is as specified at its location, drivers are the approved series, and no luminaire has been substituted on site. Anything found here is cheaper than anything found later.</li>
+          <li><strong>Address and verify every zone.</strong> Confirm that each dimmer channel, DALI address or DMX universe controls the fixtures intended — and only those. Mis-addressed zones are the most common commissioning defect in layered schemes.</li>
+          <li><strong>Set scenes and record the values.</strong> Each scene must be written down as levels per zone, with the date and the person who set it. A scene that exists only in the controller's memory is one firmware update away from being lost.</li>
+          <li><strong>Test the bottom of the dim range.</strong> Take each zone to the lowest level the design intends to use, hold it for several minutes, and observe flicker, colour shift, drop-out and audible driver noise. Then test the transition back up.</li>
+          <li><strong>Check switch and sensor logic as a user.</strong> Walk the route a user walks — enter, cross the room, reach the bathroom, leave — and confirm the logic behaves as intended. Occupancy sensors that switch off the wrong zone at the wrong moment are a design failure, not a setting issue.</li>
+          <li><strong>Measure illuminance at defined points.</strong> Use the same points recorded at the mock-up stage: desk, bed, mirror, floor at the doorway, and any task surface named in the design. Record the value and the meter used.</li>
+          <li><strong>Prove emergency lighting duration.</strong> Run the emergency test for the full rated duration required for the space, and record the result by fitting or circuit. A functional test that only proves the lamp lights is not a duration test.</li>
+          <li><strong>Issue the handover pack.</strong> As-built addressing schedule, scene schedule with levels, measured illuminance table, emergency test record, spare-parts list with part references, and the O&amp;M instructions. Without this, the next maintenance visit starts from zero.</li>
+        </ol>
+
+        <h2 id="evidence-table">Step, evidence, common failure</h2>
+
+        <p>The middle column is what should physically exist after the step. If a step cannot produce an artefact, it was not completed — it was observed.</p>
+
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Step</th>
+              <th>Evidence produced</th>
+              <th>Common failure</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Pre-functional check</td>
+              <td>Signed type-and-location check against the schedule</td>
+              <td>Substituted driver or fixture found only at the end</td>
+            </tr>
+            <tr>
+              <td>Address and verify zones</td>
+              <td>Addressing schedule, marked up as installed</td>
+              <td>One channel controls two spaces that need independence</td>
+            </tr>
+            <tr>
+              <td>Set and record scenes</td>
+              <td>Scene table with levels per zone, dated</td>
+              <td>Scenes set by eye with no recorded values</td>
+            </tr>
+            <tr>
+              <td>Bottom of dim range</td>
+              <td>Zone-by-zone note of lowest stable level</td>
+              <td>Flicker or drop-out below 10%</td>
+            </tr>
+            <tr>
+              <td>Switch and sensor logic</td>
+              <td>Walk-through record with timing notes</td>
+              <td>Sensor time-out too short or covering the wrong zone</td>
+            </tr>
+            <tr>
+              <td>Illuminance measurement</td>
+              <td>Measured table at named points, with meter reference</td>
+              <td>No measurements taken; scheme judged visually</td>
+            </tr>
+            <tr>
+              <td>Emergency duration test</td>
+              <td>Duration record by fitting or circuit, with date</td>
+              <td>Functional test only, no duration evidence</td>
+            </tr>
+            <tr>
+              <td>Handover pack</td>
+              <td>Complete document set issued to the operator</td>
+              <td>Scene schedule missing, so scenes are re-set from memory</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2 id="handover-pack">The handover pack</h2>
+
+        <p>Commissioning ends with a document set, not a working switch. Six items make the pack usable a year later:</p>
+
+        <ul>
+          <li>As-built addressing schedule, with the physical location of each controller and repeater.</li>
+          <li>Scene schedule listing levels per zone, and what each scene is for.</li>
+          <li>Measured illuminance table at the points used in the design and at the mock-up.</li>
+          <li>Emergency lighting test record, including duration and the next test date.</li>
+          <li>Spare-parts list with driver and module part references, plus the recommended quantity held on site.</li>
+          <li>Cleaning and relamping instructions per fixture type, including any finish that must not be abraded.</li>
+        </ul>
+
+        <p>If a mock-up was signed off, the measured values at handover should be compared against it directly — see <a href="/blog/hotel-mockup-room-lighting-checks">the seven mock-up checks</a> for what to record. The control-protocol side is covered in <a href="/blog/dali-vs-0-10v-dimming">DALI versus 0-10V versus DMX</a>, and the documentation that should have reached site before commissioning in <a href="/blog/lighting-submittal-package-checklist">the submittal package checklist</a>.</p>
+
+        <p>Where commissioning reveals a substitution or a documentation gap, the same finding would have been caught by <a href="/blog/gcc-lighting-inspection-failures">pre-shipment inspection</a> — which is the cheaper place to find it.</p>
+
+      </div>
+    </div>
+  </article>
