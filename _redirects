@@ -8,6 +8,39 @@
 /ar/blog/saso-certification-guide/   /blog/saso-2902-complete-guide-ar   301
 /ar/blog/saso-certification-guide    /blog/saso-2902-complete-guide-ar   301
 
+# ── GSC Coverage Drilldown 2026-12-15: 复测后仍返回 404 的旧 URL ──
+# 数据来源：Coverage-Drilldown 导出（374 条 404 + 108 条已抓取未编入索引）
+# 复测结论：368/374 已被既有规则 301 消化，以下为真正仍 404 的残项
+# 旧站产品族（无 product- 前缀，带/不带尾斜杠两种形态）
+/products/grid-spotlight              /products/track-spotlights/          301
+/products/grid-spotlight/             /products/track-spotlights/          301
+/products/spotlight                   /products/track-spotlights/          301
+/products/spotlight/                  /products/track-spotlights/          301
+/products/cold-forged-spotlight       /products/track-spotlights/          301
+/products/cold-forged-spotlight/      /products/track-spotlights/          301
+/products/magnetic-track-fixture      /products/track-spotlights/          301
+/products/magnetic-track-fixture/     /products/track-spotlights/          301
+/products/optical-line-zgl070         /products/linear-lighting/           301
+/products/optical-line-zgl070/        /products/linear-lighting/           301
+/products/linear-pendant              /products/linear-lighting/           301
+/products/linear-pendant/             /products/linear-lighting/           301
+/product-linear-pendant.html          /products/linear-lighting/           301
+/products/flood-light                 /products/outdoor-landscape/         301
+/products/flood-light/                /products/outdoor-landscape/         301
+/products/wall-washer                 /products/wall-step/                 301
+/products/wall-washer/                /products/wall-step/                 301
+/products/ufo-highbay                 /products/                           301
+/products/ufo-highbay/                /products/                           301
+# 旧案例页与错位前缀
+/projects-cases/                      /projects                            301
+/blog/specification/index.html        /specification/                      301
+/blog/solutions/hospitality.html      /solutions/hospitality               301
+# 旧 AI 助手页（内部工具，非内容页）→ 统一到 FAQ
+/ai-assistant                         /faq                                 301
+/ai-assistant/                        /faq                                 301
+# 旧长尾博客 slug
+/blog/led-flood-light-buyer-guide-middle-east-outdoor  /blog/outdoor-architectural-lighting-guide  301
+
 # ============================================================
 # Phase 9.6 — GSC "已抓取·尚未编入索引" 91 条修复
 # 数据采集日期：2026-12-04

@@ -7,6 +7,8 @@ Allow: /
 Disallow: /thank-you
 Disallow: /studio/
 Disallow: /admin/
+Disallow: /cdn-cgi/
+Disallow: /api/
 Crawl-delay: 1
 
 # ============================================================
