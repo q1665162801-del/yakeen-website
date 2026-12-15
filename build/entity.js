@@ -17,6 +17,7 @@ const { ROOT, DIST } = require('./config');
 
 const MARKER = '<!--ENTITY_FACTS-->';
 const DATA = path.join(ROOT, 'src', 'data', 'entity.json');
+const DATA_AR = path.join(ROOT, 'src', 'data', 'entity-ar.json');
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -46,6 +47,15 @@ function buildEntity() {
     { file: path.join(DIST, 'llms.txt'), body: renderText(data) },
   ];
 
+  // 阿语实体页：同一批事实的阿拉伯语表述，来源是 entity-ar.json。
+  // 只写进阿语页，不写进 llms.txt——llms.txt 单一文件里混两种语言会让段落边界含糊。
+  let arFacts = 0;
+  if (fs.existsSync(DATA_AR)) {
+    const arData = JSON.parse(fs.readFileSync(DATA_AR, 'utf8'));
+    arFacts = arData.groups.reduce((n, g) => n + g.facts.length, 0);
+    targets.push({ file: path.join(DIST, 'what-is-yakeen-ar.html'), body: renderHtml(arData) });
+  }
+
   let replaced = 0;
   for (const t of targets) {
     if (!fs.existsSync(t.file)) continue;
@@ -55,8 +65,8 @@ function buildEntity() {
     replaced++;
   }
 
-  console.log(`  ✓ entity: ${facts} 条事实 → 已写入 ${replaced}/${targets.length} 个输出`);
-  return { facts, replaced };
+  console.log(`  ✓ entity: ${facts} 条英文事实 / ${arFacts} 条阿语事实 → 已写入 ${replaced}/${targets.length} 个输出`);
+  return { facts, arFacts, replaced };
 }
 
 module.exports = { buildEntity };
