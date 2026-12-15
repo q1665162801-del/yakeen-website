@@ -8,6 +8,15 @@
    BASE OVERRIDES
    ============================================================ */
 
+/* Arabic pages re-declare the sans token so every component that reads
+   var(--font-sans) resolves Arabic glyphs to Tajawal instead of dropping to
+   the device's system Arabic face. This file is only served to lang="ar"
+   pages, so English pages never reference Tajawal at all (measured: that
+   fallback cost three extra woff2 downloads per English page). */
+:root[dir="rtl"] {
+  --font-sans: 'Tajawal', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
 [dir="rtl"] body {
   font-family: 'Tajawal', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   letter-spacing: 0; /* Arabic doesn't use letter-spacing */

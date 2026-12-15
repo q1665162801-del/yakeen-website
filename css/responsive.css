@@ -427,4 +427,18 @@
   }
 }
 
+/* ============================================================
+   MOBILE ASSET SWAP — CSS background images
+   A CSS background is fetched at full desktop weight on phones because there
+   is no <picture> to choose from. The bespoke chandelier band was shipping
+   138 KB to a 390 px viewport; the 768 px variant is 37 KB.
+   ============================================================ */
+
+@media (max-width: 768px) {
+  .bespoke-band-media--chandelier {
+    background-image: url('../images/hero-chandeliers-v3f-mobile.webp');
+  }
+}
+
+
 
