@@ -1,0 +1,87 @@
+{
+  "snapshot": "2026-12-15",
+  "generated_at": "2026-12-15T05:02:57.867Z",
+  "site": {
+    "sitemap_urls": 298,
+    "built_pages": 298,
+    "unbuilt_pages": 0,
+    "noindex_pages": 0,
+    "canonical_not_self": 0,
+    "ar_pages": 141,
+    "en_pages": 157
+  },
+  "google": {
+    "indexed": 237,
+    "indexed_in_sitemap": 234,
+    "indexed_legacy_not_in_sitemap": 1,
+    "unindexed_gap": 64,
+    "coverage_latest_date": "2026-12-11",
+    "coverage_unindexed_reported": 932,
+    "coverage_indexed_reported": 237,
+    "reasons": [
+      {
+        "reason": "未找到 (404)",
+        "source": "网站",
+        "pages": 374
+      },
+      {
+        "reason": "网页会自动重定向",
+        "source": "网站",
+        "pages": 266
+      },
+      {
+        "reason": "备用网页（有适当的规范标记）",
+        "source": "网站",
+        "pages": 169
+      },
+      {
+        "reason": "被“noindex”标记排除了",
+        "source": "网站",
+        "pages": 9
+      },
+      {
+        "reason": "已抓取 - 尚未编入索引",
+        "source": "Google 系统",
+        "pages": 108
+      },
+      {
+        "reason": "重定向错误",
+        "source": "网站",
+        "pages": 2
+      },
+      {
+        "reason": "重复网页，用户未选定规范网页",
+        "source": "网站",
+        "pages": 1
+      },
+      {
+        "reason": "已发现 - 尚未编入索引",
+        "source": "Google 系统",
+        "pages": 3
+      },
+      {
+        "reason": "重复网页，Google 选择的规范网页与用户指定的不同",
+        "source": "Google 系统",
+        "pages": 0
+      }
+    ]
+  },
+  "gsc_performance": {
+    "data_date": "2026-12-04",
+    "queries": 419,
+    "pages": 342,
+    "clicks": 4,
+    "impressions": 2933
+  },
+  "trend": {
+    "first_date": "2026-09-16",
+    "first_indexed": null,
+    "last_indexed": 237,
+    "last_impressions": 232,
+    "impressions_avg_last7": 350
+  },
+  "external_links": {
+    "note": "GSC「最新链接」导出仅 2 条，且均为自有资产（域名别名 + 官方 Facebook）。Bing 引荐网站同样只有 yakeen-lighting.com 与 facebook.com。",
+    "real_third_party": 0
+  }
+}
