@@ -64,6 +64,30 @@
   text-transform: none !important;
 }
 
+/* Interactive and accent components keep the Latin tracking (0.07–0.12em) from
+   their base rules, which on Arabic splits the cursive joins. Measured on
+   /index-ar at 390px: .section-kicker 2.16px, .btn 1.96px, .hp-card-link
+   0.96px, .nav-cta 0.52px, form label 0.26px. Same reasoning as the micro-label
+   block above — Arabic has no tracking convention, at any size. */
+[dir="rtl"] .btn,
+[dir="rtl"] button,
+[dir="rtl"] label,
+[dir="rtl"] figcaption,
+[dir="rtl"] [class*="-cta"],
+[dir="rtl"] [class*="-kicker"],
+[dir="rtl"] [class*="-link"],
+[dir="rtl"] [class*="-breadcrumb"] {
+  letter-spacing: 0 !important;
+  text-transform: none;
+}
+
+/* Image captions render through --font-mono (Inter / Consolas). Neither carries
+   Arabic glyphs, so the caption fell back to the OS Arabic face next to
+   Tajawal — visible on every article page. */
+[dir="rtl"] figcaption {
+  font-family: 'Tajawal', sans-serif;
+}
+
 /* ============================================================
    CONTRAST BOOST — Arabic text is more detailed, needs higher contrast
    (Principle 2.4: 对比度是底线)
