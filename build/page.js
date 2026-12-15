@@ -107,6 +107,17 @@ function buildHreflang(relPath, lang, canonical) {
     : siteBase + '/';
   tags.push(`  <link rel="alternate" hreflang="x-default" href="${xDefaultUrl}">`);
 
+  // Gulf region subtags. One Arabic page serves all six GCC markets, so every
+  // region code points at the same canonical — that is a valid geo-targeting
+  // statement ("this page is the Arabic version for these countries"), not a
+  // duplicate cluster. Plain `ar` stays as the fallback for the rest of the
+  // Arabic-speaking world.
+  if (lang === 'ar') {
+    for (const region of ['AE', 'SA', 'QA', 'KW', 'BH', 'OM']) {
+      tags.push(`  <link rel="alternate" hreflang="ar-${region}" href="${canonical}">`);
+    }
+  }
+
   const hasArVersion = fs.existsSync(path.join(PAGES, arPath));
   return { tags: tags.join('\n'), hasArVersion };
 }
