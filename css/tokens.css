@@ -87,7 +87,12 @@
   --glow-gold-strong: rgba(184, 134, 11, 0.3);
 
   /* ── Typography ── */
-  --font-sans:     'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  /* Tajawal sits behind Inter as an Arabic fallback. Browsers resolve
+     font-family per glyph, so Latin keeps Inter and every Arabic character
+     borrows Tajawal instead of dropping through to whatever system face the
+     device ships — which made body copy look different on Android, iOS and
+     Windows. The Arabic files were already loaded; nothing new to download. */
+  --font-sans:     'Inter', 'Tajawal', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono:     'Inter', 'SF Mono', Consolas, monospace;
   --font-display:  'Cormorant Garamond', 'Times New Roman', Georgia, serif;  /* Luxury editorial serif */
   --font-arabic:   'Tajawal', 'Amiri', 'Scheherazade New', sans-serif;       /* Arabic display */
