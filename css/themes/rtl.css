@@ -80,6 +80,23 @@
    invisible. */
 [dir="rtl"] * {
   letter-spacing: normal !important;
+  /* Components that set word-break:break-word split Arabic words even when the
+     word would fit on the next line. Keeping normal here means words only break
+     when they physically cannot fit (overflow-wrap still provides that escape
+     hatch), so "المهندسون" stays one word instead of "المهندسو / ن". */
+  word-break: normal !important;
+}
+
+/* A word in a slot built for a numeral (28px in a 123px column on
+   /specification/index-ar) cannot fit, so it still split. Scale the slot down
+   on phones — measured: 22px keeps the longest Arabic stat on one line. */
+@media (max-width: 768px) {
+  [dir="rtl"] .stat-num,
+  [dir="rtl"] .stat-number,
+  [dir="rtl"] .hero-stat__num {
+    font-size: 1.25rem;
+    line-height: 1.35;
+  }
 }
 
 /* ============================================================
