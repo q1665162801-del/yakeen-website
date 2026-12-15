@@ -93,54 +93,102 @@ const PILLAR_GROUPS = {
   'certifications-resources': [
     {
       title: 'Saudi Arabia (SASO)',
+      titleAr: 'السعودية (ساسو)',
       keywords: ['saso', 'saber', 'saudi-lighting-customs', 'saudi-lighting-hs', 'saso-2902', 'saso-2']
     },
     {
       title: 'UAE (MOIAT / ECAS)',
+      titleAr: 'الإمارات (MOIAT / ECAS)',
       keywords: ['moiat', 'ecas', 'dubai', 'abu-dhabi']
     },
     {
       title: 'GCC Countries',
+      titleAr: 'دول الخليج',
       keywords: ['qatar-lighting-cert', 'kuwait-lighting-cert', 'oman-lighting-cert', 'bahrain', 'g-mark']
     },
     {
       title: 'Global Standards',
+      titleAr: 'المعايير الدولية',
       keywords: ['certification-guide', 'what-is-architectural-lighting']
     }
   ],
   'specification': [
     {
       title: 'Specification Process',
+      titleAr: 'مسار المواصفة',
       keywords: ['lighting-specification-checklist', 'lighting-specification-mistakes', 'how-to-request-lighting-quotation']
     },
     {
       title: 'Photometrics & Calculations',
+      titleAr: 'القياس الضوئي والحسابات',
       keywords: ['photometric-testing', 'ies-files', 'lighting-calculations-dialux']
     },
     {
       title: 'Technical Basics',
+      titleAr: 'الأساسيات التقنية',
       keywords: ['cri-cct-ugr', 'dali-vs-0-10v', 'what-is-architectural-lighting']
     },
     {
       title: 'Application Guides',
+      titleAr: 'أدلة التطبيق',
       keywords: ['hotel-lighting-specification', 'retail-lighting-specification', 'restaurant-lighting-specification', 'mosque-lighting-specification', 'villa-palace-lighting-spec']
     }
   ],
   'engineering-hub': [
     {
       title: 'Custom Lighting Process',
+      titleAr: 'مسار الإضاءة المخصصة',
       keywords: ['custom-lighting-process', 'how-long-does-custom', 'how-much-does-architectural', 'engineering-managed-production']
     },
     {
       title: 'Custom Project Types',
+      titleAr: 'أنواع المشاريع المخصصة',
       keywords: ['chandelier-buying', 'villa-palace', 'mosque-lighting', 'mosque-islamic']
     },
     {
       title: 'Design & Specification',
+      titleAr: 'التصميم والمواصفات',
       keywords: ['hotel-lighting-specification', 'retail-lighting-specification', 'lighting-specification-checklist']
     }
   ]
 };
+
+// ===== 界面文案（按语言）=====
+// 注入区块出现在阿语页上时必须用阿语，否则等于在阿语正文里插英文模块。
+const UI = {
+  en: {
+    pillarEyebrow: 'Resource Library',
+    pillarTitle: 'Everything you need to know',
+    pillarLead: 'Browse our complete collection of guides, checklists, and technical resources — organized by topic.',
+    deepDiveEyebrow: 'Deep Dive',
+    deepDiveTitle: 'Learn more from our insights',
+    deepDiveLead: 'Guides, specification resources, and engineering notes for GCC lighting projects.',
+    readMore: 'Read more →',
+    productLine: 'Product Line',
+    exploreFixtures: 'Explore the fixtures',
+    viewSpecs: 'View specs →',
+    keepReading: 'Keep Reading',
+    moreOnTopic: 'More on this topic',
+    readArticle: 'Read article →'
+  },
+  ar: {
+    pillarEyebrow: 'مكتبة الموارد',
+    pillarTitle: 'كل ما تحتاجه في مكان واحد',
+    pillarLead: 'تصفّح مجموعتنا الكاملة من الأدلة وقوائم التحقق والموارد التقنية — مرتبة حسب الموضوع.',
+    deepDiveEyebrow: 'قراءات معمّقة',
+    deepDiveTitle: 'المزيد من مقالاتنا',
+    deepDiveLead: 'أدلة وموارد مواصفات وملاحظات هندسية لمشاريع الإضاءة في الخليج.',
+    readMore: 'اقرأ المزيد ←',
+    productLine: 'خط المنتجات',
+    exploreFixtures: 'استعرض التركيبات',
+    viewSpecs: 'المواصفات ←',
+    keepReading: 'تابع القراءة',
+    moreOnTopic: 'المزيد في هذا الموضوع',
+    readArticle: 'اقرأ المقال ←'
+  }
+};
+
+const uiFor = (lang) => UI[lang] || UI.en;
 
 // ===== 主函数 =====
 
@@ -153,16 +201,19 @@ function buildInternalLinks() {
   const productPages = allPages.filter(p => p.type === 'product');
   const servicePages = allPages.filter(p => p.type === 'service');
 
-  console.log(`   📝 Blog posts: ${blogPosts.length}`);
-  console.log(`   📦 Product pages: ${productPages.length}`);
-  console.log(`   🛠️  Service/hub pages: ${servicePages.length}`);
+  console.log(`   📝 Blog posts: ${blogPosts.length} (EN ${blogPosts.filter(p => p.lang === 'en').length} / AR ${blogPosts.filter(p => p.lang === 'ar').length})`);
+  console.log(`   📦 Product pages: ${productPages.length} (EN ${productPages.filter(p => p.lang === 'en').length} / AR ${productPages.filter(p => p.lang === 'ar').length})`);
+  console.log(`   🛠️  Service/hub pages: ${servicePages.length} (EN ${servicePages.filter(p => p.lang === 'en').length} / AR ${servicePages.filter(p => p.lang === 'ar').length})`);
+
+  // 语言同源：英文页只链英文页，阿语页只链阿语页。
+  const peers = (arr, lang) => arr.filter(p => p.lang === lang);
 
   let injectedCount = 0;
 
   // 1. 产品页 → 相关博客
   for (const page of productPages) {
     const keywords = PRODUCT_KEYWORDS[page.urlKey] || [];
-    const related = topMatches(blogPosts, keywords, 4);
+    const related = topMatches(peers(blogPosts, page.lang), keywords, 4);
     if (related.length >= 2) {
       injectBeforeFooter(page, renderBlogGrid(related, page, 'product'));
       injectedCount++;
@@ -171,7 +222,10 @@ function buildInternalLinks() {
 
   // 2. 博客 → 相关产品 + 相关文章
   for (const post of blogPosts) {
-    const relatedProducts = topMatches(productPages, 
+    const peerPosts = peers(blogPosts, post.lang).filter(p => p.relPath !== post.relPath);
+    const peerProducts = peers(productPages, post.lang);
+
+    const relatedProducts = topMatches(peerProducts, 
       (p) => {
         const kws = PRODUCT_KEYWORDS[p.urlKey] || [];
         return scoreMatch(kws, post.searchText);
@@ -184,16 +238,14 @@ function buildInternalLinks() {
     
     let relatedPosts = [];
     if (postTopic) {
-      relatedPosts = blogPosts
-        .filter(p => p.urlPath !== post.urlPath)
+      relatedPosts = peerPosts
         .filter(p => postTopic.keywords.some(kw => p.urlPath.includes(kw)))
         .slice(0, 3);
     }
     
     if (relatedPosts.length < 3) {
       const postKeywords = extractKeywords(post.title + ' ' + post.description);
-      const scored = blogPosts
-        .filter(p => p.urlPath !== post.urlPath)
+      const scored = peerPosts
         .filter(p => !relatedPosts.includes(p))
         .map(p => ({ post: p, score: scoreMatch(postKeywords, p.searchText) }))
         .sort((a, b) => b.score - a.score)
@@ -212,7 +264,7 @@ function buildInternalLinks() {
 
   // 3. 服务/Hub 页 → Pillar Page 主题资源库（按子主题分组）
   for (const page of servicePages) {
-    const library = buildPillarResourceLibrary(page, blogPosts);
+    const library = buildPillarResourceLibrary(page, peers(blogPosts, page.lang));
     if (library.groups.length >= 2) {
       injectBeforeFooter(page, renderPillarLibrary(library, page));
       injectedCount++;
@@ -241,6 +293,7 @@ function buildPillarResourceLibrary(page, blogPosts) {
       posts.forEach(p => usedPosts.add(p.relPath));
       resultGroups.push({
         title: group.title,
+        titleAr: group.titleAr,
         posts
       });
     }
@@ -254,6 +307,7 @@ function buildPillarResourceLibrary(page, blogPosts) {
     if (remaining.length >= 2) {
       resultGroups.push({
         title: 'More Resources',
+        titleAr: 'مزيد من الموارد',
         posts: remaining.slice(0, 4)
       });
     }
@@ -263,15 +317,18 @@ function buildPillarResourceLibrary(page, blogPosts) {
 }
 
 function renderPillarLibrary(library, fromPage) {
+  const ui = uiFor(fromPage.lang);
+  const isAr = fromPage.lang === 'ar';
+
   const groupsHtml = library.groups.map(group => `
     <div class="pillar-group">
-      <h3 class="pillar-group__title">${escapeHtml(group.title)}</h3>
+      <h3 class="pillar-group__title">${escapeHtml(isAr ? (group.titleAr || group.title) : group.title)}</h3>
       <ul class="pillar-group__list">
         ${group.posts.map(post => `
           <li>
             <a href="${relPathFor(fromPage, post)}" class="pillar-link">
               <span class="pillar-link__title">${escapeHtml(cleanTitle(post.title))}</span>
-              <span class="pillar-link__arrow">→</span>
+              <span class="pillar-link__arrow">${isAr ? '←' : '→'}</span>
             </a>
           </li>
         `).join('')}
@@ -283,9 +340,9 @@ function renderPillarLibrary(library, fromPage) {
 <section class="section pillar-resources-section" data-internal-links="true" data-context="pillar">
   <div class="container">
     <div class="section-header section-header--center">
-      <span class="eyebrow">Resource Library</span>
-      <h2>Everything you need to know</h2>
-      <p class="section-lead">Browse our complete collection of guides, checklists, and technical resources — organized by topic.</p>
+      <span class="eyebrow">${escapeHtml(ui.pillarEyebrow)}</span>
+      <h2>${escapeHtml(ui.pillarTitle)}</h2>
+      <p class="section-lead">${escapeHtml(ui.pillarLead)}</p>
     </div>
     <div class="pillar-groups-grid">
       ${groupsHtml}
@@ -310,20 +367,21 @@ function collectPages() {
     
     let type = 'other';
     let urlKey = '';
-    
+    const lang = /-ar\.html$/.test(relPath) ? 'ar' : 'en';
+
     if (relPath.startsWith('blog/') && !relPath.includes('index')) {
       type = 'blog';
       urlKey = relPath.replace('.html', '').replace('blog/', '');
-    } else if (relPath.startsWith('products/') && relPath.endsWith('index.html')) {
+    } else if (/^products\/[^/]+\/index(-ar)?\.html$/.test(relPath)) {
       type = 'product';
-      urlKey = relPath.replace('/index.html', '');
-    } else if (relPath === 'specification/index.html') {
+      urlKey = relPath.replace('/index-ar.html', '').replace('/index.html', '');
+    } else if (/^specification\/index(-ar)?\.html$/.test(relPath)) {
       type = 'service';
       urlKey = 'specification';
-    } else if (relPath === 'engineering-hub.html') {
+    } else if (/^engineering-hub(-ar)?\.html$/.test(relPath)) {
       type = 'service';
       urlKey = 'engineering-hub';
-    } else if (relPath === 'certifications-resources.html') {
+    } else if (/^certifications-resources(-ar)?\.html$/.test(relPath)) {
       type = 'service';
       urlKey = 'certifications-resources';
     }
@@ -336,6 +394,7 @@ function collectPages() {
       urlPath: relPath,
       urlKey,
       type,
+      lang,
       title,
       description,
       productName,
@@ -437,13 +496,14 @@ function injectInArticle(post, htmlToInject) {
 // ===== 渲染函数 =====
 
 function renderBlogGrid(posts, fromPage, context) {
+  const ui = uiFor(fromPage.lang);
   return `
 <section class="section related-content-section" data-internal-links="true" data-context="${context}">
   <div class="container">
     <div class="section-header section-header--center">
-      <span class="eyebrow">Deep Dive</span>
-      <h2>Learn more from our insights</h2>
-      <p class="section-lead">Guides, specification resources, and engineering notes for GCC lighting projects.</p>
+      <span class="eyebrow">${escapeHtml(ui.deepDiveEyebrow)}</span>
+      <h2>${escapeHtml(ui.deepDiveTitle)}</h2>
+      <p class="section-lead">${escapeHtml(ui.deepDiveLead)}</p>
     </div>
     <div class="related-blog-grid">
       ${posts.map(post => `
@@ -451,7 +511,7 @@ function renderBlogGrid(posts, fromPage, context) {
           <div class="related-blog-card__content">
             <h3>${escapeHtml(cleanTitle(post.title))}</h3>
             <p>${escapeHtml(truncate(post.description, 120))}</p>
-            <span class="related-blog-card__link">Read more →</span>
+            <span class="related-blog-card__link">${escapeHtml(ui.readMore)}</span>
           </div>
         </a>
       `).join('')}
@@ -461,18 +521,19 @@ function renderBlogGrid(posts, fromPage, context) {
 }
 
 function renderBlogSidebar(relatedProducts, relatedPosts, fromPost) {
+  const ui = uiFor(fromPost.lang);
   let inner = '';
   
   if (relatedProducts.length > 0) {
     inner += `
       <div class="related-products-block" data-internal-links="true" data-type="products">
-        <span class="related-block-eyebrow">Product Line</span>
-        <h3>Explore the fixtures</h3>
+        <span class="related-block-eyebrow">${escapeHtml(ui.productLine)}</span>
+        <h3>${escapeHtml(ui.exploreFixtures)}</h3>
         <div class="related-products-list">
           ${relatedProducts.map(p => `
             <a href="${relPathFor(fromPost, p)}" class="related-product-item">
               <div class="related-product-item__title">${escapeHtml(p.productName || cleanTitle(p.title))}</div>
-              <span class="related-product-item__link">View specs →</span>
+              <span class="related-product-item__link">${escapeHtml(ui.viewSpecs)}</span>
             </a>
           `).join('')}
         </div>
@@ -482,13 +543,13 @@ function renderBlogSidebar(relatedProducts, relatedPosts, fromPost) {
   if (relatedPosts.length > 0) {
     inner += `
       <div class="related-posts-block" data-internal-links="true" data-type="posts">
-        <span class="related-block-eyebrow">Keep Reading</span>
-        <h3>More on this topic</h3>
+        <span class="related-block-eyebrow">${escapeHtml(ui.keepReading)}</span>
+        <h3>${escapeHtml(ui.moreOnTopic)}</h3>
         <div class="related-posts-list">
           ${relatedPosts.map(p => `
             <a href="${relPathFor(fromPost, p)}" class="related-post-item">
               <div class="related-post-item__title">${escapeHtml(cleanTitle(p.title))}</div>
-              <span class="related-post-item__link">Read article →</span>
+              <span class="related-post-item__link">${escapeHtml(ui.readArticle)}</span>
             </a>
           `).join('')}
         </div>
