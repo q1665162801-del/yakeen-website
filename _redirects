@@ -8,6 +8,13 @@
 /ar/blog/saso-certification-guide/   /blog/saso-2902-complete-guide-ar   301
 /ar/blog/saso-certification-guide    /blog/saso-2902-complete-guide-ar   301
 
+# ── S0 结构清理 2026-12-15：三品牌合并页下线 ──
+# erco-alternatives / iguzzini-alternatives / bega-alternatives 三页已各自独立，
+# 该合并页与三者主题重叠（关键词自相残杀），删除后 301 到覆盖面最广的 ERCO 页。
+/erco-iguzzini-bega-alternatives/        /erco-alternatives   301
+/erco-iguzzini-bega-alternatives.html    /erco-alternatives   301
+/erco-iguzzini-bega-alternatives         /erco-alternatives   301
+
 # ── GSC Coverage Drilldown 2026-12-15: 复测后仍返回 404 的旧 URL ──
 # 数据来源：Coverage-Drilldown 导出（374 条 404 + 108 条已抓取未编入索引）
 # 复测结论：368/374 已被既有规则 301 消化，以下为真正仍 404 的残项
