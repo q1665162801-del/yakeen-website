@@ -132,6 +132,39 @@ body#yakeen-page .section-lead--home-light {
   color: rgba(245, 240, 227, 0.65);
 }
 
+/* Four stats at the desktop gutter (36px each side) need 288px of padding
+   before a single glyph fits on a 390px phone — the Arabic labels were
+   breaking mid-word ("المهندسي / ن"). Two per row on mobile, and let words
+   wrap whole instead of splitting. */
+@media (max-width: 768px) {
+  .hero-stats-bar {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    row-gap: 20px;
+    min-height: 0;
+  }
+
+  .hero-stat {
+    flex: 1 1 42%;
+    padding: 0 8px;
+  }
+
+  .hero-stat-divider {
+    display: none;
+  }
+
+  .hero-stat__num {
+    font-size: 1.35rem;
+  }
+
+  .hero-stat__label {
+    letter-spacing: 0.05em;
+    line-height: 1.5;
+    word-break: normal;
+    overflow-wrap: break-word;
+  }
+}
+
 /* 2. Hero bottom gold rule + centered dot */
 .home-hero::after {
   content: '';
