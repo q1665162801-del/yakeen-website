@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>索引催收清单 · 64 页 · 7 天</title>
+<style>
+  :root{
+    --ink:#14181f; --muted:#5b6472; --line:#e3e7ee; --bg:#f6f7f9; --card:#fff;
+    --p0:#b3261e; --p1:#a15c00; --p2:#1f5c9e; --p3:#5b6472;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;}
+  .wrap{max-width:1040px;margin:0 auto;padding:40px 24px 80px}
+  header.top{margin-bottom:28px}
+  h1{font-size:26px;line-height:1.3;margin:0 0 8px;letter-spacing:-.01em}
+  .sub{color:var(--muted);font-size:14px;margin:0}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0 8px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .stat b{display:block;font-size:24px;letter-spacing:-.02em}
+  .stat span{color:var(--muted);font-size:13px}
+  .note{background:var(--card);border:1px solid var(--line);border-left:3px solid #1f5c9e;border-radius:10px;padding:16px 18px;margin:20px 0}
+  .note h3{margin:0 0 8px;font-size:15px}
+  .note ul{margin:8px 0 0;padding-left:20px}
+  .note li{margin:4px 0}
+  .warn{border-left-color:#b3261e}
+  .clusters{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:12px 0 0;padding:0}
+  .clusters li{background:#eef1f6;border-radius:999px;padding:5px 12px;font-size:13px;color:var(--muted)}
+  .clusters strong{color:var(--ink);font-weight:600}
+  .day{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:22px 0;overflow:hidden}
+  .day-head{display:flex;align-items:baseline;gap:10px;padding:16px 18px;border-bottom:1px solid var(--line)}
+  .day-head h2{margin:0;font-size:16px}
+  .day-count{color:var(--muted);font-size:13px}
+  table{width:100%;border-collapse:collapse}
+  th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+  th{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;background:#fafbfc}
+  tbody tr:last-child td{border-bottom:none}
+  .c-chk{width:38px;text-align:center}
+  .c-pri{width:74px}
+  .c-tag{width:110px;font-size:13px;color:var(--muted)}
+  .c-act{width:150px;white-space:nowrap;font-size:13px}
+  .c-act a{color:#1f5c9e;text-decoration:none;margin-right:10px}
+  .c-act a:hover{text-decoration:underline}
+  .pg{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  code{font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;word-break:break-all}
+  .lang{font-size:10.5px;font-weight:700;padding:2px 6px;border-radius:4px;letter-spacing:.03em}
+  .lang.en{background:#e8eefc;color:#1f3f8f}
+  .lang.ar{background:#eaf5ec;color:#1c6b34}
+  .pri{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;color:#fff}
+  .pri.p0{background:var(--p0)} .pri.p1{background:var(--p1)}
+  .pri.p2{background:var(--p2)} .pri.p3{background:var(--p3)}
+  footer{margin-top:32px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+  input[type=checkbox]{width:16px;height:16px;accent-color:#1f5c9e;cursor:pointer}
+  @media print{
+    body{background:#fff}
+    .wrap{padding:0}
+    .day{break-inside:avoid;border-color:#ccc}
+    .c-act a{color:#000}
+    .note{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>索引催收清单 · 64 页 · 7 天</h1>
+    <p class="sub">数据来源：GSC 覆盖报告 2026-12-15 导出（已编入索引 237 / 当前站点 298）。每天 10 条，按 P0→P3 顺序。</p>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><b>298</b><span>当前站点页面</span></div>
+    <div class="stat"><b>237</b><span>Google 已收录</span></div>
+    <div class="stat"><b>64</b><span>待催收录</span></div>
+    <div class="stat"><b>30</b><span>其中阿语页</span></div>
+  </div>
+
+  <div class="note">
+    <h3>这批页为什么没被收录</h3>
+    <ul>
+      <li>平均站内入链 <strong>7.8</strong> 条，全站平均 <strong>8.3</strong> 条，孤儿页 <strong>0</strong> —— 不是内链不足。</li>
+      <li>构成：56 篇「吊灯 / 规格」新簇（英阿成对）、4 个新建项目页、4 个品牌对比页。</li>
+      <li>结论：<strong>新发布 + 站点权重不足导致抓取排队</strong>。催收只能解决"催这一次"，配额本身要靠外部信号提升。</li>
+    </ul>
+  </div>
+
+  <div class="note warn">
+    <h3>操作方式（每天 10 条，别超）</h3>
+    <ul>
+      <li>点「GSC 检查」→ 等待结果显示 → 点右上角<strong>「请求编入索引」</strong>。每个资源每天配额约 10 条，超了会被静默丢弃。</li>
+      <li>顺序不要打乱：同簇内英文先、阿语后，便于 Google 把一对页当作同一主题一起抓。</li>
+      <li>提交后 3–7 天回来复查；若同一 URL 连续两次催收仍不收录，说明是内容/权重问题，不再重复催。</li>
+    </ul>
+  </div>
+
+  <ul class="clusters">
+    <li><strong>项目案例</strong> 4 页</li><li><strong>吊灯 / 别墅</strong> 24 页</li><li><strong>应急照明</strong> 2 页</li><li><strong>酒店</strong> 2 页</li><li><strong>技术参数</strong> 10 页</li><li><strong>规格影响力</strong> 18 页</li><li><strong>品牌对比</strong> 4 页</li>
+  </ul>
+
+  
+  <section class="day">
+    <div class="day-head">
+      <h2>第 1 天</h2>
+      <span class="day-count">10 条</span>
+    </div>
+    <table>
+      <thead>
+        <tr><th class="c-chk"></th><th>页面</th><th class="c-pri">优先级</th><th class="c-tag">分组</th><th class="c-act">操作</th></tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang en">EN</span>
+              <code>/projects/hotel-lobby-lighting/</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p0">P0</span></td>
+          <td class="c-tag">项目案例</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fprojects%2Fhotel-lobby-lighting%2F" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/projects/hotel-lobby-lighting/" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang ar">AR</span>
+              <code>/projects/hotel-lobby-lighting/index-ar</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p0">P0</span></td>
+          <td class="c-tag">项目案例</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fprojects%2Fhotel-lobby-lighting%2Findex-ar" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/projects/hotel-lobby-lighting/index-ar" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang en">EN</span>
+              <code>/projects/mosque-prayer-hall-lighting/</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p0">P0</span></td>
+          <td class="c-tag">项目案例</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fprojects%2Fmosque-prayer-hall-lighting%2F" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/projects/mosque-prayer-hall-lighting/" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang ar">AR</span>
+              <code>/projects/mosque-prayer-hall-lighting/index-ar</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p0">P0</span></td>
+          <td class="c-tag">项目案例</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fprojects%2Fmosque-prayer-hall-lighting%2Findex-ar" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/projects/mosque-prayer-hall-lighting/index-ar" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang en">EN</span>
+              <code>/blog/chandelier-ceiling-fixing-methods</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p1">P1</span></td>
+          <td class="c-tag">吊灯 / 别墅</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fblog%2Fchandelier-ceiling-fixing-methods" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/blog/chandelier-ceiling-fixing-methods" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang ar">AR</span>
+              <code>/blog/chandelier-ceiling-fixing-methods-ar</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p1">P1</span></td>
+          <td class="c-tag">吊灯 / 别墅</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fblog%2Fchandelier-ceiling-fixing-methods-ar" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/blog/chandelier-ceiling-fixing-methods-ar" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang en">EN</span>
+              <code>/blog/chandelier-entrance-hall-guide</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p1">P1</span></td>
+          <td class="c-tag">吊灯 / 别墅</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fblog%2Fchandelier-entrance-hall-guide" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/blog/chandelier-entrance-hall-guide" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang ar">AR</span>
+              <code>/blog/chandelier-entrance-hall-guide-ar</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p1">P1</span></td>
+          <td class="c-tag">吊灯 / 别墅</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fblog%2Fchandelier-entrance-hall-guide-ar" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/blog/chandelier-entrance-hall-guide-ar" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang en">EN</span>
+              <code>/blog/chandelier-gcc-compliance-guide</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p1">P1</span></td>
+          <td class="c-tag">吊灯 / 别墅</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fblog%2Fchandelier-gcc-compliance-guide" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/blog/chandelier-gcc-compliance-guide" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang ar">AR</span>
+              <code>/blog/chandelier-gcc-compliance-guide-ar</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p1">P1</span></td>
+          <td class="c-tag">吊灯 / 别墅</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fblog%2Fchandelier-gcc-compliance-guide-ar" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/blog/chandelier-gcc-compliance-guide-ar" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+  <section class="day">
+    <div class="day-head">
+      <h2>第 2 天</h2>
+      <span class="day-count">10 条</span>
+    </div>
+    <table>
+      <thead>
+        <tr><th class="c-chk"></th><th>页面</th><th class="c-pri">优先级</th><th class="c-tag">分组</th><th class="c-act">操作</th></tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang en">EN</span>
+              <code>/blog/chandelier-layered-lighting-coordination</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p1">P1</span></td>
+          <td class="c-tag">吊灯 / 别墅</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fblog%2Fchandelier-layered-lighting-coordination" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/blog/chandelier-layered-lighting-coordination" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang ar">AR</span>
+              <code>/blog/chandelier-layered-lighting-coordination-ar</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p1">P1</span></td>
+          <td class="c-tag">吊灯 / 别墅</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fblog%2Fchandelier-layered-lighting-coordination-ar" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/blog/chandelier-layered-lighting-coordination-ar" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang en">EN</span>
+              <code>/blog/chandelier-size-ceiling-height-guide</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p1">P1</span></td>
+          <td class="c-tag">吊灯 / 别墅</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fblog%2Fchandelier-size-ceiling-height-guide" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/blog/chandelier-size-ceiling-height-guide" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang ar">AR</span>
+              <code>/blog/chandelier-size-ceiling-height-guide-ar</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p1">P1</span></td>
+          <td class="c-tag">吊灯 / 别墅</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fblog%2Fchandelier-size-ceiling-height-guide-ar" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/blog/chandelier-size-ceiling-height-guide-ar" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang en">EN</span>
+              <code>/blog/classic-vintage-chandelier-styles</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p1">P1</span></td>
+          <td class="c-tag">吊灯 / 别墅</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fblog%2Fclassic-vintage-chandelier-styles" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/blog/classic-vintage-chandelier-styles" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang ar">AR</span>
+              <code>/blog/classic-vintage-chandelier-styles-ar</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p1">P1</span></td>
+          <td class="c-tag">吊灯 / 别墅</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fblog%2Fclassic-vintage-chandelier-styles-ar" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/blog/classic-vintage-chandelier-styles-ar" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang en">EN</span>
+              <code>/blog/crystal-chandelier-cleaning-maintenance</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p1">P1</span></td>
+          <td class="c-tag">吊灯 / 别墅</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fblog%2Fcrystal-chandelier-cleaning-maintenance" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/blog/crystal-chandelier-cleaning-maintenance" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang ar">AR</span>
+              <code>/blog/crystal-chandelier-cleaning-maintenance-ar</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p1">P1</span></td>
+          <td class="c-tag">吊灯 / 别墅</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fblog%2Fcrystal-chandelier-cleaning-maintenance-ar" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/blog/crystal-chandelier-cleaning-maintenance-ar" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang en">EN</span>
+              <code>/blog/crystal-chandelier-specification</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p1">P1</span></td>
+          <td class="c-tag">吊灯 / 别墅</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fblog%2Fcrystal-chandelier-specification" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/blog/crystal-chandelier-specification" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang ar">AR</span>
+              <code>/blog/crystal-chandelier-specification-ar</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p1">P1</span></td>
+          <td class="c-tag">吊灯 / 别墅</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fblog%2Fcrystal-chandelier-specification-ar" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/blog/crystal-chandelier-specification-ar" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+  <section class="day">
+    <div class="day-head">
+      <h2>第 3 天</h2>
+      <span class="day-count">10 条</span>
+    </div>
+    <table>
+      <thead>
+        <tr><th class="c-chk"></th><th>页面</th><th class="c-pri">优先级</th><th class="c-tag">分组</th><th class="c-act">操作</th></tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang en">EN</span>
+              <code>/blog/custom-chandelier-selection-guide</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p1">P1</span></td>
+          <td class="c-tag">吊灯 / 别墅</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fblog%2Fcustom-chandelier-selection-guide" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/blog/custom-chandelier-selection-guide" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang ar">AR</span>
+              <code>/blog/custom-chandelier-selection-guide-ar</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p1">P1</span></td>
+          <td class="c-tag">吊灯 / 别墅</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fblog%2Fcustom-chandelier-selection-guide-ar" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/blog/custom-chandelier-selection-guide-ar" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang en">EN</span>
+              <code>/blog/dammam-villa-chandelier-scenario</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p1">P1</span></td>
+          <td class="c-tag">吊灯 / 别墅</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fblog%2Fdammam-villa-chandelier-scenario" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/blog/dammam-villa-chandelier-scenario" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang ar">AR</span>
+              <code>/blog/dammam-villa-chandelier-scenario-ar</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p1">P1</span></td>
+          <td class="c-tag">吊灯 / 别墅</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fblog%2Fdammam-villa-chandelier-scenario-ar" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/blog/dammam-villa-chandelier-scenario-ar" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang en">EN</span>
+              <code>/blog/emergency-lighting-saudi-code</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p1">P1</span></td>
+          <td class="c-tag">应急照明</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fblog%2Femergency-lighting-saudi-code" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/blog/emergency-lighting-saudi-code" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang ar">AR</span>
+              <code>/blog/emergency-lighting-saudi-code-ar</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p1">P1</span></td>
+          <td class="c-tag">应急照明</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fblog%2Femergency-lighting-saudi-code-ar" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/blog/emergency-lighting-saudi-code-ar" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang en">EN</span>
+              <code>/blog/hotel-mockup-room-lighting-checks</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p1">P1</span></td>
+          <td class="c-tag">酒店</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fblog%2Fhotel-mockup-room-lighting-checks" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/blog/hotel-mockup-room-lighting-checks" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang ar">AR</span>
+              <code>/blog/hotel-mockup-room-lighting-checks-ar</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p1">P1</span></td>
+          <td class="c-tag">酒店</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fblog%2Fhotel-mockup-room-lighting-checks-ar" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/blog/hotel-mockup-room-lighting-checks-ar" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang en">EN</span>
+              <code>/blog/majlis-chandelier-design-guide</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p1">P1</span></td>
+          <td class="c-tag">吊灯 / 别墅</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fblog%2Fmajlis-chandelier-design-guide" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/blog/majlis-chandelier-design-guide" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang ar">AR</span>
+              <code>/blog/majlis-chandelier-design-guide-ar</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p1">P1</span></td>
+          <td class="c-tag">吊灯 / 别墅</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fblog%2Fmajlis-chandelier-design-guide-ar" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/blog/majlis-chandelier-design-guide-ar" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+  <section class="day">
+    <div class="day-head">
+      <h2>第 4 天</h2>
+      <span class="day-count">10 条</span>
+    </div>
+    <table>
+      <thead>
+        <tr><th class="c-chk"></th><th>页面</th><th class="c-pri">优先级</th><th class="c-tag">分组</th><th class="c-act">操作</th></tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang en">EN</span>
+              <code>/blog/riyadh-villa-majlis-chandelier-scenario</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p1">P1</span></td>
+          <td class="c-tag">吊灯 / 别墅</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fblog%2Friyadh-villa-majlis-chandelier-scenario" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/blog/riyadh-villa-majlis-chandelier-scenario" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang ar">AR</span>
+              <code>/blog/riyadh-villa-majlis-chandelier-scenario-ar</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p1">P1</span></td>
+          <td class="c-tag">吊灯 / 别墅</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fblog%2Friyadh-villa-majlis-chandelier-scenario-ar" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/blog/riyadh-villa-majlis-chandelier-scenario-ar" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang en">EN</span>
+              <code>/blog/architectural-lighting-supplier-shortlist</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p2">P2</span></td>
+          <td class="c-tag">技术参数</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fblog%2Farchitectural-lighting-supplier-shortlist" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/blog/architectural-lighting-supplier-shortlist" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang ar">AR</span>
+              <code>/blog/architectural-lighting-supplier-shortlist-ar</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p2">P2</span></td>
+          <td class="c-tag">技术参数</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fblog%2Farchitectural-lighting-supplier-shortlist-ar" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/blog/architectural-lighting-supplier-shortlist-ar" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang en">EN</span>
+              <code>/blog/custom-lighting-installation-tolerances</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p2">P2</span></td>
+          <td class="c-tag">规格影响力</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fblog%2Fcustom-lighting-installation-tolerances" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/blog/custom-lighting-installation-tolerances" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang ar">AR</span>
+              <code>/blog/custom-lighting-installation-tolerances-ar</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p2">P2</span></td>
+          <td class="c-tag">规格影响力</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fblog%2Fcustom-lighting-installation-tolerances-ar" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/blog/custom-lighting-installation-tolerances-ar" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang en">EN</span>
+              <code>/blog/gcc-lighting-compliance-checklist</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p2">P2</span></td>
+          <td class="c-tag">规格影响力</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fblog%2Fgcc-lighting-compliance-checklist" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/blog/gcc-lighting-compliance-checklist" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang ar">AR</span>
+              <code>/blog/gcc-lighting-compliance-checklist-ar</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p2">P2</span></td>
+          <td class="c-tag">规格影响力</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fblog%2Fgcc-lighting-compliance-checklist-ar" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/blog/gcc-lighting-compliance-checklist-ar" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang en">EN</span>
+              <code>/blog/gcc-lighting-incoterms-payment-terms</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p2">P2</span></td>
+          <td class="c-tag">规格影响力</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fblog%2Fgcc-lighting-incoterms-payment-terms" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/blog/gcc-lighting-incoterms-payment-terms" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang ar">AR</span>
+              <code>/blog/gcc-lighting-incoterms-payment-terms-ar</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p2">P2</span></td>
+          <td class="c-tag">规格影响力</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fblog%2Fgcc-lighting-incoterms-payment-terms-ar" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/blog/gcc-lighting-incoterms-payment-terms-ar" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+  <section class="day">
+    <div class="day-head">
+      <h2>第 5 天</h2>
+      <span class="day-count">10 条</span>
+    </div>
+    <table>
+      <thead>
+        <tr><th class="c-chk"></th><th>页面</th><th class="c-pri">优先级</th><th class="c-tag">分组</th><th class="c-act">操作</th></tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang en">EN</span>
+              <code>/blog/gcc-lighting-inspection-failures</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p2">P2</span></td>
+          <td class="c-tag">规格影响力</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fblog%2Fgcc-lighting-inspection-failures" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/blog/gcc-lighting-inspection-failures" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang ar">AR</span>
+              <code>/blog/gcc-lighting-inspection-failures-ar</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p2">P2</span></td>
+          <td class="c-tag">规格影响力</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fblog%2Fgcc-lighting-inspection-failures-ar" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/blog/gcc-lighting-inspection-failures-ar" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang en">EN</span>
+              <code>/blog/high-ambient-lighting-thermal-design</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p2">P2</span></td>
+          <td class="c-tag">技术参数</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fblog%2Fhigh-ambient-lighting-thermal-design" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/blog/high-ambient-lighting-thermal-design" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang ar">AR</span>
+              <code>/blog/high-ambient-lighting-thermal-design-ar</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p2">P2</span></td>
+          <td class="c-tag">技术参数</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fblog%2Fhigh-ambient-lighting-thermal-design-ar" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/blog/high-ambient-lighting-thermal-design-ar" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang en">EN</span>
+              <code>/blog/led-driver-selection-failure-causes</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p2">P2</span></td>
+          <td class="c-tag">技术参数</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fblog%2Fled-driver-selection-failure-causes" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/blog/led-driver-selection-failure-causes" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang ar">AR</span>
+              <code>/blog/led-driver-selection-failure-causes-ar</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p2">P2</span></td>
+          <td class="c-tag">技术参数</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fblog%2Fled-driver-selection-failure-causes-ar" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/blog/led-driver-selection-failure-causes-ar" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang en">EN</span>
+              <code>/blog/lighting-boq-takeoff-errors</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p2">P2</span></td>
+          <td class="c-tag">规格影响力</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fblog%2Flighting-boq-takeoff-errors" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/blog/lighting-boq-takeoff-errors" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang ar">AR</span>
+              <code>/blog/lighting-boq-takeoff-errors-ar</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p2">P2</span></td>
+          <td class="c-tag">规格影响力</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fblog%2Flighting-boq-takeoff-errors-ar" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/blog/lighting-boq-takeoff-errors-ar" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang en">EN</span>
+              <code>/blog/lighting-commissioning-checklist</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p2">P2</span></td>
+          <td class="c-tag">规格影响力</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fblog%2Flighting-commissioning-checklist" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/blog/lighting-commissioning-checklist" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang ar">AR</span>
+              <code>/blog/lighting-commissioning-checklist-ar</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p2">P2</span></td>
+          <td class="c-tag">规格影响力</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fblog%2Flighting-commissioning-checklist-ar" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/blog/lighting-commissioning-checklist-ar" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+  <section class="day">
+    <div class="day-head">
+      <h2>第 6 天</h2>
+      <span class="day-count">10 条</span>
+    </div>
+    <table>
+      <thead>
+        <tr><th class="c-chk"></th><th>页面</th><th class="c-pri">优先级</th><th class="c-tag">分组</th><th class="c-act">操作</th></tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang en">EN</span>
+              <code>/blog/lighting-submittal-package-checklist</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p2">P2</span></td>
+          <td class="c-tag">规格影响力</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fblog%2Flighting-submittal-package-checklist" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/blog/lighting-submittal-package-checklist" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang ar">AR</span>
+              <code>/blog/lighting-submittal-package-checklist-ar</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p2">P2</span></td>
+          <td class="c-tag">规格影响力</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fblog%2Flighting-submittal-package-checklist-ar" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/blog/lighting-submittal-package-checklist-ar" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang en">EN</span>
+              <code>/blog/lighting-value-engineering-checklist</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p2">P2</span></td>
+          <td class="c-tag">规格影响力</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fblog%2Flighting-value-engineering-checklist" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/blog/lighting-value-engineering-checklist" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang ar">AR</span>
+              <code>/blog/lighting-value-engineering-checklist-ar</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p2">P2</span></td>
+          <td class="c-tag">规格影响力</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fblog%2Flighting-value-engineering-checklist-ar" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/blog/lighting-value-engineering-checklist-ar" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang en">EN</span>
+              <code>/blog/lighting-warranty-claim-process</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p2">P2</span></td>
+          <td class="c-tag">规格影响力</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fblog%2Flighting-warranty-claim-process" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/blog/lighting-warranty-claim-process" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang ar">AR</span>
+              <code>/blog/lighting-warranty-claim-process-ar</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p2">P2</span></td>
+          <td class="c-tag">规格影响力</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fblog%2Flighting-warranty-claim-process-ar" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/blog/lighting-warranty-claim-process-ar" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang en">EN</span>
+              <code>/blog/local-workshop-vs-engineering-supplier</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p2">P2</span></td>
+          <td class="c-tag">技术参数</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fblog%2Flocal-workshop-vs-engineering-supplier" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/blog/local-workshop-vs-engineering-supplier" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang ar">AR</span>
+              <code>/blog/local-workshop-vs-engineering-supplier-ar</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p2">P2</span></td>
+          <td class="c-tag">技术参数</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fblog%2Flocal-workshop-vs-engineering-supplier-ar" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/blog/local-workshop-vs-engineering-supplier-ar" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang en">EN</span>
+              <code>/blog/supplier-audit-factory-visit-checklist</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p2">P2</span></td>
+          <td class="c-tag">技术参数</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fblog%2Fsupplier-audit-factory-visit-checklist" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/blog/supplier-audit-factory-visit-checklist" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang ar">AR</span>
+              <code>/blog/supplier-audit-factory-visit-checklist-ar</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p2">P2</span></td>
+          <td class="c-tag">技术参数</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fblog%2Fsupplier-audit-factory-visit-checklist-ar" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/blog/supplier-audit-factory-visit-checklist-ar" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+  <section class="day">
+    <div class="day-head">
+      <h2>第 7 天</h2>
+      <span class="day-count">4 条</span>
+    </div>
+    <table>
+      <thead>
+        <tr><th class="c-chk"></th><th>页面</th><th class="c-pri">优先级</th><th class="c-tag">分组</th><th class="c-act">操作</th></tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang en">EN</span>
+              <code>/delta-light-comparison</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p3">P3</span></td>
+          <td class="c-tag">品牌对比</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fdelta-light-comparison" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/delta-light-comparison" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang en">EN</span>
+              <code>/erco-alternatives</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p3">P3</span></td>
+          <td class="c-tag">品牌对比</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Ferco-alternatives" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/erco-alternatives" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang en">EN</span>
+              <code>/louis-poulsen-comparison</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p3">P3</span></td>
+          <td class="c-tag">品牌对比</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Flouis-poulsen-comparison" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/louis-poulsen-comparison" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="c-chk"><input type="checkbox" aria-label="已提交"></td>
+          <td>
+            <div class="pg">
+              <span class="lang en">EN</span>
+              <code>/what-is-yakeen</code>
+            </div>
+          </td>
+          <td class="c-pri"><span class="pri p3">P3</span></td>
+          <td class="c-tag">品牌对比</td>
+          <td class="c-act">
+            <a href="https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fwww.yakeenlighting.com%2F&id=https%3A%2F%2Fwww.yakeenlighting.com%2Fwhat-is-yakeen" target="_blank" rel="noopener">GSC 检查</a>
+            <a href="https://www.yakeenlighting.com/what-is-yakeen" target="_blank" rel="noopener">打开</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer>
+    生成于 2026-12-15 · 依据 GSC「已编入索引」导出与前一日 sitemap 差集 · 未收录 64 页全量覆盖，无遗漏。
+    若「GSC 检查」链接未能自动定位，直接复制页面路径粘贴到 Search Console 顶部搜索框。
+  </footer>
+</div>
+</body>
+</html>
