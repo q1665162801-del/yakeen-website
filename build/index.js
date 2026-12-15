@@ -157,6 +157,13 @@ async function build() {
     `   ✅ ${hashStats.renamed} 个图片改名，${hashStats.rewrote} 个文件引用已改写（${hashStats.orphans} 个未被引用）`
   );
 
+  // Serve each page group only the CSS it actually uses. Must run after
+  // hash-assets.js (the URLs inside the CSS are already hashed) and it owns the
+  // final stylesheet filename from here on.
+  console.log('\n🎯  Grouping CSS per page family...');
+  const { applyCSSGroups } = require('./css-groups');
+  await applyCSSGroups(cssFile);
+
   // Stats
   const distSize = walkDir(DIST).reduce((sum, f) => sum + fs.statSync(f).size, 0);
 

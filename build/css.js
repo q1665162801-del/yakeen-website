@@ -169,4 +169,4 @@ async function purgeCSSFile(currentName, htmlDir) {
   return newName;
 }
 
-module.exports = { buildCSS, purgeCSSFile, minifyCSS };
+module.exports = { buildCSS, purgeCSSFile, minifyCSS, SAFELIST };
