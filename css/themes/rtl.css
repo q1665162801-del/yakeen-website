@@ -15,6 +15,13 @@
    fallback cost three extra woff2 downloads per English page). */
 :root[dir="rtl"] {
   --font-sans: 'Tajawal', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  /* Neither family ships Arabic glyphs, so any element that inherits --font-mono
+     (table headers, spec columns, image captions) or --font-display (em/i in
+     Arabic headings) dropped to the OS Arabic face — measured on
+     /erco-alternatives-ar. Tajawal sits *behind* the Latin face so Latin text
+     keeps its original typeface and only Arabic glyphs switch. */
+  --font-mono: 'Inter', 'Tajawal', monospace;
+  --font-display: 'Cormorant Garamond', 'Tajawal', Georgia, serif;
 }
 
 [dir="rtl"] body {
@@ -65,27 +72,14 @@
 }
 
 /* Interactive and accent components keep the Latin tracking (0.07–0.12em) from
-   their base rules, which on Arabic splits the cursive joins. Measured on
-   /index-ar at 390px: .section-kicker 2.16px, .btn 1.96px, .hp-card-link
-   0.96px, .nav-cta 0.52px, form label 0.26px. Same reasoning as the micro-label
-   block above — Arabic has no tracking convention, at any size. */
-[dir="rtl"] .btn,
-[dir="rtl"] button,
-[dir="rtl"] label,
-[dir="rtl"] figcaption,
-[dir="rtl"] [class*="-cta"],
-[dir="rtl"] [class*="-kicker"],
-[dir="rtl"] [class*="-link"],
-[dir="rtl"] [class*="-breadcrumb"] {
-  letter-spacing: 0 !important;
-  text-transform: none;
-}
-
-/* Image captions render through --font-mono (Inter / Consolas). Neither carries
-   Arabic glyphs, so the caption fell back to the OS Arabic face next to
-   Tajawal — visible on every article page. */
-[dir="rtl"] figcaption {
-  font-family: 'Tajawal', sans-serif;
+   their base rules, which on Arabic splits the cursive joins. An enumerated
+   list kept missing variants (measured on /erco-alternatives-ar: .btn--gold
+   1.8px, .price-breakdown-title 1.2px, th 1.2px, .component-brand 0.6px), so
+   this resets tracking for every element on Arabic pages instead — Arabic has
+   no tracking convention at any size, and a Latin fragment losing 0.02em is
+   invisible. */
+[dir="rtl"] * {
+  letter-spacing: normal !important;
 }
 
 /* ============================================================
