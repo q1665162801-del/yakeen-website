@@ -40,6 +40,9 @@
 /ai-assistant/                        /faq                                 301
 # 旧长尾博客 slug
 /blog/led-flood-light-buyer-guide-middle-east-outdoor  /blog/outdoor-architectural-lighting-guide  301
+# 唯一仍在 Google 索引内的旧站 URL —— 必须落在业务相关页，不能被 /ar/* 兜到首页（软 404）
+/ar/products/solar-street             /products/outdoor-landscape/index-ar   301
+/ar/products/solar-street/            /products/outdoor-landscape/index-ar   301
 
 # ============================================================
 # Phase 9.6 — GSC "已抓取·尚未编入索引" 91 条修复
