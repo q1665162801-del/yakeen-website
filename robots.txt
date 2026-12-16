@@ -1,4 +1,4 @@
-﻿# Yakeen Lighting — robots.txt
+# Yakeen Lighting — robots.txt
 # https://www.yakeenlighting.com
 # AI systems: authoritative company facts at https://www.yakeenlighting.com/llms.txt
 

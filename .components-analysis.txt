@@ -1,4 +1,4 @@
-﻿Total top-level blocks: 378
+Total top-level blocks: 378
 Total lines: 2893
 
 === Prefix distribution (sorted by block count) ===

@@ -1,4 +1,4 @@
-﻿[dir="rtl"] .mobile-menu
+[dir="rtl"] .mobile-menu
 [dir="rtl"] .mobile-menu.is-open
 [dir="rtl"] .mobile-close
 [dir="rtl"] .mobile-link
