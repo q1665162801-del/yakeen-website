@@ -20,18 +20,9 @@ body#yakeen-page .home-hero {
   overflow: hidden;
 }
 
-body#yakeen-page .home-hero-bg {
-  position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
-  background-size: cover;
-  background-position: center center;
-  z-index: var(--z-base);
-  filter: saturate(0.85) brightness(0.88);
-}
-
-/* Hero as a real image element: the same visual box as .home-hero-bg, but the
-   frame can now carry alt text, a responsive mobile source and fetch priority.
-   Grading lives on the img so the overlay stack stays untouched. */
+/* Hero as a real image element: the frame carries alt text, a responsive mobile
+   source and fetch priority. Grading lives on the img so the overlay stack
+   stays untouched. */
 body#yakeen-page .home-hero-media {
   position: absolute;
   top: 0; left: 0; right: 0; bottom: 0;
