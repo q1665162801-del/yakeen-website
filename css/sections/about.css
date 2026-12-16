@@ -1367,3 +1367,86 @@
     font-size: 1.5rem;
   }
 }
+
+/* ============================================================
+   CLOSING — single call to action and quiet link index
+   ============================================================ */
+.about-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.about-cta-mail {
+  font-size: 0.9rem;
+  color: var(--color-gold-primary);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(200, 150, 30, 0.35);
+  padding-bottom: 2px;
+  transition: border-color 0.2s ease;
+}
+
+.about-cta-mail:hover {
+  border-bottom-color: var(--color-gold-primary);
+}
+
+.about-links {
+  max-width: 920px;
+  margin: 64px auto 0;
+  padding-top: 36px;
+  border-top: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.about-links h3 {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-text-body);
+  margin: 0 0 22px;
+}
+
+.about-links ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 32px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.about-links li {
+  line-height: 1.5;
+}
+
+.about-links a {
+  font-size: 0.85rem;
+  color: var(--color-text-body);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.about-links a:hover {
+  color: var(--color-gold-primary);
+}
+
+@media (max-width: 900px) {
+  .about-links ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .about-links ul {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .about-cta {
+    flex-direction: column;
+    gap: 16px;
+  }
+}
