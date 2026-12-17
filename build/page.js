@@ -223,11 +223,23 @@ function buildPage(pagePath, templates, buildAssets = {}) {
   // `faq: true`) is only a fallback for pages with no extractable FAQ.
   const ownFaq = extractFaqSchema(pageContent, canonical);
 
+  // Image alt for og:image / twitter:image: use the page's first content image
+  // alt so the social card describes the actual image in the page's language.
+  const decodeEntities = (s) => String(s)
+    .replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+    .replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+  const firstImgAltMatch = pageContent.match(/<img\b[^>]*\balt="([^"]+)"/i);
+  const firstImgAlt = firstImgAltMatch ? decodeEntities(firstImgAltMatch[1]).trim() : '';
+  const escAttr = (s) => String(s)
+    .replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const ogImageAlt = escAttr(firstImgAlt || fm.title || (lang === 'ar' ? 'ياكين للإضاءة' : 'Yakeen Lighting'));
+
   // Template variables
   const vars = {
     title: fm.title || 'Yakeen Lighting',
     description: fm.description || 'Custom architectural lighting for GCC projects.',
     ogImage: fm.ogImage || `${SITE_BASE}images/logo-yakeen.png`,
+    ogImageAlt,
     // Hero image preload is handled by build/hero-webp.js (post-build step)
     // which injects WebP-aware preload + image-set for all hero backgrounds.
     heroPreload: '',
@@ -242,7 +254,7 @@ function buildPage(pagePath, templates, buildAssets = {}) {
     pageClass: `${autoPageClass}${fm.pageClass ? ' ' + fm.pageClass : ''}${fm.type === 'country' ? ' gcc-country-page' : ''}`.trim(),
     canonical,
     hreflangTags,
-    pageSchema: buildPageSchema({ ...fm, canonical, hasOwnFaq: !!ownFaq }, base),
+    pageSchema: buildPageSchema({ ...fm, canonical, hasOwnFaq: !!ownFaq, imageAlt: firstImgAlt }, base),
     breadcrumbSchema,
     // Emit the page's own extracted FAQ when present; buildPageSchema skips its
     // curated fallback in that case, so the FAQPage is never emitted twice.

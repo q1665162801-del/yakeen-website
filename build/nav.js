@@ -107,7 +107,7 @@ function renderNav(base, variant, lang) {
 <nav class="nav nav--${variant} nav--fixed" role="navigation" aria-label="${navAriaLabel}">
     <div class="container nav-inner">
       <a href="${logoHref}" class="nav-logo" aria-label="${logoAriaLabel}">
-        <img loading="eager" src="${base}images/logo-yakeen.webp" alt="Yakeen Lighting" class="nav-logo-img">
+        <img loading="eager" src="${base}images/logo-yakeen.webp" alt="${lang === 'ar' ? 'ياكين للإضاءة' : 'Yakeen Lighting'}" class="nav-logo-img">
       </a>
       <div class="nav-links" role="menubar">
 ${items}

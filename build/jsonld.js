@@ -82,7 +82,9 @@ function buildPageSchema(fm, base) {
       '@id': fm.canonical + '#article',
       headline: fm.title,
       description: fm.description,
-      image: [absUrl(fm.ogImage)],
+      image: fm.imageAlt
+        ? [{ '@type': 'ImageObject', url: absUrl(fm.ogImage), caption: fm.imageAlt }]
+        : [absUrl(fm.ogImage)],
       datePublished: fm.datePublished || '',
       dateModified: fm.dateModified || fm.datePublished || '',
       author: {
