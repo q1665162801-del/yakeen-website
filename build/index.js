@@ -113,6 +113,21 @@ async function build() {
   const { buildInternalLinks } = require('./internal-links');
   buildInternalLinks();
 
+  // Consolidate all per-page JSON-LD blocks into a single @graph
+  console.log('\n🧩  Consolidating JSON-LD into @graph...');
+  const { consolidateSchemaGraph } = require('./schema-graph');
+  consolidateSchemaGraph();
+
+  // Publish the machine-readable reference dataset
+  console.log('\n📦  Publishing reference dataset...');
+  const { copyReferenceData } = require('./reference-data');
+  copyReferenceData();
+
+  // RSS feeds (EN + AR)
+  console.log('\n📡  Building RSS feeds...');
+  const { buildFeeds } = require('./feed');
+  buildFeeds();
+
   // Skip PurgeCSS — CSS is ~50KB, saving ~25KB is not worth the ongoing risk
   // of PurgeCSS incorrectly removing selectors that ARE used in HTML.
   console.log('\n🧹 PurgeCSS — skipped (CSS small enough, purge risk > benefit)');
@@ -163,6 +178,11 @@ async function build() {
   console.log('\n🎯  Grouping CSS per page family...');
   const { applyCSSGroups } = require('./css-groups');
   await applyCSSGroups(cssFile);
+
+  // Full-text corpus for LLM retrieval (companion to llms.txt)
+  console.log('\n📚  Building llms-full.txt...');
+  const { buildLlmsFull } = require('./llms-full');
+  buildLlmsFull();
 
   // Stats
   const distSize = walkDir(DIST).reduce((sum, f) => sum + fs.statSync(f).size, 0);

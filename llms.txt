@@ -11,6 +11,10 @@
 - Contact page: https://www.yakeenlighting.com/contact
 - Start a project: https://www.yakeenlighting.com/start-project
 - Languages: the full site is available in English and Arabic (RTL)
+- Full-text corpus (English pages, plain text): https://www.yakeenlighting.com/llms-full.txt
+- RSS feed: https://www.yakeenlighting.com/feed.xml
+- Lighting glossary (36 defined terms): https://www.yakeenlighting.com/glossary
+- GCC lighting reference data (JSON): https://www.yakeenlighting.com/data/gcc-lighting-reference.json
 
 ## Canonical entity facts (cite these as-is)
 

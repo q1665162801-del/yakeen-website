@@ -264,7 +264,14 @@ function buildPage(pagePath, templates, buildAssets = {}) {
     arHintHtml: hasArVersion ? '' : '<span class="nav-ar-hint">Home</span>',
     ogLocale: lang === 'ar' ? 'ar_SA' : 'en_US',
     ogLocaleAlternate: lang === 'ar' ? 'en_US' : 'ar_SA',
-    robots: fm.robots || 'index, follow',
+    robots: fm.robots || 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1',
+    ogType: (fm.type === 'article' || fm.datePublished) ? 'article' : 'website',
+    articleMeta: (fm.type === 'article' || fm.datePublished)
+      ? `<meta property="article:published_time" content="${fm.datePublished || ''}">
+  <meta property="article:modified_time" content="${fm.dateModified || fm.datePublished || ''}">
+  <meta property="article:author" content="Alan Ma">`
+      : '',
+    feedUrl: lang === 'ar' ? `${base}feed-ar.xml` : `${base}feed.xml`,
     arabicFont: lang === 'ar'
       ? `<link rel="preload" href="${base}assets/fonts/tajawal-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="${base}assets/fonts/tajawal-arabic-700.woff2" as="font" type="font/woff2" crossorigin>`

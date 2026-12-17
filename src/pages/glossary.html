@@ -1,0 +1,215 @@
+---
+title: "Lighting Glossary: 36 Terms Specifiers Use in GCC Projects"
+description: "A working glossary of architectural lighting terms — CRI, CCT, UGR, DIALux, IES, SASO 2902, SABER, G-Mark, ECAS, DALI and IP ratings — defined for GCC projects."
+navVariant: "transparent"
+lang: "en"
+ogImage: "https://www.yakeenlighting.com/images/hero-products-v3.jpg"
+canonical: "https://www.yakeenlighting.com/glossary.html"
+---
+
+<!-- ============================================
+       1. HERO
+       ============================================ -->
+<section class="page-hero alt-hero">
+  <div class="page-hero-bg" style="background-image: url('/images/hero-products-v3.jpg')"></div>
+  <div class="container">
+    <div class="alt-hero-content">
+      <span class="alt-hero-kicker">Reference</span>
+      <h1>Lighting glossary.<br><em>The 36 terms GCC projects run on.</em></h1>
+      <p class="alt-hero-sub">Short, working definitions of the lighting, control and compliance terms that appear in GCC specifications, submittals and customs paperwork &mdash; written for specifiers, contractors and procurement teams.</p>
+      <div class="alt-hero-actions">
+        <a href="/resources/gcc-lighting-reference" class="btn--gold">Reference data tables &rarr;</a>
+        <a href="/blog/" class="btn--outline-light">Insights</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+       2. GLOSSARY
+       ============================================ -->
+<section class="section">
+  <div class="container">
+    <div class="article-content">
+
+      <p><strong>Short answer.</strong> The terms that decide whether a lighting package passes review fall into five groups: light and measurement (lux, lumen, CRI, CCT, UGR), data and design tools (IES, DIALux, LM-79), control (DALI, 0-10V, DMX), GCC compliance (SASO 2902, SABER, G-Mark, ECAS) and protection (IP, IK). Each definition below is one paragraph and links to the guide that covers it in depth.</p>
+
+      <h2 id="light-measurement">Light and measurement</h2>
+
+      <h3 id="term-lux">Lux (lx)</h3>
+      <p>The unit of illuminance: one lumen falling on one square metre. Lux is the number a DIALux calculation reports on a surface, and the number a specification sets as a target (for example 300 lux on an office desk).</p>
+
+      <h3 id="term-lumen">Lumen (lm)</h3>
+      <p>The unit of luminous flux &mdash; the total light a lamp or fixture emits. Specifications should quote <em>delivered</em> fixture lumens after optics, not LED chip lumens.</p>
+
+      <h3 id="term-efficacy">Efficacy (lm/W)</h3>
+      <p>Delivered lumens divided by input watts of the complete fixture, including driver losses. It is the only efficiency figure that compares fixtures fairly.</p>
+
+      <h3 id="term-l70">L70 / B50</h3>
+      <p>Lumen maintenance rating: the hours until output falls to 70% of initial lumens, with B50 meaning 50% of units are expected to reach that point. A 50,000-hour L70 rating is a normal specification-grade target.</p>
+
+      <h3 id="term-cri">CRI (colour rendering index)</h3>
+      <p>A 0&ndash;100 score for how faithfully a light source shows colours compared with a reference source. 90+ is specification-grade, 80+ is basic, and below 70 is a red flag in hospitality or retail.</p>
+
+      <h3 id="term-r9">R9</h3>
+      <p>The CRI extension that scores saturated red rendering. R9 matters for food, skin tones, wood and brass finishes; a high general CRI with a weak R9 still makes reds look flat.</p>
+
+      <h3 id="term-cct">CCT (correlated colour temperature)</h3>
+      <p>The warmth of white light in kelvin: 2700K is warm, 4000K is neutral. Most GCC interiors are specified at 2700&ndash;3000K; offices and task areas use 4000K.</p>
+
+      <h3 id="term-ugr">UGR (unified glare rating)</h3>
+      <p>A scale for discomfort glare from a lighting installation. Lower is better: below 19 for offices, below 22 for corridors, below 16 for premium hospitality.</p>
+
+      <h3 id="term-uniformity">Uniformity (Uo)</h3>
+      <p>The ratio of minimum to average illuminance on the working plane (Emin / Eavg). Typical targets run from 0.4 in circulation to 0.6&ndash;0.7 on desks.</p>
+
+      <h3 id="term-maintenance-factor">Maintenance factor (MF)</h3>
+      <p>An allowance for dirt and lumen depreciation applied when sizing a scheme: 0.80 for clean sealed interiors, 0.70 for most GCC interiors, 0.60 for inaccessible positions such as atria, domes and facades.</p>
+
+      <h3 id="term-macadam">MacAdam ellipse</h3>
+      <p>A measure of colour consistency between fixtures. A 3-step MacAdam ellipse is the usual specification-grade limit; larger steps make side-by-side fixtures look visibly different.</p>
+
+      <h3 id="term-beam-angle">Beam angle</h3>
+      <p>The angle between the two directions where luminous intensity falls to 50% of peak (full width at half maximum). Narrow beams accent, wide beams light general areas.</p>
+
+      <h3 id="term-shr">Spacing-to-height ratio (SHR)</h3>
+      <p>Fixture spacing divided by the mounting height above the working plane. It predicts how even the light will be: 0.8&ndash;1.0 for wide general fixtures, 0.4&ndash;0.6 for narrow accents.</p>
+
+      <h2 id="data-design">Data and design tools</h2>
+
+      <h3 id="term-ies">IES file</h3>
+      <p>An LM-63 photometric file holding a fixture's measured luminous intensity in every direction. It is the input DIALux needs to calculate lux, uniformity and UGR.</p>
+
+      <h3 id="term-ldt">LDT file</h3>
+      <p>EULUMDAT, the European photometric file format used by DIALux and other design tools. It carries the same distribution data as an IES file in a different structure.</p>
+
+      <h3 id="term-lm79">LM-79</h3>
+      <p>The IES test method for electrical and photometric measurements of a complete luminaire &mdash; the test behind a credible photometric report.</p>
+
+      <h3 id="term-lm80">LM-80</h3>
+      <p>The IES test method for lumen maintenance of LED packages, modules and arrays over time. It supports the L70/B50 life claim.</p>
+
+      <h3 id="term-dialux">DIALux</h3>
+      <p>Free lighting design software from DIAL GmbH. A DIALux calculation models a room with real photometric files and reports illuminance, uniformity, UGR and power density.</p>
+
+      <h3 id="term-lumen-method">Lumen method</h3>
+      <p>A quick hand calculation for fixture count: N = (E &times; A) / (&Phi; &times; UF &times; MF), where E is target lux, A is area, &Phi; is delivered lumens, UF is utilisation factor and MF is maintenance factor.</p>
+
+      <h3 id="term-mockup">Mock-up</h3>
+      <p>A full-scale sample room or fixture sample built and signed off before bulk production. Hospitality projects approve the mock-up, not the datasheet.</p>
+
+      <h3 id="term-load-schedule">Load schedule</h3>
+      <p>A table issued to the structural engineer stating total fixture weight and load per fixing point, with the structural element each point attaches to.</p>
+
+      <h3 id="term-submittal">Submittal</h3>
+      <p>The documentation package a contractor submits for consultant approval: datasheets, dimension drawings, IES files, DIALux calculations, load schedules and certification documents.</p>
+
+      <h2 id="control">Control</h2>
+
+      <h3 id="term-dali">DALI</h3>
+      <p>Digital Addressable Lighting Interface: a two-wire digital protocol for dimming, grouping and scene control of individual fixtures.</p>
+
+      <h3 id="term-dali2">DALI-2</h3>
+      <p>The certified version of DALI with mandatory testing of control gear and devices, so parts from different manufacturers interoperate.</p>
+
+      <h3 id="term-0-10v">0-10V</h3>
+      <p>An analogue dimming protocol using a low-voltage signal pair. Simple and reliable, with less addressability than DALI.</p>
+
+      <h3 id="term-dmx">DMX</h3>
+      <p>Digital Multiplex: a digital protocol used for dynamic, colour-changing and architectural scene control.</p>
+
+      <h2 id="compliance">GCC compliance</h2>
+
+      <h3 id="term-saso-2902">SASO 2902</h3>
+      <p>The Saudi energy-efficiency regulation for lighting products (SASO 2902:2018/AMD2:2023). It sets efficiency and performance requirements for regulated lighting sold in Saudi Arabia.</p>
+
+      <h3 id="term-saber">SABER</h3>
+      <p>The Saudi platform that links a product certificate (PCoC) and a shipment certificate (SCoC) to each consignment before customs clearance.</p>
+
+      <h3 id="term-pcoc">PCoC</h3>
+      <p>Product Certificate of Conformity: a SABER certificate issued for a product or model, confirming it meets the applicable Saudi technical regulation.</p>
+
+      <h3 id="term-scoc">SCoC</h3>
+      <p>Shipment Certificate of Conformity: a SABER certificate issued per shipment, referencing the PCoC and the commercial invoice.</p>
+
+      <h3 id="term-gmark">G-Mark</h3>
+      <p>The Gulf Conformity Mark required for low-voltage electrical products, lighting included, across GCC member states. It is administered by GSO.</p>
+
+      <h3 id="term-ecas">ECAS</h3>
+      <p>Emirates Conformity Assessment Scheme: the UAE product registration required for regulated lighting before it can be placed on the market, issued through MOIAT.</p>
+
+      <h3 id="term-moiat">MOIAT</h3>
+      <p>The UAE Ministry of Industry and Advanced Technology, which took over the conformity role of ESMA. ECAS registration is handled through MOIAT.</p>
+
+      <h3 id="term-hs-code">HS code</h3>
+      <p>Harmonized System customs classification. Most lighting falls under 9405 (luminaires and fittings), 8539 (LED lamps) and 8504 (LED drivers).</p>
+
+      <h2 id="protection">Protection</h2>
+
+      <h3 id="term-ip">IP rating</h3>
+      <p>Ingress Protection: two digits for dust and water resistance. IP65 is dust-tight and protected against water jets; IP20 is indoor dry-area only.</p>
+
+      <h3 id="term-ik">IK rating</h3>
+      <p>Impact resistance rating from IK01 to IK10. IK08 and above is typical for public, facade and outdoor fixtures exposed to knocks and vandalism.</p>
+
+      <h2 id="related">Related reference</h2>
+      <ul>
+        <li><a href="/resources/gcc-lighting-reference">GCC lighting reference data</a> &mdash; lux, UGR, maintenance factor, certification and HS code tables in one place.</li>
+        <li><a href="/blog/lighting-calculations-dialux">DIALux calculation guide</a> &mdash; how to run and read a calculation with a worked example.</li>
+        <li><a href="/blog/cri-cct-ugr-guide">CRI, CCT and UGR guide</a> &mdash; the three numbers that decide light quality.</li>
+        <li><a href="/blog/saso-certification-guide">SASO certification guide</a> &mdash; IECEE, SABER and G-Mark for lighting.</li>
+      </ul>
+
+    </div>
+  </div>
+</section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "DefinedTermSet",
+  "@id": "https://www.yakeenlighting.com/glossary.html#definedtermset",
+  "name": "Yakeen Lighting Glossary",
+  "url": "https://www.yakeenlighting.com/glossary.html",
+  "inLanguage": "en",
+  "publisher": { "@id": "https://www.yakeenlighting.com/#organization" },
+  "hasDefinedTerm": [
+    { "@type": "DefinedTerm", "name": "Lux (lx)", "description": "Unit of illuminance: one lumen falling on one square metre.", "url": "https://www.yakeenlighting.com/glossary.html#term-lux" },
+    { "@type": "DefinedTerm", "name": "Lumen (lm)", "description": "Unit of luminous flux: the total light a lamp or fixture emits.", "url": "https://www.yakeenlighting.com/glossary.html#term-lumen" },
+    { "@type": "DefinedTerm", "name": "Efficacy (lm/W)", "description": "Delivered lumens divided by input watts of the complete fixture.", "url": "https://www.yakeenlighting.com/glossary.html#term-efficacy" },
+    { "@type": "DefinedTerm", "name": "L70 / B50", "description": "Lumen maintenance rating: hours until output falls to 70% of initial lumens.", "url": "https://www.yakeenlighting.com/glossary.html#term-l70" },
+    { "@type": "DefinedTerm", "name": "CRI", "description": "Colour rendering index, 0-100. 90+ is specification-grade, 80+ basic, below 70 a red flag.", "url": "https://www.yakeenlighting.com/glossary.html#term-cri" },
+    { "@type": "DefinedTerm", "name": "R9", "description": "CRI extension scoring saturated red rendering.", "url": "https://www.yakeenlighting.com/glossary.html#term-r9" },
+    { "@type": "DefinedTerm", "name": "CCT", "description": "Correlated colour temperature in kelvin: 2700K warm, 4000K neutral.", "url": "https://www.yakeenlighting.com/glossary.html#term-cct" },
+    { "@type": "DefinedTerm", "name": "UGR", "description": "Unified glare rating: below 19 offices, below 22 corridors, below 16 premium hospitality.", "url": "https://www.yakeenlighting.com/glossary.html#term-ugr" },
+    { "@type": "DefinedTerm", "name": "Uniformity (Uo)", "description": "Ratio of minimum to average illuminance on the working plane.", "url": "https://www.yakeenlighting.com/glossary.html#term-uniformity" },
+    { "@type": "DefinedTerm", "name": "Maintenance factor", "description": "Allowance for dirt and lumen depreciation: 0.80 clean, 0.70 GCC interior, 0.60 inaccessible.", "url": "https://www.yakeenlighting.com/glossary.html#term-maintenance-factor" },
+    { "@type": "DefinedTerm", "name": "MacAdam ellipse", "description": "Measure of colour consistency between fixtures; 3-step is specification-grade.", "url": "https://www.yakeenlighting.com/glossary.html#term-macadam" },
+    { "@type": "DefinedTerm", "name": "Beam angle", "description": "Angle where luminous intensity falls to 50% of peak (FWHM).", "url": "https://www.yakeenlighting.com/glossary.html#term-beam-angle" },
+    { "@type": "DefinedTerm", "name": "Spacing-to-height ratio", "description": "Fixture spacing divided by mounting height above the working plane.", "url": "https://www.yakeenlighting.com/glossary.html#term-shr" },
+    { "@type": "DefinedTerm", "name": "IES file", "description": "LM-63 photometric file with luminous intensity in every direction.", "url": "https://www.yakeenlighting.com/glossary.html#term-ies" },
+    { "@type": "DefinedTerm", "name": "LDT file", "description": "EULUMDAT photometric file format used by DIALux.", "url": "https://www.yakeenlighting.com/glossary.html#term-ldt" },
+    { "@type": "DefinedTerm", "name": "LM-79", "description": "IES test method for electrical and photometric measurements of a complete luminaire.", "url": "https://www.yakeenlighting.com/glossary.html#term-lm79" },
+    { "@type": "DefinedTerm", "name": "LM-80", "description": "IES test method for lumen maintenance of LED packages and modules.", "url": "https://www.yakeenlighting.com/glossary.html#term-lm80" },
+    { "@type": "DefinedTerm", "name": "DIALux", "description": "Free lighting design software that models rooms with IES or LDT files and reports lux, uniformity, UGR and power density.", "url": "https://www.yakeenlighting.com/glossary.html#term-dialux" },
+    { "@type": "DefinedTerm", "name": "Lumen method", "description": "Hand calculation for fixture count: N = (E x A) / (flux x UF x MF).", "url": "https://www.yakeenlighting.com/glossary.html#term-lumen-method" },
+    { "@type": "DefinedTerm", "name": "Mock-up", "description": "Full-scale sample room or fixture sample signed off before production.", "url": "https://www.yakeenlighting.com/glossary.html#term-mockup" },
+    { "@type": "DefinedTerm", "name": "Load schedule", "description": "Table of total weight and load per fixing point issued to the structural engineer.", "url": "https://www.yakeenlighting.com/glossary.html#term-load-schedule" },
+    { "@type": "DefinedTerm", "name": "Submittal", "description": "Documentation package submitted for consultant approval: datasheets, photometry, calculations, certification.", "url": "https://www.yakeenlighting.com/glossary.html#term-submittal" },
+    { "@type": "DefinedTerm", "name": "DALI", "description": "Digital Addressable Lighting Interface for dimming, grouping and scene control.", "url": "https://www.yakeenlighting.com/glossary.html#term-dali" },
+    { "@type": "DefinedTerm", "name": "DALI-2", "description": "Certified DALI version with mandatory testing of control gear and devices.", "url": "https://www.yakeenlighting.com/glossary.html#term-dali2" },
+    { "@type": "DefinedTerm", "name": "0-10V", "description": "Analogue dimming protocol using a low-voltage signal pair.", "url": "https://www.yakeenlighting.com/glossary.html#term-0-10v" },
+    { "@type": "DefinedTerm", "name": "DMX", "description": "Digital Multiplex protocol used for dynamic and architectural scene control.", "url": "https://www.yakeenlighting.com/glossary.html#term-dmx" },
+    { "@type": "DefinedTerm", "name": "SASO 2902", "description": "Saudi energy-efficiency regulation for lighting products (SASO 2902:2018/AMD2:2023).", "url": "https://www.yakeenlighting.com/glossary.html#term-saso-2902" },
+    { "@type": "DefinedTerm", "name": "SABER", "description": "Saudi platform linking product (PCoC) and shipment (SCoC) certificates to each consignment.", "url": "https://www.yakeenlighting.com/glossary.html#term-saber" },
+    { "@type": "DefinedTerm", "name": "PCoC", "description": "Product Certificate of Conformity issued for a product or model in SABER.", "url": "https://www.yakeenlighting.com/glossary.html#term-pcoc" },
+    { "@type": "DefinedTerm", "name": "SCoC", "description": "Shipment Certificate of Conformity issued per shipment in SABER.", "url": "https://www.yakeenlighting.com/glossary.html#term-scoc" },
+    { "@type": "DefinedTerm", "name": "G-Mark", "description": "Gulf Conformity Mark required for low-voltage electrical products across GCC member states.", "url": "https://www.yakeenlighting.com/glossary.html#term-gmark" },
+    { "@type": "DefinedTerm", "name": "ECAS", "description": "Emirates Conformity Assessment Scheme: UAE product registration through MOIAT.", "url": "https://www.yakeenlighting.com/glossary.html#term-ecas" },
+    { "@type": "DefinedTerm", "name": "MOIAT", "description": "UAE Ministry of Industry and Advanced Technology, which took over ESMA's conformity role.", "url": "https://www.yakeenlighting.com/glossary.html#term-moiat" },
+    { "@type": "DefinedTerm", "name": "HS code", "description": "Harmonized System customs classification: 9405 luminaires, 8539 LED lamps, 8504 drivers.", "url": "https://www.yakeenlighting.com/glossary.html#term-hs-code" },
+    { "@type": "DefinedTerm", "name": "IP rating", "description": "Ingress Protection for dust and water: IP65 dust-tight and water-jet protected.", "url": "https://www.yakeenlighting.com/glossary.html#term-ip" },
+    { "@type": "DefinedTerm", "name": "IK rating", "description": "Impact resistance rating from IK01 to IK10.", "url": "https://www.yakeenlighting.com/glossary.html#term-ik" }
+  ]
+}
+</script>

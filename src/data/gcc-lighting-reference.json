@@ -1,0 +1,76 @@
+{
+  "name": "GCC Architectural Lighting Reference Data",
+  "version": "2026-12",
+  "publisher": "Yakeen Lighting",
+  "url": "https://www.yakeenlighting.com/resources/gcc-lighting-reference",
+  "license": "CC BY 4.0 — cite with URL",
+  "description": "Planning reference values for architectural lighting in GCC projects: illuminance and UGR targets by space, maintenance factors, colour quality thresholds, certification by market, HS codes, chandelier sizing rules and typical lead times.",
+  "lux_targets": [
+    { "space": "Corridor / circulation", "target_lux": "50-100", "ugr_limit": 25, "uniformity_min": 0.4, "cct_k": "3000-4000" },
+    { "space": "Hotel guest room (ambient)", "target_lux": "100-150", "ugr_limit": 19, "uniformity_min": 0.4, "cct_k": "2700-3000" },
+    { "space": "Restaurant (ambient)", "target_lux": "100-150", "ugr_limit": 19, "uniformity_min": 0.4, "cct_k": "2200-2700" },
+    { "space": "Restaurant table (task)", "target_lux": "200-300", "ugr_limit": 19, "uniformity_min": 0.5, "cct_k": "2400-2700" },
+    { "space": "Lobby / reception", "target_lux": "200-300", "ugr_limit": 19, "uniformity_min": 0.5, "cct_k": "2700-3000" },
+    { "space": "Open office (desk, 0.75 m)", "target_lux": "300-500", "ugr_limit": 19, "uniformity_min": 0.6, "cct_k": "3000-4000" },
+    { "space": "Retail (ambient)", "target_lux": "200-300", "ugr_limit": 19, "uniformity_min": 0.5, "cct_k": "3000-3500" },
+    { "space": "Retail display / detailed task", "target_lux": "500-750", "ugr_limit": 19, "uniformity_min": 0.6, "cct_k": "3000-3500" },
+    { "space": "Mosque prayer hall", "target_lux": "150-300", "ugr_limit": 19, "uniformity_min": 0.5, "cct_k": "2700-3000" },
+    { "space": "Facade / landscape (vertical)", "target_lux": "50-150", "ugr_limit": null, "uniformity_min": null, "cct_k": "2700-3000" }
+  ],
+  "maintenance_factors": [
+    { "condition": "Clean, sealed interior with planned cleaning cycle", "mf": 0.8 },
+    { "condition": "GCC interior, dust load, continuous air-conditioning", "mf": 0.7 },
+    { "condition": "Inaccessible positions: atria, domes, double-height lobbies, facades", "mf": 0.6 }
+  ],
+  "colour_quality": {
+    "cri_specification_grade_min": 90,
+    "cri_basic_min": 80,
+    "cri_red_flag_below": 70,
+    "r9_typical_min": 50,
+    "macadam_ellipse_max_step": 3,
+    "cct_interior_typical_k": "2700-3000",
+    "cct_office_typical_k": "4000"
+  },
+  "spacing_to_height": [
+    { "beam_angle_deg": "24 (narrow spot)", "shr_range": "0.4-0.6", "use": "Accent and feature highlighting" },
+    { "beam_angle_deg": "36 (spot)", "shr_range": "0.6-0.8", "use": "Retail and display accent" },
+    { "beam_angle_deg": "60 (flood)", "shr_range": "0.8-1.0", "use": "General lighting" },
+    { "beam_angle_deg": "90-120 (wide)", "shr_range": "1.0-1.3", "use": "Ambient and wall wash" }
+  ],
+  "certification_matrix": [
+    { "market": "Saudi Arabia", "scheme": "SASO IECEE Recognition Certificate + SABER PCoC/SCoC", "g_mark": "Recognised alongside national scheme", "authority": "SASO / SABER" },
+    { "market": "United Arab Emirates", "scheme": "ECAS registration", "g_mark": "Recognised by MOIAT", "authority": "MOIAT (formerly ESMA)" },
+    { "market": "Qatar", "scheme": "G-Mark", "g_mark": "Primary conformity mark", "authority": "GSO / QGOSM" },
+    { "market": "Kuwait", "scheme": "G-Mark", "g_mark": "Primary conformity mark", "authority": "GSO / PAEN" },
+    { "market": "Oman", "scheme": "G-Mark", "g_mark": "Primary conformity mark", "authority": "DGSM" },
+    { "market": "Bahrain", "scheme": "G-Mark", "g_mark": "Primary conformity mark", "authority": "GSO / BSMD" }
+  ],
+  "hs_codes": [
+    { "category": "Luminaires and lighting fittings", "hs_heading": "9405" },
+    { "category": "LED lamps", "hs_heading": "8539" },
+    { "category": "LED drivers and control gear", "hs_heading": "8504" }
+  ],
+  "chandelier_sizing": {
+    "measure": "Finished floor to finished ceiling (not slab to slab)",
+    "standing_clearance": "Keep clear height under the lowest point for the tallest person walking beneath, with margin",
+    "diameter": "Relate fixture width to the table or seating footprint with margin, not to room area",
+    "ceiling_detail": "Deduct coffer, gypsum ring or recess depth from available drop",
+    "load_path": "State total weight and load per fixing point for the structural engineer",
+    "drop_tolerance": "Specify an adjustment range on the suspension"
+  },
+  "lead_times": {
+    "custom_lighting_total_weeks": "8-12",
+    "shop_drawings_and_sample_weeks": "2-3",
+    "production_weeks": "4-6",
+    "shipping_and_clearance_weeks": "2-3"
+  },
+  "sources": [
+    "https://www.yakeenlighting.com/blog/lighting-calculations-dialux",
+    "https://www.yakeenlighting.com/blog/cri-cct-ugr-guide",
+    "https://www.yakeenlighting.com/blog/lighting-specification-checklist",
+    "https://www.yakeenlighting.com/blog/saso-certification-guide",
+    "https://www.yakeenlighting.com/blog/saudi-lighting-hs-codes",
+    "https://www.yakeenlighting.com/blog/chandelier-size-ceiling-height-guide",
+    "https://www.yakeenlighting.com/blog/how-long-does-custom-lighting-take"
+  ]
+}
