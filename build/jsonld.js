@@ -526,9 +526,9 @@ function extractFaqSchema(html, canonical) {
     if (end !== -1) faqSection = html.slice(start, end);
   }
 
-  // Strategy 2: eyebrow/section-label text containing "FAQ"
+  // Strategy 2: eyebrow/section-label text containing "FAQ" or the Arabic equivalent
   if (!faqSection) {
-    const labelMatch = html.match(/<(?:div|span)[^>]*class="(?:eyebrow|section-label)"[^>]*>\s*[^<]*FAQ[^<]*<\s*\/(?:div|span)>/i);
+    const labelMatch = html.match(/<(?:div|span)[^>]*class="(?:eyebrow|section-label)"[^>]*>\s*[^<]*(?:FAQ|Frequently Asked|الأسئلة الشائعة|الأسئلة المتكررة|أسئلة شائعة)[^<]*<\s*\/(?:div|span)>/i);
     if (labelMatch) {
       const start = labelMatch.index + labelMatch[0].length;
       const end = html.indexOf('</section>', start);
@@ -556,19 +556,35 @@ function extractFaqSchema(html, canonical) {
 
   // Extract Q&A pairs: h3 or h4 questions followed by <p> answers
   const qaPairs = [];
-  const qaRegex = /<(h[34])[^>]*>([\s\S]*?)<\/h[34]>\s*(<p[\s\S]*?<\/p>)/g;
-  let match;
-
-  while ((match = qaRegex.exec(faqSection)) !== null) {
-    const question = match[2].replace(/<[^>]+>/g, '').trim();
-    const answer = match[3].replace(/<[^>]+>/g, '').trim();
-
-    if (question && answer && answer.length > 20) {
+  const clean = (s) => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  const addPair = (q, a) => {
+    const question = clean(q);
+    const answer = clean(a);
+    if (question && answer && answer.length > 20 && qaPairs.length < 10) {
       qaPairs.push({ question, answer });
     }
+  };
 
-    // Limit to 10 Q&A pairs max
-    if (qaPairs.length >= 10) break;
+  const qaRegex = /<(h[34])[^>]*>([\s\S]*?)<\/h[34]>\s*(<p[\s\S]*?<\/p>)/g;
+  let match;
+  while ((match = qaRegex.exec(faqSection)) !== null) {
+    addPair(match[2], match[3]);
+  }
+
+  // Fallback pattern: <details><summary>Q</summary><p>A</p></details>
+  if (qaPairs.length < 2) {
+    const detailsRegex = /<summary[^>]*>([\s\S]*?)<\/summary>\s*(?:<div[^>]*>\s*)?(<p[\s\S]*?<\/p>)/g;
+    while ((match = detailsRegex.exec(faqSection)) !== null) {
+      addPair(match[1], match[2]);
+    }
+  }
+
+  // Fallback pattern: accordion buttons (<button ...><span>Q</span></button> ... <p>A</p>)
+  if (qaPairs.length < 2) {
+    const accordionRegex = /<button[^>]*class="[^"]*accordion-header[^"]*"[^>]*>[\s\S]*?<span[^>]*>([\s\S]*?)<\/span>[\s\S]*?<\/button>[\s\S]*?(<p[\s\S]*?<\/p>)/g;
+    while ((match = accordionRegex.exec(faqSection)) !== null) {
+      addPair(match[1], match[2]);
+    }
   }
 
   if (qaPairs.length < 2) return ''; // Need at least 2 Q&A for a valid FAQPage
