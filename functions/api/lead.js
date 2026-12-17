@@ -453,6 +453,22 @@ function fail(lang, en, ar, status) {
   return json({ ok: false, message: lang === 'ar' ? ar : en }, status);
 }
 
+// Audit trail in KV. Every accepted submission leaves a small `leadlog:` record
+// and every silent drop leaves a `drop-*:` record, so "no inquiries this week"
+// can be answered from data instead of guessed. Short TTLs keep it low-risk.
+async function logLeadEvent(env, prefix, data, ttl) {
+  if (!env.LEADS) return;
+  try {
+    const ts = Date.now();
+    const key = prefix + ':' + ts + ':' + Math.random().toString(36).slice(2, 8);
+    await env.LEADS.put(key, JSON.stringify(Object.assign({ ts, iso: new Date(ts).toISOString() }, data)), {
+      expirationTtl: ttl || 7 * 24 * 60 * 60,
+    });
+  } catch (e) {
+    console.error('lead log failed:', e.message);
+  }
+}
+
 /* ------------------------------------------------------------------
    Bot defences
    ------------------------------------------------------------------ */
@@ -527,7 +543,14 @@ export async function onRequestPost(context) {
 
   // Honeypot: bots fill hidden fields. Accept silently so they do not retry.
   for (const field of HONEYPOTS) {
-    if (clean(form.get(field), 200)) return json({ ok: true });
+    if (clean(form.get(field), 200)) {
+      await logLeadEvent(env, 'drop-honeypot', {
+        page: clean(form.get('page'), 300),
+        lang: clean(form.get('lang'), 5),
+        field: field,
+      }, 86400);
+      return json({ ok: true });
+    }
   }
 
   const lead = {};
@@ -564,26 +587,60 @@ export async function onRequestPost(context) {
   // Bot checks run after the dry-run so diagnostics stay usable.
   const verdict = await turnstileCheck(env, request, form);
 
-  // Cloudflare rejected a presented token — a bot. Drop silently.
-  if (verdict === 'fail') return json({ ok: true });
+  // A rejected token can also come from a sitekey/secret mismatch, which would
+  // otherwise drop every real enquiry without a trace. Log it and route it
+  // through the degraded checks instead of discarding it silently.
+  if (verdict === 'fail') {
+    await logLeadEvent(env, 'drop-turnstile', {
+      page: lead.page,
+      lang: lead.lang,
+      country: lead.country,
+      elapsed: lead.elapsed,
+      source: lead.source,
+    }, 7 * 24 * 60 * 60);
+  }
 
-  if (verdict === 'absent') {
+  if (verdict === 'absent' || verdict === 'fail') {
     // Degraded path: the visitor's network could not run the Turnstile
-    // script (e.g. mainland China), or a real token aged out. Honeypot was
-    // already checked above; now require human-like time on page and a
-    // stricter per-IP ceiling. Anything that fails is dropped silently so
-    // probing bots cannot tell the checks apart.
+    // script (e.g. mainland China), a real token aged out, or the token was
+    // rejected. Honeypot was already checked above; now require human-like
+    // time on page and a stricter per-IP ceiling.
     const elapsed = parseInt(lead.elapsed, 10);
-    if (!elapsed || elapsed < 2000) return json({ ok: true });
+    if (!elapsed || elapsed < 2000) {
+      await logLeadEvent(env, 'drop-elapsed', { page: lead.page, lang: lead.lang, verdict, elapsed: lead.elapsed }, 86400);
+      return json({ ok: true });
+    }
     // Two per hour dropped real enquiries from shared corporate NATs (a whole
     // office shares one address in the Gulf). Five still stops a flood.
-    if (await rateLimited(env, request, 'rl2:', 5)) return json({ ok: true });
+    if (await rateLimited(env, request, 'rl2:', 5)) {
+      await logLeadEvent(env, 'drop-ratelimit', { page: lead.page, lang: lead.lang, verdict }, 86400);
+      return json({ ok: true });
+    }
   } else if (await rateLimited(env, request, 'rl:', MAX_PER_HOUR)) {
+    await logLeadEvent(env, 'drop-ratelimit', { page: lead.page, lang: lead.lang, verdict }, 86400);
     return fail(lead.lang,
       'Too many submissions from this connection. Please try again later or email us directly at ' + DEFAULT_NOTIFY,
       'عدد كبير جداً من الطلبات من هذا الاتصال. يرجى المحاولة لاحقاً أو مراسلتنا مباشرة على ' + DEFAULT_NOTIFY,
       429);
   }
+
+  // Audit trail: every accepted submission leaves a small KV record so we can
+  // verify what arrived even when CRM or email providers fail silently.
+  await logLeadEvent(env, 'leadlog', {
+    kind: kind,
+    verdict: verdict,
+    email: lead.email,
+    name: lead.name,
+    page: lead.page,
+    lang: lead.lang,
+    country: lead.country,
+    source: lead.source,
+    medium: lead.medium,
+    campaign: lead.campaign,
+    ref: lead.ref,
+    landing: lead.landing,
+    hasPhone: !!lead.phone,
+  }, 14 * 24 * 60 * 60);
 
   // Delivery runs in the background via waitUntil: the visitor gets an
   // answer in milliseconds — speed is a feature. Lead safety is unchanged:
@@ -611,7 +668,7 @@ export async function onRequestPost(context) {
     let emailOk = false;
     let emailError = null;
     try {
-      const emailResult = await sendEmails(env, lead, kind, verdict === 'absent');
+      const emailResult = await sendEmails(env, lead, kind, verdict !== 'pass');
       emailOk = emailResult.ok;
       emailError = emailResult.error;
     } catch (e) {
