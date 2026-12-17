@@ -1,0 +1,58 @@
+{
+  "generatedAt": "2026-12-16T08:45:32.147Z",
+  "pages": 320,
+  "schema": {
+    "pagesWithJsonLd": 320,
+    "pagesNoJsonLd": 0,
+    "types": {
+      "Organization": 1810,
+      "Country": 1944,
+      "OfferCatalog": 334,
+      "Offer": 679,
+      "Service": 871,
+      "ContactPoint": 960,
+      "OpeningHoursSpecification": 320,
+      "PostalAddress": 974,
+      "Place": 640,
+      "WebSite": 640,
+      "WebPage": 520,
+      "BreadcrumbList": 319,
+      "ListItem": 909,
+      "TechArticle": 200,
+      "Person": 200,
+      "ImageObject": 228,
+      "FAQPage": 188,
+      "Question": 710,
+      "Answer": 710,
+      "GeoShape": 102,
+      "Certification": 33,
+      "PropertyValue": 344,
+      "Product": 34,
+      "Brand": 24,
+      "BusinessAudience": 14,
+      "ItemList": 2
+    },
+    "sameAs": {
+      "https://www.instagram.com/yakeenlighting/": 320,
+      "https://www.youtube.com/@yakeenlighting": 320,
+      "https://www.facebook.com/profile.php?id=61591335165644": 320,
+      "https://wa.me/8618103434722": 320
+    }
+  },
+  "images": {
+    "imgTotal": 1215,
+    "imgAlt": 1215,
+    "imgEmptyAlt": 0,
+    "imgNoAlt": 0,
+    "picture": 519,
+    "lazy": 688
+  },
+  "links": {
+    "orphans": [
+      "/offline.html",
+      "/thank-you.html"
+    ],
+    "weak": 7,
+    "pageCount": 320
+  }
+}

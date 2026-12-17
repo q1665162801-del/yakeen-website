@@ -1,13 +1,13 @@
 ---
-title: "DIALux Calculation: Lux, UGR & Spacing for GCC [2026]"
-description: "Run and read a DIALux calculation for GCC sites — lux levels, UGR glare, spacing-to-height and maintenance factor, with worked examples and result checks."
+title: "DIALux Calculation: Lux, UGR, Spacing + Worked Example"
+description: "Run and read a DIALux calculation for GCC sites — lux levels, UGR limits, spacing-to-height, maintenance factor and a worked room example with the lumen method."
 navVariant: "transparent"
 lang: "en"
 ogImage: "https://www.yakeenlighting.com/images/blog/lighting-calculations-dialux.jpg"
 canonical: "https://www.yakeenlighting.com/blog/lighting-calculations-dialux.html"
 type: "article"
 datePublished: "2026-05-25"
-dateModified: "2026-12-04"
+dateModified: "2026-12-17"
 ---
 <!-- Article Hero -->
   <section class="article-hero">
@@ -19,7 +19,7 @@ dateModified: "2026-12-04"
         <span class="article-dot">&middot;</span>
         <span class="article-read-time">13 min read</span>
       </div>
-      <h1 class="article-title">DIALux Calculation: How to Run It and Read the Results</h1>
+      <h1 class="article-title">DIALux Calculation: How to Run It and Read the Results (Worked Example)</h1>
       <p class="article-subtitle">Set up the calculation, read lux, UGR and spacing-to-height results, and check them against what the site will actually deliver.</p>
       <div class="article-author">
         <span class="article-author-label">Reviewed by</span>
@@ -37,6 +37,8 @@ dateModified: "2026-12-04"
       <aside class="article-toc">
         <h4>In this article</h4>
         <ul>
+    <li><a href="#quick-reference">Quick reference: lux, UGR, uniformity</a></li>
+    <li><a href="#worked-example">Worked example: 6 × 4 m office, 300 lux</a></li>
     <li><a href="#why-matters">Why lighting calculations matter</a></li>
     <li><a href="#workflow">A DIALux evo workflow that holds up</a></li>
     <li><a href="#what-calculates">What DIALux calculates</a></li>
@@ -55,11 +57,168 @@ dateModified: "2026-12-04"
       <!-- Article Content -->
       <div class="article-content">
         
+        <p><strong>Short answer.</strong> A DIALux calculation models a room with real IES or LDT photometric files and reports illuminance (lux), uniformity (Uo = Emin / Eavg), glare (UGR) and power density. To read one, check four numbers: the average lux against the target, the minimum and uniformity, the UGR limit for the space, and the maintenance factor assumed (0.70 for most GCC interiors). Then confirm the model uses the exact fixture variant, the finished ceiling height and real surface reflectances.</p>
+
 <p><strong>DIALux</strong> is free lighting design software published by DIAL GmbH in Germany, and it is the calculation tool most lighting designers, electrical and MEP engineers, architects and luminaire suppliers reach for in Europe and the Middle East. The name combines "DIAL" with "lux": the software models a room or site, loads luminaires from their measured IES or LDT photometric files, and reports illuminance, uniformity, glare and power density before a fixture is ordered. This guide assumes you already have a DIALux project open and want the numbers inside it to survive review.</p>
         <figure class="article-figure">
           <img src="/images/blog/lighting-calculations-dialux.jpg" alt="DIALux Calculations: How to Verify Your Lighting Design — reference image">
           <figcaption>Reference image — DIALux Calculations: How to Verify Your Lighting Design.</figcaption>
         </figure>
+
+<h2 id="quick-reference">Quick reference: lux, UGR, uniformity and maintenance factor</h2>
+
+<p>Typical planning values for GCC projects. Use them to set the target before the model is built, then confirm against the project brief and the applicable standard. UGR limits apply to the view from the task position; uniformity is Emin / Eavg on the working plane.</p>
+
+<table class="compare-table">
+  <thead>
+    <tr>
+      <th>Space</th>
+      <th>Target average</th>
+      <th>UGR limit</th>
+      <th>Uniformity (Uo)</th>
+      <th>Typical CCT</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Corridor / circulation</td>
+      <td>50&ndash;100 lux</td>
+      <td>25</td>
+      <td>0.40</td>
+      <td>3000&ndash;4000K</td>
+    </tr>
+    <tr>
+      <td>Hotel guest room (ambient)</td>
+      <td>100&ndash;150 lux</td>
+      <td>19</td>
+      <td>0.40</td>
+      <td>2700&ndash;3000K</td>
+    </tr>
+    <tr>
+      <td>Restaurant (ambient)</td>
+      <td>100&ndash;150 lux</td>
+      <td>19</td>
+      <td>0.40</td>
+      <td>2200&ndash;2700K</td>
+    </tr>
+    <tr>
+      <td>Restaurant table (task)</td>
+      <td>200&ndash;300 lux</td>
+      <td>19</td>
+      <td>0.50</td>
+      <td>2400&ndash;2700K</td>
+    </tr>
+    <tr>
+      <td>Lobby / reception</td>
+      <td>200&ndash;300 lux</td>
+      <td>19</td>
+      <td>0.50</td>
+      <td>2700&ndash;3000K</td>
+    </tr>
+    <tr>
+      <td>Open office (desk, 0.75 m)</td>
+      <td>300&ndash;500 lux</td>
+      <td>19</td>
+      <td>0.60&ndash;0.70</td>
+      <td>3000&ndash;4000K</td>
+    </tr>
+    <tr>
+      <td>Retail (ambient)</td>
+      <td>200&ndash;300 lux</td>
+      <td>19</td>
+      <td>0.50</td>
+      <td>3000&ndash;3500K</td>
+    </tr>
+    <tr>
+      <td>Retail display / detailed task</td>
+      <td>500&ndash;750 lux</td>
+      <td>19</td>
+      <td>0.60</td>
+      <td>3000&ndash;3500K</td>
+    </tr>
+    <tr>
+      <td>Mosque prayer hall</td>
+      <td>150&ndash;300 lux</td>
+      <td>19</td>
+      <td>0.50</td>
+      <td>2700&ndash;3000K</td>
+    </tr>
+    <tr>
+      <td>Facade / landscape</td>
+      <td>50&ndash;150 lux (vertical)</td>
+      <td>GR assessed</td>
+      <td>&mdash;</td>
+      <td>2700&ndash;3000K</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Maintenance factor (MF).</strong> 0.80 for clean, sealed interiors with a planned cleaning cycle; <strong>0.70</strong> is the usual planning value for GCC interiors because of dust load and continuous air-conditioning cycling; 0.60 for inaccessible positions such as atria, domes, double-height lobbies and facades. The factor is agreed in the specification, not chosen at the end of the calculation.</p>
+
+<h2 id="worked-example">Worked example: 6 &times; 4 m office, 300 lux</h2>
+
+<p>A room 6.0 m &times; 4.0 m (24 m&sup2;), floor to ceiling 3.0 m, working plane 0.75 m. The mounting height above the working plane is Hm = 2.25 m. Target 300 lux average, uniformity 0.60, UGR 19. The specified downlight delivers 2,400 lm from its IES file, with a spacing-to-height ratio of 0.8&ndash;1.0. Utilisation factor (UF) 0.55; maintenance factor (MF) 0.70.</p>
+
+<p><strong>Step 1 &mdash; number of fixtures (lumen method):</strong></p>
+
+<p>N = (E &times; A) / (&Phi; &times; UF &times; MF) = (300 &times; 24) / (2,400 &times; 0.55 &times; 0.70) = 7,200 / 924 = 7.8 &rarr; round up to 8 fixtures.</p>
+
+<p><strong>Step 2 &mdash; layout and spacing:</strong> 8 fixtures in a 4 &times; 2 grid. Spacing along the 6.0 m length is 1.5 m; across the 4.0 m width it is 2.0 m. The controlling spacing-to-height ratio is 2.0 / 2.25 = 0.89, inside the fixture's 0.8&ndash;1.0 range.</p>
+
+<p><strong>Step 3 &mdash; predicted average illuminance:</strong></p>
+
+<p>E = (N &times; &Phi; &times; UF &times; MF) / A = (8 &times; 2,400 &times; 0.55 &times; 0.70) / 24 = 7,392 / 24 = 308 lux.</p>
+
+<p><strong>Step 4 &mdash; check the results in DIALux:</strong> load the exact IES file, run the room at 3.0 m with real reflectances, and confirm average &ge; 300 lux, minimum and uniformity &ge; 0.60, and UGR &le; 19 at the desk position. If the model shows a value above 300 lux, reduce output by dimming rather than deleting a fixture &mdash; removing one fixture from an 8-fixture grid usually breaks uniformity before it fixes the average.</p>
+
+<table class="compare-table">
+  <thead>
+    <tr>
+      <th>Input</th>
+      <th>Value used</th>
+      <th>Where it comes from</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Room area (A)</td>
+      <td>24 m&sup2; (6.0 &times; 4.0 m)</td>
+      <td>Architect's drawing</td>
+    </tr>
+    <tr>
+      <td>Mounting height (Hm)</td>
+      <td>2.25 m (3.0 m ceiling &minus; 0.75 m working plane)</td>
+      <td>Finished floor to finished ceiling</td>
+    </tr>
+    <tr>
+      <td>Target illuminance (E)</td>
+      <td>300 lux</td>
+      <td>Space brief / standard</td>
+    </tr>
+    <tr>
+      <td>Fixture flux (&Phi;)</td>
+      <td>2,400 lm delivered</td>
+      <td>IES file, not LED chip lumens</td>
+    </tr>
+    <tr>
+      <td>Utilisation factor (UF)</td>
+      <td>0.55</td>
+      <td>Room index, reflectances and luminaire distribution</td>
+    </tr>
+    <tr>
+      <td>Maintenance factor (MF)</td>
+      <td>0.70</td>
+      <td>GCC interior, dust load, cleaning cycle</td>
+    </tr>
+    <tr>
+      <td>Spacing-to-height</td>
+      <td>0.89 (2.0 m / 2.25 m)</td>
+      <td>Fixture photometric data, 0.8&ndash;1.0 range</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>For the sizing of decorative fixtures in the same model, see <a href="/blog/chandelier-size-ceiling-height-guide">chandelier size and ceiling height</a>. For the photometric data behind the numbers, see <a href="/blog/photometric-testing-ies-files">photometric data and IES files</a>.</p>
 
 <h2 id="why-matters">Why lighting calculations matter</h2>
 
