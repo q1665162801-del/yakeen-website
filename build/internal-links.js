@@ -24,7 +24,11 @@ const { walkDir } = require('./utils');
 const PRODUCT_KEYWORDS = {
   'products/downlights': ['downlight', 'recessed ceiling', 'UGR', 'anti-glare', 'COB', 'ceiling light'],
   'products/track-spotlights': ['track light', 'spotlight', 'spot light', 'track system', 'retail lighting', 'museum'],
-  'products/linear-lighting': ['linear light', 'cove light', 'suspended linear', 'linear system', 'cove lighting', 'office lighting']
+  'products/linear-lighting': ['linear light', 'cove light', 'suspended linear', 'linear system', 'cove lighting', 'office lighting'],
+  'products/custom-chandeliers': ['chandelier', 'crystal chandelier', 'brass chandelier', 'entrance hall', 'majlis', 'chandelier ceiling'],
+  'products/surface-ceiling': ['surface ceiling', 'ceiling mounted', 'flush mount', 'ceiling light'],
+  'products/wall-step': ['wall washer', 'wall-washing', 'step light', 'wall light'],
+  'products/outdoor-landscape': ['outdoor', 'landscape', 'facade', 'exterior', 'IP66']
 };
 
 const SERVICE_KEYWORDS = {
@@ -41,26 +45,35 @@ const BLOG_TOPICS = [
       'saudi-lighting-hs', 'certification-guide', 'saber-registration-custom-lighting',
       'saso-2902-amd2', 'saso-2902-2018', 'gcc-cross-border-custom-lighting-compliance',
       'saso-2902-amd2-upgrade-impact', 'neom-project-custom-lighting-compliance',
-      'saber-pcoc-importer-of-record'],
+      'saber-pcoc-importer-of-record', 'gcc-lighting-compliance-checklist', 'gcc-lighting-inspection-failures',
+      'chandelier-gcc-compliance', 'supplier-audit-factory-visit'],
     pillarPage: 'certifications-resources'
   },
   {
     id: 'product-guides',
     keywords: ['buying-guide', 'downlight-buying', 'track-spotlight-buying', 'linear-lighting-system',
       'wall-washer-light', 'cove-lighting-specification', 'outdoor-architectural',
-      'landscape-facade', 'chandelier-buying', 'custom-chandelier-gcc-delivery-process'],
+      'landscape-facade', 'chandelier-buying', 'custom-chandelier-gcc-delivery-process',
+      'chandelier-ceiling-fixing', 'chandelier-entrance-hall', 'classic-vintage-chandelier',
+      'crystal-chandelier-cleaning', 'chandelier-layered-lighting', 'chandelier-gcc-compliance'],
   },
   {
     id: 'specification-tech',
     keywords: ['lighting-specification-checklist', 'lighting-specification-mistakes', 'photometric-testing',
       'ies-files', 'lighting-calculations-dialux', 'dali-vs-0-10v',
-      'cri-cct-ugr', 'what-is-architectural-lighting', 'sustainable-architectural'],
+      'cri-cct-ugr', 'what-is-architectural-lighting', 'sustainable-architectural',
+      'emergency-lighting-saudi', 'led-driver-selection', 'lighting-boq-takeoff',
+      'custom-lighting-installation-tolerances', 'lighting-value-engineering', 'lighting-warranty-claim',
+      'architectural-lighting-supplier-shortlist', 'local-workshop-vs-engineering-supplier'],
     pillarPage: 'specification'
   },
   {
     id: 'custom-engineering',
     keywords: ['custom-lighting-process', 'how-long-does-custom', 'how-much-does-architectural',
-      'engineering-managed-production', 'how-to-request-lighting-quotation'],
+      'engineering-managed-production', 'how-to-request-lighting-quotation',
+      'local-workshop-vs-engineering-supplier', 'architectural-lighting-supplier-shortlist',
+      'lighting-value-engineering', 'lighting-warranty-claim', 'custom-lighting-installation-tolerances',
+      'riyadh-villa-majlis', 'dammam-villa-chandelier', 'supplier-audit-factory-visit'],
     pillarPage: 'engineering-hub'
   },
   {
