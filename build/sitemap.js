@@ -130,17 +130,22 @@ function getChangefreq(relPath) {
   return 'monthly';
 }
 
+function localDate(d) {
+  const offset = d.getTimezoneOffset() * 60000;
+  return new Date(d.getTime() - offset).toISOString().split('T')[0];
+}
+
 function getLastModified(relPath) {
   try {
     const srcPath = path.join(PAGES, relPath);
     if (fs.existsSync(srcPath)) {
       const stat = fs.statSync(srcPath);
-      return stat.mtime.toISOString().split('T')[0];
+      return localDate(stat.mtime);
     }
   } catch (e) {
     // fall through to default
   }
-  return new Date().toISOString().split('T')[0];
+  return localDate(new Date());
 }
 
 function buildSitemap(pages) {
@@ -226,7 +231,7 @@ ${entries.join('\n')}
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <sitemap>
     <loc>${SITE_BASE}sitemap.xml</loc>
-    <lastmod>${new Date().toISOString().split('T')[0]}</lastmod>
+    <lastmod>${localDate(new Date())}</lastmod>
   </sitemap>
 </sitemapindex>
 `;

@@ -239,16 +239,11 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   
   <!-- Primary Font: Inter — clean, modern, specification-grade feel -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Inter (Latin) and Tajawal (Arabic) are both self-hosted via css/fonts.css;
+       no third-party font origin or external stylesheet round-trip. -->
+  <link rel="preload" href="{{base}}assets/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Preload hero image: set per-page via front-matter -->
   {{heroPreload}}
-  <!-- Arabic head only needs Inter 400/500/600 — the Tajawal Arabic face is
-       injected via {{arabicFont}} below. 300/700/800/900 are never used. -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
-  <noscript>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
-  </noscript>
   
   <link rel="stylesheet" href="{{base}}css/{{cssFile}}">
   

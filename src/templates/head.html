@@ -238,18 +238,11 @@
   
   <!-- Primary Font: Inter — clean, modern, specification-grade feel (body + UI) -->
   <!-- Display Font: Cormorant Garamond — elegant serif for luxury headings -->
-  <!-- Inter: kept 400/500/600 — 300 unused on any page, 700 is unused bold (all
-       headings stay at 600 max). Cormorant Garamond: 400/500 regular + italic,
-       300 and 600 never referenced. Combined savings ~2 woff2 files / 40 KB. -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Both Latin faces are self-hosted (css/fonts.css → assets/fonts/*.woff2):
+       no third-party font origin, no external stylesheet round-trip. -->
+  <link rel="preload" href="{{base}}assets/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Preload hero image: set per-page via front-matter -->
   {{heroPreload}}
-  <!-- Preload critical font weights for fast first paint -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" media="print" onload="this.media='all'">
-  <noscript>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap">
-  </noscript>
   
   {{arabicFont}}
   {{rtlCss}}
