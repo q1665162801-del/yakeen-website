@@ -51,6 +51,25 @@ dateModified: "2026-12-17"
 
         <p><strong>Short answer.</strong> Photometric data is the measured light distribution of a fixture, normally delivered as an LM-63 IES file from an accredited laboratory. It records luminous intensity in every direction, from which DIALux derives lux, uniformity and UGR. A credible report names the lab, test date, fixture model, lumen output, power, CCT and CRI, and comes with the full IES file &mdash; not a single lumen number on a datasheet.</p>
 
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Field</th>
+              <th>What a credible report shows</th>
+              <th>Red flag</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Laboratory</td><td>Independent accredited lab (NVLAP, ILAC or equivalent)</td><td>No lab named</td></tr>
+            <tr><td>Test date</td><td>Current, matching the production version</td><td>Years old or undated</td></tr>
+            <tr><td>Model / variant</td><td>Exact model, wattage and beam option</td><td>"Series" or family-level data</td></tr>
+            <tr><td>Delivered lumens</td><td>Fixture lumens after optics, not LED chip lumens</td><td>Chip lumens quoted as fixture output</td></tr>
+            <tr><td>Input power</td><td>Measured system watts including driver</td><td>Wattage "typical" or unstated</td></tr>
+            <tr><td>CCT / CRI</td><td>Measured values, with R9 where relevant</td><td>Nominal values only</td></tr>
+            <tr><td>Distribution</td><td>Full IES (LM-63) or LDT file plus goniophotometer report</td><td>A single lumen number on a datasheet</td></tr>
+          </tbody>
+        </table>
+
 <h2 id="what-is">What is photometric data?</h2>
 
 <p>Photometric data is the quantitative measurement of how a light fixture distributes light in space. It tells you exactly how much light goes in which direction, at what intensity, and with what distribution pattern.</p>
