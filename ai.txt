@@ -155,9 +155,14 @@ https://www.yakeenlighting.com/markets/kuwait
 https://www.yakeenlighting.com/markets/oman
 https://www.yakeenlighting.com/markets/bahrain
 https://www.yakeenlighting.com/glossary
+https://www.yakeenlighting.com/glossary-ar
 https://www.yakeenlighting.com/resources/gcc-lighting-reference
+https://www.yakeenlighting.com/resources/gcc-lighting-reference-ar
+https://www.yakeenlighting.com/resources/gcc-lighting-matrix
+https://www.yakeenlighting.com/resources/gcc-lighting-matrix-ar
 https://www.yakeenlighting.com/data/gcc-lighting-reference.json
 https://www.yakeenlighting.com/llms-full.txt
+https://www.yakeenlighting.com/llms-full-ar.txt
 https://www.yakeenlighting.com/contact
 
 ## Correction note

@@ -64,6 +64,23 @@
     "production_weeks": "4-6",
     "shipping_and_clearance_weeks": "2-3"
   },
+  "product_market_matrix": [
+    { "product_family": "Custom chandeliers", "hs_heading": "9405", "lead_time_weeks": "8-12", "key_constraint": "Load path and fixing points, drop tolerance, ceiling detail depth, weight per arm for crystal" },
+    { "product_family": "Downlights", "hs_heading": "9405", "lead_time_weeks": "6-10", "key_constraint": "UGR below 19, CRI 90+, cut-out and void clearance, IP rating" },
+    { "product_family": "Linear lighting", "hs_heading": "9405", "lead_time_weeks": "6-10", "key_constraint": "Continuous run length, voltage drop, dimming protocol, uniformity" },
+    { "product_family": "Track & spotlights", "hs_heading": "9405", "lead_time_weeks": "6-10", "key_constraint": "Beam angle and spacing-to-height ratio, glare control, dimming compatibility" },
+    { "product_family": "Surface & ceiling", "hs_heading": "9405", "lead_time_weeks": "6-10", "key_constraint": "Ceiling load, uniformity, maintenance access, driver location" },
+    { "product_family": "Wall & step", "hs_heading": "9405", "lead_time_weeks": "6-10", "key_constraint": "IP and IK rating, low-level glare, driver location and access" },
+    { "product_family": "Outdoor & landscape", "hs_heading": "9405", "lead_time_weeks": "6-10", "key_constraint": "IP66/IP67, IK08+, salt-mist resistance, thermal derating in high ambient" }
+  ],
+  "markets": [
+    { "market": "Saudi Arabia", "authority": "SASO / SABER", "scheme": "SASO IECEE Recognition Certificate + SABER PCoC/SCoC", "g_mark": "Recognised alongside national scheme", "climate_note": "High ambient temperature, dust; 230V/50Hz, 400V three-phase where applicable" },
+    { "market": "United Arab Emirates", "authority": "MOIAT (formerly ESMA)", "scheme": "ECAS registration", "g_mark": "Recognised by MOIAT", "climate_note": "High ambient temperature, coastal salt mist; 230V/50Hz" },
+    { "market": "Qatar", "authority": "GSO / QGOSM", "scheme": "G-Mark", "g_mark": "Primary conformity mark", "climate_note": "High ambient temperature, coastal humidity; 230V/50Hz" },
+    { "market": "Kuwait", "authority": "GSO / PAEN", "scheme": "G-Mark", "g_mark": "Primary conformity mark", "climate_note": "Extreme summer heat, dust; 230V/50Hz" },
+    { "market": "Oman", "authority": "DGSM", "scheme": "G-Mark", "g_mark": "Primary conformity mark", "climate_note": "Coastal salt mist, high humidity; 230V/50Hz" },
+    { "market": "Bahrain", "authority": "GSO / BSMD", "scheme": "G-Mark", "g_mark": "Primary conformity mark", "climate_note": "Coastal humidity, high ambient; 230V/50Hz" }
+  ],
   "sources": [
     "https://www.yakeenlighting.com/blog/lighting-calculations-dialux",
     "https://www.yakeenlighting.com/blog/cri-cct-ugr-guide",

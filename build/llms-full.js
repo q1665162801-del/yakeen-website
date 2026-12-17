@@ -76,7 +76,7 @@ function extractText(html) {
   return body.slice(0, MAX_PER_PAGE);
 }
 
-function buildLlmsFull() {
+function buildCorpus(lang, outFile) {
   const files = walk(DIST).sort();
   const sections = [];
   let count = 0;
@@ -84,7 +84,9 @@ function buildLlmsFull() {
   for (const f of files) {
     const rel = path.relative(DIST, f).replace(/\\/g, '/');
     if (SKIP.has(rel)) continue;
-    if (rel.endsWith('-ar.html') || rel.includes('/ar/')) continue;
+    const isAr = rel.endsWith('-ar.html') || rel.includes('/ar/');
+    if (lang === 'en' && isAr) continue;
+    if (lang === 'ar' && !isAr) continue;
     const html = fs.readFileSync(f, 'utf8');
     if (/<meta name="robots" content="[^"]*noindex/i.test(html)) continue;
     const canonical = (html.match(/<link rel="canonical" href="([^"]+)"/) || [])[1] || '';
@@ -101,7 +103,9 @@ function buildLlmsFull() {
   }
 
   const header = [
-    '# Yakeen Lighting — full text corpus',
+    lang === 'ar'
+      ? '# Yakeen Lighting — مجموعة النصوص الكاملة (العربية)'
+      : '# Yakeen Lighting — full text corpus (English)',
     '# Companion to https://www.yakeenlighting.com/llms.txt (index)',
     `# Pages: ${count} | Site: ${SITE}`,
     '# License: content © Yakeen Lighting; cite with URL.',
@@ -109,9 +113,15 @@ function buildLlmsFull() {
   ].join('\n');
 
   const out = header + sections.join('\n');
-  fs.writeFileSync(path.join(DIST, 'llms-full.txt'), out, 'utf8');
-  console.log(`   ✅ llms-full.txt：${count} 页，${(out.length / 1024).toFixed(0)} KB`);
+  fs.writeFileSync(path.join(DIST, outFile), out, 'utf8');
+  console.log(`   ✅ ${outFile}：${count} 页，${(out.length / 1024).toFixed(0)} KB`);
   return count;
+}
+
+function buildLlmsFull() {
+  const en = buildCorpus('en', 'llms-full.txt');
+  const ar = buildCorpus('ar', 'llms-full-ar.txt');
+  return { en, ar };
 }
 
 module.exports = { buildLlmsFull };
