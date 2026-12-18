@@ -1017,3 +1017,73 @@
   margin: 0 0 20px 0;
   text-align: right;
 }
+
+/* ============================================================
+   ARTICLE INTRO / NOTE / INLINE CTA
+   Listicle-batch pages use these wrapper classes inside
+   .article-content; without definitions they fell back to
+   browser defaults. Logical properties mirror in RTL.
+   ============================================================ */
+
+.article-intro {
+  margin: 0 0 32px;
+  padding-inline-start: 20px;
+  border-inline-start: 3px solid var(--color-gold-primary);
+}
+
+.article-intro p {
+  font-size: 1.0625rem;
+  color: var(--color-text-primary);
+}
+
+.article-content .article-note {
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-inline-start: 3px solid var(--color-gold-primary);
+  border-radius: var(--radius-sm);
+  padding: 16px 20px;
+  font-size: 0.9375rem;
+  color: var(--color-text-primary);
+  margin: 24px 0;
+}
+
+.article-cta {
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 28px 32px;
+  margin: 36px 0;
+}
+
+.article-cta h3,
+.article-cta h4 {
+  margin-top: 0;
+}
+
+.article-cta p:last-child {
+  margin-bottom: 0;
+}
+
+/* Arabic blog index — related-guides hub (blog/index-ar.html) */
+.blog-related-section {
+  padding: 56px 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.blog-related-section p {
+  font-size: 0.95rem;
+  line-height: 1.9;
+  color: var(--color-text-secondary);
+  margin-bottom: 12px;
+}
+
+.blog-related-section a {
+  color: var(--color-gold-primary);
+  text-decoration: none;
+  border-bottom: 1px solid var(--color-border-gold);
+}
+
+.blog-related-section a:hover {
+  color: var(--color-gold-dark);
+  border-bottom-color: var(--color-gold-dark);
+}

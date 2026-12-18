@@ -837,30 +837,6 @@
   text-align: right;
 }
 
-[dir="rtl"] .qc-note {
-  text-align: right;
-}
-
-/* About page: mirror gold accent borders for RTL */
-[dir="rtl"] .about-intro .about-lede {
-  border-left: none;
-  border-right: 3px solid var(--color-gold-primary);
-  padding-left: 0;
-  padding-right: 24px;
-}
-
-[dir="rtl"] .founder-quote {
-  border-left: none;
-  border-right: 3px solid var(--color-gold-primary);
-  padding-left: 0;
-  padding-right: 20px;
-}
-
-[dir="rtl"] .founder-info,
-[dir="rtl"] .about-intro {
-  text-align: right;
-}
-
 [dir="rtl"] .section-cta {
   text-align: right;
 }

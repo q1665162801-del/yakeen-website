@@ -1113,37 +1113,37 @@
   font-weight: 500;
 }/* ============================================================
    ROI Grid — Retail page (base styles)
-   ============================================================ */.gcc-country-page .roi-grid {
+   ============================================================ */.roi-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 20px;
   margin-top: 40px;
-}.gcc-country-page .roi-item {
+}.roi-item {
   background: var(--color-white);
   border: 1px solid var(--color-border-raw);
   border-radius: var(--radius-lg);
   padding: 32px 24px;
   text-align: center;
   transition: all 0.3s ease;
-}.gcc-country-page .roi-item:hover {
+}.roi-item:hover {
   transform: translateY(var(--lift-sm));
   box-shadow: var(--shadow-card-hover);
-}.gcc-country-page .roi-item--highlight {
+}.roi-item--highlight {
   background: linear-gradient(180deg, var(--color-bg-warm-light) 0%, var(--color-white) 100%);
   border-color: var(--color-border-strong);
-}.gcc-country-page .roi-stat {
+}.roi-stat {
   font-family: var(--font-sans);
   font-size: 42px;
   font-weight: 600;
   color: var(--color-gold-primary);
   line-height: 1;
   margin-bottom: 12px;
-}.gcc-country-page .roi-item h3 {
+}.roi-item h3 {
   font-size: 17px;
   font-weight: 600;
   color: var(--color-text-primary);
   margin-bottom: 8px;
-}.gcc-country-page .roi-item p {
+}.roi-item p {
   font-size: 13px;
   line-height: 1.6;
   color: var(--color-text-tertiary);
@@ -1156,10 +1156,10 @@
     padding: 24px;
   }.gcc-country-page .mega-project-card h3 {
     font-size: 19px;
-  }.gcc-country-page .roi-grid {
+  }.roi-grid {
     grid-template-columns: 1fr;
     gap: 16px;
-  }.gcc-country-page .roi-item {
+  }.roi-item {
     padding: 24px;
   }
 }
