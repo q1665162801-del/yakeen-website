@@ -558,7 +558,7 @@ function extractFaqSchema(html, canonical) {
   // Cap raised from 10 to 40: the hub FAQ pages carry 34 Q&As each, and a
   // silent 10-pair cap dropped visible answers from the FAQPage schema
   // (visible/schema mismatch). Keep the schema in lockstep with the page.
-  const MAX_FAQ_PAIRS = 40;
+  const MAX_FAQ_PAIRS = 60;
   const qaPairs = [];
   const seenQuestions = new Set();
   const clean = (s) => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();

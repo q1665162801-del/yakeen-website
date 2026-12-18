@@ -64,7 +64,8 @@ const BLOG_TOPICS = [
       'cri-cct-ugr', 'what-is-architectural-lighting', 'sustainable-architectural',
       'emergency-lighting-saudi', 'led-driver-selection', 'lighting-boq-takeoff',
       'custom-lighting-installation-tolerances', 'lighting-value-engineering', 'lighting-warranty-claim',
-      'architectural-lighting-supplier-shortlist', 'local-workshop-vs-engineering-supplier'],
+      'architectural-lighting-supplier-shortlist', 'local-workshop-vs-engineering-supplier',
+      'architectural-vs-decorative'],
     pillarPage: 'specification'
   },
   {
@@ -73,7 +74,8 @@ const BLOG_TOPICS = [
       'engineering-managed-production', 'how-to-request-lighting-quotation',
       'local-workshop-vs-engineering-supplier', 'architectural-lighting-supplier-shortlist',
       'lighting-value-engineering', 'lighting-warranty-claim', 'custom-lighting-installation-tolerances',
-      'riyadh-villa-majlis', 'dammam-villa-chandelier', 'supplier-audit-factory-visit'],
+      'riyadh-villa-majlis', 'dammam-villa-chandelier', 'supplier-audit-factory-visit',
+      'lighting-design-cost-saudi'],
     pillarPage: 'engineering-hub'
   },
   {
