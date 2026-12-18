@@ -6,7 +6,7 @@
  * 无从追溯，回滚只能靠控制台按时间点猜。这里把 commit 显式绑定到部署上，
  * 并在最后跑线上自检，任何一项不通过就 exit 1。
  *
- * 顺序：build+audit → wrangler（带 commit）→ IndexNow → 线上自检
+ * 顺序：build+audit → 发布前门禁（gate）→ wrangler（带 commit）→ IndexNow → 线上自检
  */
 const { execSync } = require('child_process');
 const path = require('path');
@@ -38,6 +38,7 @@ if (!commitHash) {
 }
 
 run('npm run build');
+run('npm run gate');
 
 const flags = [
   '--branch main',
@@ -51,4 +52,4 @@ run(`npx wrangler pages deploy ${flags}`);
 run('node build/indexnow.js');
 run('node scripts/postdeploy-check.js');
 
-console.log('\n✅ 发布完成：build → audit → deploy → IndexNow → 线上自检');
+console.log('\n✅ 发布完成：build → audit → gate → deploy → IndexNow → 线上自检');
