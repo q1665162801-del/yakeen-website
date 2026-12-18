@@ -555,20 +555,34 @@ function extractFaqSchema(html, canonical) {
   if (!faqSection) return '';
 
   // Extract Q&A pairs: h3 or h4 questions followed by <p> answers
+  // Cap raised from 10 to 40: the hub FAQ pages carry 34 Q&As each, and a
+  // silent 10-pair cap dropped visible answers from the FAQPage schema
+  // (visible/schema mismatch). Keep the schema in lockstep with the page.
+  const MAX_FAQ_PAIRS = 40;
   const qaPairs = [];
+  const seenQuestions = new Set();
   const clean = (s) => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
   const addPair = (q, a) => {
     const question = clean(q);
     const answer = clean(a);
-    if (question && answer && answer.length > 20 && qaPairs.length < 10) {
-      qaPairs.push({ question, answer });
-    }
+    if (!question || !answer || answer.length <= 20) return;
+    if (seenQuestions.has(question)) return;
+    if (qaPairs.length >= MAX_FAQ_PAIRS) return;
+    seenQuestions.add(question);
+    qaPairs.push({ question, answer });
   };
 
   const qaRegex = /<(h[34])[^>]*>([\s\S]*?)<\/h[34]>\s*(<p[\s\S]*?<\/p>)/g;
   let match;
   while ((match = qaRegex.exec(faqSection)) !== null) {
     addPair(match[2], match[3]);
+  }
+
+  // Pattern: <div class="faq-item"><div class="faq-question">Q</div><div class="faq-answer">A</div></div>
+  // Used by the hub FAQ pages (faq.html / faq-ar.html) and a few blog posts.
+  const faqDivRegex = /<div[^>]*class="faq-question"[^>]*>([\s\S]*?)<\/div>\s*<div[^>]*class="faq-answer"[^>]*>([\s\S]*?)<\/div>/g;
+  while ((match = faqDivRegex.exec(faqSection)) !== null) {
+    addPair(match[1], match[2]);
   }
 
   // Fallback pattern: <details><summary>Q</summary><p>A</p></details>

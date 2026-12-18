@@ -1,0 +1,168 @@
+// scripts/prepublish-gate.js — 发布前门禁（在 dist 上运行）
+// 用法: npm run gate   （先 npm run build）
+// 覆盖 build/audit.js 未包含、且历史上踩过坑的四类问题：
+//   1. 可见 FAQ 数量 vs FAQPage schema 实体数（曾因 10 条静默截断而丢失 FAQ）
+//   2. 阿语页面深度（AR 正文字数 < EN 65% 视为薄页；EN 有 Short answer 而 AR 没有）
+//   3. 非照明内容混入（鞋类/机械/纺织/皮革等无关品类不得进入标题/描述/标题层级）
+//   4. 身份表述（不得把 Yakeen 写成 manufacturer / 第一人称制造表述）
+
+const fs = require('fs');
+const path = require('path');
+
+const DIST = path.join(__dirname, '..', 'dist');
+
+function walk(dir, out = []) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) walk(p, out);
+    else if (e.name.endsWith('.html')) out.push(p);
+  }
+  return out;
+}
+
+const files = walk(DIST).map(f => ({
+  file: f,
+  rel: path.relative(DIST, f).replace(/\\/g, '/'),
+  html: fs.readFileSync(f, 'utf8'),
+}));
+const byRel = new Map(files.map(p => [p.rel, p]));
+
+const results = [];
+function check(name, hits) {
+  results.push({ name, ok: hits.length === 0, hits });
+}
+
+// 1. Title 20-60 / Description 80-160
+{
+  const hits = [];
+  for (const p of files) {
+    const t = p.html.match(/<title>([^<]+)<\/title>/);
+    if (!t) { hits.push(`${p.rel}: 缺 title`); continue; }
+    if (t[1].length < 20 || t[1].length > 60) hits.push(`${p.rel}: title 长度 ${t[1].length}`);
+    const d = p.html.match(/<meta name="description" content="([^"]+)"/);
+    if (!d) { hits.push(`${p.rel}: 缺 description`); continue; }
+    if (d[1].length < 80 || d[1].length > 160) hits.push(`${p.rel}: description 长度 ${d[1].length}`);
+  }
+  check('Title/Description 长度', hits);
+}
+
+// 2. FAQ 可见数量 vs FAQPage schema 实体数 + JSON-LD 合法性
+{
+  const hits = [];
+  for (const p of files) {
+    const visible = (p.html.match(/class="faq-item\b/g) || []).length;
+    let entities = 0;
+    let hasFaqPage = false;
+    for (const m of p.html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
+      try {
+        const data = JSON.parse(m[1]);
+        // 页面可能输出单对象、数组，或 @graph 包裹
+        const roots = Array.isArray(data) ? data : (Array.isArray(data['@graph']) ? data['@graph'] : [data]);
+        for (const item of roots) {
+          if (item && item['@type'] === 'FAQPage') {
+            hasFaqPage = true;
+            entities += (item.mainEntity || []).length;
+          }
+        }
+      } catch (e) {
+        hits.push(`${p.rel}: JSON-LD 解析失败 (${e.message})`);
+      }
+    }
+    if (visible > 0 && !hasFaqPage) hits.push(`${p.rel}: 可见 FAQ ${visible} 条但无 FAQPage schema`);
+    if (visible > entities) hits.push(`${p.rel}: 可见 FAQ ${visible} 条 > schema ${entities} 条`);
+  }
+  check('FAQ 可见/Schema 一致性', hits);
+}
+
+// 3. 阿语页面深度（与 EN 配对比较正文词数）
+{
+  const wordCount = (html) => {
+    const body = html.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ');
+    return body.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(s => /[\u0600-\u06FFA-Za-z0-9]/.test(s)).length;
+  };
+  const hits = [];
+  for (const p of files) {
+    if (!p.rel.endsWith('-ar.html')) continue;
+    const enRel = p.rel.endsWith('/index-ar.html')
+      ? p.rel.replace(/\/index-ar\.html$/, '/index.html')
+      : p.rel.replace(/-ar\.html$/, '.html');
+    const en = byRel.get(enRel);
+    if (!en) continue;
+    const arW = wordCount(p.html);
+    const enW = wordCount(en.html);
+    if (enW >= 300 && arW / enW < 0.65) hits.push(`${p.rel}: AR ${arW} 词 / EN ${enW} 词 = ${(arW / enW).toFixed(2)}`);
+    if (/Short answer\./.test(en.html) && !/الإجابة المختصرة|باختصار|الخلاصة/.test(p.html)) {
+      hits.push(`${p.rel}: EN 有 Short answer，AR 缺「الإجابة المختصرة」`);
+    }
+  }
+  check('阿语深度（薄页/短答案对齐）', hits);
+}
+
+// 4. 非照明内容混入 — 标题/描述/H1/H2/H3/FAQ 问题不得出现无关品类
+// （通用合规文章里作为对比举例的一句话不拦截；成段/成章节/成 FAQ 才违规）
+// 白名单：照明语境里的合法用法——零售照明细分「Fashion and apparel」、
+// HS 第 85 章官方名称「Electrical machinery and equipment」。
+{
+  const offTopic = /\b(shoes?|footwear|machinery|leather|textiles?|apparel|garments?)\b/i;
+  const whitelist = [
+    /fashion and apparel/i,
+    /electrical machinery and equipment/i,
+  ];
+  const hits = [];
+  for (const p of files) {
+    const title = (p.html.match(/<title>([^<]+)<\/title>/) || [])[1] || '';
+    const desc = (p.html.match(/<meta name="description" content="([^"]+)"/) || [])[1] || '';
+    const h1 = (p.html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || '';
+    const h2s = [...p.html.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map(m => m[1]);
+    const h3s = [...p.html.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>/g)].map(m => m[1]);
+    const faqQ = [...p.html.matchAll(/<div[^>]*class="faq-question"[^>]*>([\s\S]*?)<\/div>/g)].map(m => m[1]);
+    const groups = [['title', [title]], ['description', [desc]], ['h1', [h1]], ['h2', h2s], ['h3', h3s], ['faq-question', faqQ]];
+    for (const [label, texts] of groups) {
+      for (const raw of texts) {
+        const text = raw.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+        if (whitelist.some(re => re.test(text))) continue;
+        const m = text.match(offTopic);
+        if (m) hits.push(`${p.rel}: ${label} 含非照明品类 "${m[0]}"（${text.slice(0, 60)}）`);
+      }
+    }
+  }
+  check('非照明内容混入', hits);
+}
+
+// 5. 身份表述 — 不得把 Yakeen 写成 manufacturer / 第一人称制造
+{
+  const hits = [];
+  const phrases = [
+    'we manufacture', 'we produce', 'we fabricate', 'we build in our',
+    'our factory', 'our own factory', 'our facility', 'our plant',
+    'our workshop', 'our production line',
+    'in-house manufacturing', 'manufactured in-house',
+    'نصنع', 'مصنعنا', 'منشأتنا', 'منشأة إنتاج',
+  ];
+  for (const p of files) {
+    const body = p.html.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ');
+    for (const m of body.matchAll(/\byakeen\b[^<>\n]{0,40}\bmanufacturers?\b|\bmanufacturers?\b[^<>\n]{0,20}\byakeen\b/gi)) {
+      hits.push(`${p.rel}: "${m[0].replace(/\s+/g, ' ').trim().slice(0, 80)}"`);
+    }
+    const lower = p.html.toLowerCase();
+    for (const phrase of phrases) {
+      if (lower.includes(phrase)) hits.push(`${p.rel}: 第一人称 "${phrase}"`);
+    }
+  }
+  check('身份表述（非制造商）', hits);
+}
+
+console.log('\n🚦 发布前门禁（dist）\n' + '='.repeat(50));
+let pass = 0, fail = 0;
+for (const r of results) {
+  console.log(`${r.ok ? '✅' : '❌'} ${r.name}: ${r.ok ? '通过' : r.hits.length + ' 处问题'}`);
+  if (!r.ok) r.hits.slice(0, 12).forEach(h => console.log('   - ' + h));
+  if (r.ok) pass++; else fail++;
+}
+console.log('='.repeat(50));
+console.log(`通过: ${pass}/${results.length}`);
+if (fail > 0) {
+  console.log('\n❌ 门禁未通过，禁止部署。修复后重新 npm run build && npm run gate');
+  process.exit(1);
+}
+console.log('\n✅ 门禁通过，可以部署');
