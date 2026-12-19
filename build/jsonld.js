@@ -117,6 +117,84 @@ function buildPageSchema(fm, base) {
     if (fm.articleBody) article.articleBody = fm.articleBody;
     if (fm.expertiseLevel) article.educationalLevel = fm.expertiseLevel;
 
+    // GEO / AI-answer metadata (2026-12-19): entity topics, cited standards,
+    // word count, blog membership and speakable summary targets so answer
+    // engines can extract, attribute and quote the article reliably.
+    const metaHay = ((fm.title || '') + ' ' + (fm.description || '') + ' ' + (fm.keywords || '')).toLowerCase();
+    const hay = metaHay + ' ' + (fm._text || '').toLowerCase();
+    const has = (re) => re.test(hay);
+    const hasMeta = (re) => re.test(metaHay);
+    const isAr = fm.lang === 'ar';
+    const topics = [];
+    const topicMap = [
+      [/dialux|lighting calculation|photometric|lux|uniformity/, ['Lighting calculations and photometric design', 'حسابات الإضاءة والتصميم الضوئي']],
+      [/saso|saber|g-mark|ecas|esma|moiat|gso|certification|compliance/, ['GCC lighting certification and customs compliance', 'شهادات الإضاءة الخليجية والامتثال الجمركي']],
+      [/hotel|hospitality|resort|mock-up/, ['Hospitality and hotel lighting', 'إضاءة الضيافة والفنادق']],
+      [/mosque|islamic/, ['Mosque and Islamic architectural lighting', 'إضاءة المساجد والعمارة الإسلامية']],
+      [/sustainab|leed|qsas|estidama|energy efficien/, ['Sustainable lighting design', 'تصميم الإضاءة المستدامة']],
+      [/outdoor|landscape|facade|wall wash|bollard|in-ground|pool/, ['Outdoor, facade and landscape lighting', 'الإضاءة الخارجية والواجهات وتنسيق الحدائق']],
+      [/chandelier|pendant|decorative/, ['Chandeliers and decorative lighting', 'الثريات والإضاءة الزخرفية']],
+      [/downlight|spotlight|track|linear|cove|wall.step/, ['Architectural luminaire selection', 'اختيار التركيبات المعمارية']],
+      [/cri|cct|ugr|glare|colour rendering|color rendering/, ['Light quality: CRI, CCT and UGR', 'جودة الضوء: CRI وCCT وUGR']],
+      [/cost|budget|quotation|price|value engineering/, ['Lighting cost and specification budgeting', 'تكلفة الإضاءة وميزانية المواصفات']],
+      [/restaurant|cafe|café|f&b|retail|office/, ['Commercial and F&B lighting', 'إضاءة التجاري والأغذية والمشروبات']],
+    ];
+    for (const [re, names] of topicMap) if (hasMeta(re) && topics.length < 5) topics.push(isAr ? names[1] : names[0]);
+    if (!topics.length && fm.articleSection) topics.push(fm.articleSection);
+    if (topics.length) article.about = topics.map(name => ({ '@type': 'Thing', name }));
+
+    const mentions = [];
+    const stdMap = [
+      [/saso 2902/, 'SASO 2902:2018'],
+      [/\bsaber\b/, 'SABER'],
+      [/g-mark|\bgso\b/, 'G-Mark (GSO)'],
+      [/\becas\b|\besma\b|\bmoiat\b/, 'UAE ECAS / ESMA'],
+      [/iec 60598|\bcb\b/, 'IEC 60598'],
+      [/lm-79/, 'IES LM-79'],
+      [/lm-80|tm-21/, 'IES LM-80 / TM-21'],
+      [/\bip6[0-9]\b|\bip[2-6][0-9]\b|ingress protection/, 'IEC 60529 (IP rating)'],
+      [/ik0[0-9]|ik1[0-9]/, 'IEC 62262 (IK rating)'],
+      [/dialux/, 'DIALux evo'],
+      [/dali/, 'DALI-2'],
+      [/leed/, 'LEED'],
+      [/qsas/, 'QSAS'],
+      [/estidama/, 'Estidama'],
+    ];
+    for (const [re, name] of stdMap) if (has(re) && !mentions.includes(name)) mentions.push(name);
+    if (mentions.length) article.mentions = mentions.map(name => ({ '@type': 'Thing', name }));
+
+    const citeMap = {
+      'SASO 2902:2018': { '@type': 'CreativeWork', name: 'SASO 2902:2018 — Energy efficiency requirements for lighting products', url: 'https://www.saso.gov.sa' },
+      'SABER': { '@type': 'CreativeWork', name: 'SABER — Saudi product conformity platform', url: 'https://saber.sa' },
+      'G-Mark (GSO)': { '@type': 'CreativeWork', name: 'GSO Gulf Conformity Mark (G-Mark)', url: 'https://www.gso.org.sa' },
+      'UAE ECAS / ESMA': { '@type': 'CreativeWork', name: 'UAE MOIAT ECAS registration', url: 'https://www.moiat.gov.ae' },
+      'IEC 60598': { '@type': 'CreativeWork', name: 'IEC 60598-1 — Luminaires: general requirements and tests', url: 'https://www.iec.ch' },
+      'IES LM-79': { '@type': 'CreativeWork', name: 'IES LM-79-19 — Electrical and photometric measurements of SSL products', url: 'https://www.ies.org/standards/' },
+      'IES LM-80 / TM-21': { '@type': 'CreativeWork', name: 'IES LM-80-20 and TM-21 — Lumen maintenance and lifetime projection', url: 'https://www.ies.org/standards/' },
+      'IEC 60529 (IP rating)': { '@type': 'CreativeWork', name: 'IEC 60529 — Degrees of protection provided by enclosures (IP code)', url: 'https://www.iec.ch' },
+      'IEC 62262 (IK rating)': { '@type': 'CreativeWork', name: 'IEC 62262 — Degrees of protection against external mechanical impacts (IK code)', url: 'https://www.iec.ch' },
+      'DIALux evo': { '@type': 'CreativeWork', name: 'DIALux evo lighting design software', url: 'https://www.dialux.com' },
+      'DALI-2': { '@type': 'CreativeWork', name: 'DALI-2 / IEC 62386', url: 'https://www.dali-alliance.org' },
+      'LEED': { '@type': 'CreativeWork', name: 'LEED green building certification', url: 'https://www.usgbc.org/leed' },
+      'QSAS': { '@type': 'CreativeWork', name: 'Qatar Sustainability Assessment System (QSAS)', url: 'https://www.gord.qa' },
+      'Estidama': { '@type': 'CreativeWork', name: 'Estidama Pearl Rating System (Abu Dhabi)', url: 'https://www.dmt.gov.ae' },
+    };
+    const cites = mentions.map(m => citeMap[m]).filter(Boolean);
+    if (cites.length) article.citation = cites;
+
+    article.speakable = {
+      '@type': 'SpeakableSpecification',
+      cssSelector: ['.article-decision-value', '.faq-item p', 'h1'],
+    };
+    article.isPartOf = {
+      '@type': 'Blog',
+      '@id': SITE_BASE + 'blog#blog',
+      name: 'Yakeen Lighting Insights',
+      url: SITE_BASE + 'blog',
+    };
+    const wc = (fm._text || '').split(/\s+/).filter(w => /[\u0600-\u06FFA-Za-z0-9]/.test(w)).length;
+    if (wc > 50) article.wordCount = wc;
+
     schemas.push(article);
 
     // Blog GeoShape — opt-in via front-matter countryCode.

@@ -254,7 +254,7 @@ function buildPage(pagePath, templates, buildAssets = {}) {
     pageClass: `${autoPageClass}${fm.pageClass ? ' ' + fm.pageClass : ''}${fm.type === 'country' ? ' gcc-country-page' : ''}`.trim(),
     canonical,
     hreflangTags,
-    pageSchema: buildPageSchema({ ...fm, canonical, hasOwnFaq: !!ownFaq, imageAlt: firstImgAlt }, base),
+    pageSchema: buildPageSchema({ ...fm, canonical, hasOwnFaq: !!ownFaq, imageAlt: firstImgAlt, _text: pageContent.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ') }, base),
     breadcrumbSchema,
     // Emit the page's own extracted FAQ when present; buildPageSchema skips its
     // curated fallback in that case, so the FAQPage is never emitted twice.
