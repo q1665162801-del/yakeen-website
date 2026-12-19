@@ -7,7 +7,7 @@ ogImage: "https://www.yakeenlighting.com/images/blog/photometric-testing-ies.jpg
 canonical: "https://www.yakeenlighting.com/blog/photometric-testing-ies-files.html"
 type: "article"
 datePublished: "2026-04-20"
-dateModified: "2026-12-17"
+dateModified: "2026-12-19"
 ---
 <!-- Article Hero -->
   <section class="article-hero">
@@ -189,6 +189,25 @@ dateModified: "2026-12-17"
       </div>
       <p><strong>Related guides:</strong> <a href="/blog/cri-cct-ugr-guide">CRI, CCT and UGR limits</a>, <a href="/blog/lighting-calculations-dialux">DIALux calculation and lux results</a>, and <a href="/blog/lighting-specification-checklist">the lighting specification checklist</a>.</p>
 
+      
+<h2 id="lm79-lm80-tm21">LM-79, LM-80 and TM-21: which test answers which question</h2>
+
+<p>Three documents are requested together but they measure different things. Confusing them is how a fixture with a good lumen figure still fails a lifetime claim.</p>
+
+<table class="article-table">
+  <thead>
+    <tr><th>Document</th><th>What it covers</th><th>What to check</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>LM-79 report</td><td>Whole-fixture electrical and photometric measurement: lumens, efficacy, CCT, CRI, beam and IES file</td><td>Model and configuration match the schedule; measured at rated voltage and stated CCT/CRI</td></tr>
+    <tr><td>LM-80 report</td><td>LED package or source lumen maintenance tested over time at controlled temperatures</td><td>Test temperatures, duration and sample size; it does not measure the complete fixture</td></tr>
+    <tr><td>TM-21 projection</td><td>Statistical projection of lumen maintenance from LM-80 data to 25,000&ndash;50,000 hours</td><td>The projection is valid only at the temperature stated and only for the LED source tested</td></tr>
+  </tbody>
+</table>
+
+<p>Driver life is a separate question: check the driver datasheet for rated ambient temperature and capacitor life, and confirm it is accessible for replacement. The <a href="/blog/cri-cct-ugr-guide">CRI, CCT and UGR guide</a> covers the colour values inside the LM-79 report.</p>
+
+
       <h2 id="faq">Frequently Asked Questions</h2>
 
       <div class="faq-item">
@@ -238,6 +257,21 @@ dateModified: "2026-12-17"
       <div class="faq-item">
         <h3>Which photometric tests should be requested for a GCC submittal?</h3>
         <p>LM-79 for output, efficacy, CCT, CRI and distribution; LM-80 and TM-21 for lifetime; IP/IK reports for exterior or wet locations; and IEC 60598 / CB safety reports where certification applies.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>What is the difference between an IES file and an LDT file?</h3>
+        <p>Both describe the light distribution for a fixture. IES is the North American format widely used in DIALux and most GCC submittals; LDT is the EULUMDAT format common in European design practice. Ask for the format your consultant uses and confirm it belongs to the exact model and optics.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>What do LM-80 and TM-21 cover that LM-79 does not?</h3>
+        <p>LM-79 measures the complete fixture at one point in time for lumens, efficacy, colour and distribution. LM-80 tests the LED source lumen maintenance over thousands of hours at controlled temperatures, and TM-21 projects that data to 25,000&ndash;50,000 hours. None of them covers driver life.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>How old can a photometric report be for a GCC submittal?</h3>
+        <p>The report must be issued for the exact model, CCT, CRI and optics on the schedule; check the project submittal requirements for how recent it must be. If a driver, LED board or optic changes, the previous report no longer describes the delivered fixture.</p>
       </div>
     </div>
   </article>
