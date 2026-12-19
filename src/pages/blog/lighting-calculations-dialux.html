@@ -1,6 +1,6 @@
 ---
-title: "DIALux Calculation Guide: Lux, UGR & Spacing Checklist"
-description: "Run a DIALux calculation in 8 steps: inputs, a worked 6 × 4 m office at 300 lux, reading lux, UGR and spacing, plus a free pre-calculation checklist."
+title: "DIALux Calculation: Step-by-Step Guide & Worked Example"
+description: "Run a DIALux calculation in DIALux evo: inputs, a worked 6 × 4 m office at 300 lux, how to read lux, UGR and uniformity, plus a pre-calculation checklist."
 navVariant: "transparent"
 lang: "en"
 ogImage: "https://www.yakeenlighting.com/images/blog/lighting-calculations-dialux.jpg"
@@ -17,7 +17,7 @@ dateModified: "2026-12-19"
         <span class="article-dot">&middot;</span>
         <span class="article-category">Specification</span>
         <span class="article-dot">&middot;</span>
-        <span class="article-read-time">13 min read</span>
+        <span class="article-read-time">17 min read</span>
       </div>
       <h1 class="article-title">DIALux Calculation: How to Run It and Read the Results (Worked Example)</h1>
       <p class="article-subtitle">Set up the calculation, read lux, UGR and spacing-to-height results, and check them against what the site will actually deliver.</p>
@@ -39,12 +39,15 @@ dateModified: "2026-12-19"
         <ul>
     <li><a href="#quick-reference">Quick reference: lux, UGR, uniformity</a></li>
     <li><a href="#worked-example">Worked example: 6 × 4 m office, 300 lux</a></li>
+    <li><a href="#hand-vs-evo">Hand calculation vs DIALux</a></li>
     <li><a href="#why-matters">Why lighting calculations matter</a></li>
+    <li><a href="#dialux-evo">Is DIALux free? Free vs Pro</a></li>
     <li><a href="#workflow">A DIALux evo workflow that holds up</a></li>
     <li><a href="#what-calculates">What DIALux calculates</a></li>
     <li><a href="#placement">Fixture placement by space type</a></li>
     <li><a href="#results">Understanding calculation results</a></li>
     <li><a href="#metrics">Key metrics and what they mean</a></li>
+    <li><a href="#ugr">How DIALux calculates UGR</a></li>
     <li><a href="#false-color">Reading false color maps</a></li>
     <li><a href="#mistakes">Common mistakes in calculations</a></li>
     <li><a href="#reporting">Presenting results to clients</a></li>
@@ -171,6 +174,51 @@ dateModified: "2026-12-19"
 
 <p><strong>Step 4 &mdash; check the results in DIALux:</strong> load the exact IES file, run the room at 3.0 m with real reflectances, and confirm average &ge; 300 lux, minimum and uniformity &ge; 0.60, and UGR &le; 19 at the desk position. If the model shows a value above 300 lux, reduce output by dimming rather than deleting a fixture &mdash; removing one fixture from an 8-fixture grid usually breaks uniformity before it fixes the average.</p>
 
+<p><strong>Step 5 &mdash; confirm the utilisation factor with the room index.</strong> The room index ties the UF to the actual geometry: k = (L &times; W) / (Hm &times; (L + W)) = (6.0 &times; 4.0) / (2.25 &times; 10.0) = 1.07. Look up the UF for k = 1.0&ndash;1.25 in the luminaire&rsquo;s photometric table with ceiling 0.70, wall 0.50 and floor 0.20; the 0.55 used above is that row, not a rule of thumb. If the ceiling were 2.7 m (Hm = 1.95 m), k would rise to 1.23 and the UF would edge up &mdash; which is why a ceiling change has to be re-run rather than scaled.</p>
+
+<p><strong>Step 6 &mdash; test the fixture count before fixing the layout.</strong> The lumen method is quick enough to compare two or three grid options before the model is built. Assuming a 24 W fixture delivering 2,400 lm:</p>
+
+<table class="compare-table">
+  <thead>
+    <tr>
+      <th>Fixtures</th>
+      <th>Grid</th>
+      <th>Spacing (L &times; W)</th>
+      <th>Predicted average</th>
+      <th>Load / LPD</th>
+      <th>Verdict</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>6</td>
+      <td>3 &times; 2</td>
+      <td>2.0 m &times; 2.0 m</td>
+      <td>231 lux</td>
+      <td>144 W / 6.0 W/m&sup2;</td>
+      <td>Below the 300 lux target &mdash; reject</td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td>4 &times; 2</td>
+      <td>1.5 m &times; 2.0 m</td>
+      <td>308 lux</td>
+      <td>192 W / 8.0 W/m&sup2;</td>
+      <td>Meets the target with a small margin &mdash; specify</td>
+    </tr>
+    <tr>
+      <td>10</td>
+      <td>5 &times; 2</td>
+      <td>1.2 m &times; 2.0 m</td>
+      <td>385 lux</td>
+      <td>240 W / 10.0 W/m&sup2;</td>
+      <td>Over-lit; higher load and cost for no benefit</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The spacing-to-height ratio stays inside the 0.8&ndash;1.0 band for all three grids because the 2.0 m row spacing controls in each case. What changes is the delivered average and the connected load. Eight fixtures at 308 lux is the only option that clears 300 lux without paying for light the room does not need &mdash; and if the DIALux model comes back at 330 lux on the real reflectances, dim the 8-fixture scheme rather than dropping to six.</p>
+
 <table class="compare-table">
   <thead>
     <tr>
@@ -220,6 +268,54 @@ dateModified: "2026-12-19"
 
 <p>For the sizing of decorative fixtures in the same model, see <a href="/blog/chandelier-size-ceiling-height-guide">chandelier size and ceiling height</a>. For the photometric data behind the numbers, see <a href="/blog/photometric-testing-ies-files">photometric data and IES files</a>. All planning values are also collected in the <a href="/resources/gcc-lighting-reference">GCC lighting reference data</a> page.</p>
 
+<h2 id="hand-vs-evo">Hand calculation vs DIALux: what each one is for</h2>
+
+<p>The lumen method above and a DIALux evo room calculation answer different questions. The hand calculation tells you whether the scheme is in the right order of magnitude and how many fixtures the brief will need. DIALux tells you what happens in the actual room: where the minimum falls, what the uniformity is at the worst desk, what the UGR is from a seated eye position, and how the light lands on the walls.</p>
+
+<table class="compare-table">
+  <thead>
+    <tr>
+      <th>Question</th>
+      <th>Lumen method (hand calculation)</th>
+      <th>DIALux evo room calculation</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Fixture count</td>
+      <td>Yes &mdash; from E, A, &Phi;, UF and MF</td>
+      <td>Yes &mdash; and you can compare grids directly</td>
+    </tr>
+    <tr>
+      <td>Average illuminance</td>
+      <td>Yes, if the UF row matches the room index</td>
+      <td>Yes, on the calculation surface you define</td>
+    </tr>
+    <tr>
+      <td>Minimum and uniformity</td>
+      <td>No &mdash; it assumes the room is evenly lit</td>
+      <td>Yes &mdash; point-by-point on the grid</td>
+    </tr>
+    <tr>
+      <td>UGR at a seated position</td>
+      <td>No</td>
+      <td>Yes &mdash; CIE 117 method with observer positions</td>
+    </tr>
+    <tr>
+      <td>Walls, features and furniture</td>
+      <td>No</td>
+      <td>Yes &mdash; vertical surfaces and obstructions</td>
+    </tr>
+    <tr>
+      <td>Daylight and energy</td>
+      <td>No</td>
+      <td>Yes &mdash; with glazing and shading inputs</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>When the two disagree by more than about 10%, the cause is almost always one of three things: a UF taken from the wrong room-index row, delivered lumens mixed up with chip lumens, or a different maintenance factor. Check those three before you assume DIALux is wrong &mdash; it rarely is when the inputs are honest.</p>
+
 <h2 id="why-matters">Why lighting calculations matter</h2>
 
 <p>Experience and intuition will get you part of the way in lighting design. But for a specification-grade project &mdash; where light levels, uniformity, and glare must meet specific criteria &mdash; only a proper lighting calculation will do.</p>
@@ -228,21 +324,71 @@ dateModified: "2026-12-19"
 
 <p>The alternative &mdash; guessing &mdash; leads to under-lit spaces, over-lit spaces, glare, hot spots, shadow patterns, and expensive rework after installation. Calculations done correctly prevent all of this.</p>
 
+<h2 id="dialux-evo">Is DIALux free? What the free version includes in 2026</h2>
+
+<p>DIALux evo is free of charge for personal, educational and commercial use. Development is funded by luminaire manufacturers who hold a DIALux membership &mdash; more than 400 members at the time of writing &mdash; and the free version ships with a catalogue of more than 2.5 million luminaires. The current release is DIALux evo 14.1 (build 5.14.1.2, released December 2026), and it runs only on 64-bit Windows 10 or Windows 11; there is no Mac version.</p>
+
+<p>That business model explains the one limitation that catches specifiers in the Gulf. The free version only lists luminaires from DIALux members. If the fixture on the schedule comes from a manufacturer that is not a member &mdash; common for project-specific profiles, bespoke decorative ranges and regional OEM factories &mdash; its IES or LDT file cannot be loaded into a free seat. You need a DIALux Pro subscription or the separate Unlock Non-Members add-on, both of which have a 30-day trial.</p>
+
+<table class="compare-table">
+  <thead>
+    <tr>
+      <th>Feature</th>
+      <th>Free DIALux evo</th>
+      <th>DIALux Pro or add-on</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Room and building modelling, DWG drag-and-drop, image underlay</td>
+      <td>Yes</td>
+      <td>Same</td>
+    </tr>
+    <tr>
+      <td>Calculations to EN 12464-1, CIE 117, CIE 97, EN 1838</td>
+      <td>Yes</td>
+      <td>Same</td>
+    </tr>
+    <tr>
+      <td>Luminaires from DIALux members (2.5 million+)</td>
+      <td>Yes</td>
+      <td>Same</td>
+    </tr>
+    <tr>
+      <td>IES or LDT files from non-member manufacturers</td>
+      <td>No</td>
+      <td>DIALux Pro or Unlock Non-Members</td>
+    </tr>
+    <tr>
+      <td>IFC/BIM import and export</td>
+      <td>No</td>
+      <td>DIALux Pro</td>
+    </tr>
+    <tr>
+      <td>Export documentation to Word, Excel, PowerPoint, CSV or XML; custom report branding</td>
+      <td>PDF documentation only</td>
+      <td>DIALux Pro</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>For a submittal, the practical consequence is simple: confirm before the calculation starts that the specified IES file can actually be opened in the reviewer&rsquo;s software. If it cannot, either the supplier runs the model and issues the editable project file, or the consultant needs a Pro seat. Discovering this after the report is issued is avoidable friction.</p>
+
 <h2 id="workflow">A DIALux evo workflow that holds up</h2>
 
 <p>A calculation is only as good as the model behind it. These are the steps that decide whether a report survives review or collapses the first time someone tests the assumptions:</p>
 
 <ol>
-  <li><strong>Start from the architect's model.</strong> Import the DWG, DXF, or IFC file rather than tracing dimensions by hand. Manual tracing is where room sizes quietly drift by 100&ndash;200 mm, and that error propagates into every lux value in the report.</li>
+  <li><strong>Start from the architect's model.</strong> Import the DWG by drag-and-drop (free in evo), or the IFC model if you have DIALux Pro &mdash; IFC import and export is a Pro feature. Manual tracing is where room sizes quietly drift by 100&ndash;200 mm, and that error propagates into every lux value in the report.</li>
   <li><strong>Model rooms, not boxes.</strong> Include bulkheads, beams, columns, raised floors, mezzanines, and double-height voids. A flat slab ceiling produces a light distribution that does not exist on site.</li>
   <li><strong>Assign real surface materials.</strong> Take reflectances from the finishes schedule &mdash; painted plasterboard, timber veneer, stone, carpet &mdash; instead of leaving software defaults in place.</li>
   <li><strong>Define the working plane per space.</strong> 0.75 m for desks, 0.85 m for retail display, 0 m for circulation, and the relevant shelf height for racking. One plane across an entire project produces averages that mean nothing.</li>
   <li><strong>Set the maintenance factor deliberately.</strong> Agree it with the client or consultant &mdash; typically 0.8 for clean interiors, 0.7 for dusty or high-ceiling spaces, lower for exposed industrial environments.</li>
-  <li><strong>Choose a sensible calculation grid.</strong> 0.25&ndash;0.5 m spacing for task areas, coarser for circulation. Very fine grids slow iteration without changing the design decision.</li>
-  <li><strong>Place fixtures from photometric files.</strong> Use the manufacturer's IES or LDT files at the correct output and beam angle. Generic "similar" luminaires are one of the most common sources of optimism in a report.</li>
-  <li><strong>Run the calculation, then look at the map.</strong> Do not jump straight to the summary table. The false color view shows scallops, dark corners, and wall-washing gaps that the average conceals.</li>
+  <li><strong>Choose a sensible calculation grid.</strong> 0.25&ndash;0.5 m spacing for task areas, coarser for circulation. evo lets you calculate a single room, a floor, a scene or the current view; a fine grid slows iteration without changing the design decision.</li>
+  <li><strong>Place fixtures from photometric files.</strong> Load the IES or LDT file at the correct output and beam angle. Remember that the free version only lists DIALux members; a non-member file needs DIALux Pro or the Unlock Non-Members add-on. Generic "similar" luminaires are one of the most common sources of optimism in a report.</li>
+  <li><strong>Run the calculation, then look at the map.</strong> The Results Monitor flags each calculation surface against its target with a red or green icon; then open the isoline or false-colour view before reading the summary table. The map shows scallops, dark corners and wall-washing gaps that the average conceals.</li>
   <li><strong>Iterate on placement before output.</strong> Moving a row of downlights 300 mm usually fixes a uniformity problem faster and more cheaply than specifying a higher-output fixture.</li>
-  <li><strong>Export and archive the project file.</strong> Keep the DIALux model alongside the report so revisions can be traced. A PDF alone cannot be re-run when the ceiling changes.</li>
+  <li><strong>Export and archive the project file.</strong> Keep the .evo project file alongside the report so revisions can be traced. A PDF alone cannot be re-run when the ceiling changes.</li>
 </ol>
 
 <h2 id="what-calculates">What DIALux calculates</h2>
@@ -350,6 +496,24 @@ dateModified: "2026-12-19"
   <li>UGR 22 &mdash; Moderate glare (acceptable for general spaces)</li>
   <li>UGR 25+ &mdash; High glare (generally unacceptable for prolonged occupancy)</li>
 </ul>
+
+<h2 id="ugr">How DIALux calculates UGR (and what to check)</h2>
+
+<p>DIALux evo calculates interior glare with the CIE 117 tabular method, the same basis used in EN 12464-1:</p>
+
+<p><strong>UGR = 8 log<sub>10</sub> [ (0.25 / L<sub>b</sub>) &times; &Sigma; ( L&sup2; &omega; / p&sup2; ) ]</strong></p>
+
+<p>where L is the luminance of the luminous part of each luminaire (cd/m&sup2;), &omega; is its solid angle seen from the observer, p is the position index from the Guth table, and L<sub>b</sub> is the background luminance, taken as E<sub>ind</sub> / &pi; from the indirect illuminance at the observer&rsquo;s eye. In evo the observer eye height defaults to 1.2 m and the viewing direction is set by an angle &alpha; to the x-axis; luminaires outside the validity of the position-index table (for example H/R above 2) are excluded from the sum.</p>
+
+<p>Three things decide whether the number you quote is meaningful:</p>
+
+<ul>
+  <li><strong>Observer position.</strong> UGR is view-dependent. Place observers where people actually sit or stand &mdash; the desk, the reception counter, the restaurant chair &mdash; and check the worst view, not the room centre.</li>
+  <li><strong>The R<sub>UGL</sub> comparison.</strong> evo compares the calculated value with the largest allowed glare rating for the area and flags the result in the Results Monitor. A room that averages 300 lux can still fail because one view exceeds UGR 19.</li>
+  <li><strong>Standard UGR tables are not room results.</strong> The tabular values in luminaire datasheets assume a room height H of 2 m and a spacing-to-height ratio of 0.25 or 1. A 3.0 m office is not that room; use the room-area calculation with real observer positions rather than copying a table value into the report.</li>
+</ul>
+
+<p>If the result is too high, the fastest fixes are to reduce the luminance of the aperture &mdash; lower output, a deeper recess, a louvre or a honeycomb &mdash; or to raise the background luminance. Moving a row of downlights by 200 mm usually changes UGR far less than adding a glare shield does.</p>
 
 <h2 id="false-color">Reading false color maps</h2>
 
@@ -543,6 +707,36 @@ dateModified: "2026-12-19"
       <div class="faq-item">
         <h3>Why does my DIALux result differ from site measurements?</h3>
         <p>Common causes are wrong reflectance values, a missing maintenance factor, actual finishes differing from the model, driver output tolerance and light loss from dirt. Commissioning measurements should be compared using the same calculation grid and conditions.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Is DIALux free to use?</h3>
+        <p>Yes. DIALux evo is free for personal, educational and commercial use, funded by luminaire manufacturer memberships. The free version includes member luminaires, DWG import, standards-based calculations and PDF documentation; DIALux Pro adds IFC/BIM, non-member luminaire files, Office export and report branding, with a 30-day trial.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>What is DIALux used for?</h3>
+        <p>DIALux is lighting design software used to model indoor and outdoor spaces with real photometric files. It verifies illuminance, uniformity, UGR glare, power density, daylight and energy against standards such as EN 12464-1, CIE 117 and CIE 97, and produces the documentation a specifier submits for approval.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>How do you calculate lux in DIALux?</h3>
+        <p>Multiply the target illuminance by the room area and divide by the delivered lumens per fixture times the utilisation factor and maintenance factor: N = (E &times; A) / (&Phi; &times; UF &times; MF). Then build the room in DIALux evo, set reflectances and a calculation surface at the working plane, place the IES luminaires and read the average, minimum and uniformity from the calculation.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>How does DIALux calculate UGR?</h3>
+        <p>DIALux evo uses the CIE 117 formula: 8 log10[(0.25 / Lb) &times; &Sigma;(L&sup2;&omega;/p&sup2;)], with the observer eye at 1.2 m and background luminance Lb = Eind / &pi;. It compares the result with the area&rsquo;s RUGL limit; UGR tables in datasheets assume a 2 m room and SHR of 0.25 or 1, so use the room calculation for real spaces.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>What is the room index in a lighting calculation?</h3>
+        <p>The room index relates room size to mounting height: k = (L &times; W) / (Hm &times; (L + W)). A 6 &times; 4 m room with Hm = 2.25 m gives k = 1.07, which selects the utilisation-factor row in the photometric table for the given ceiling, wall and floor reflectances.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Does DIALux run on a Mac?</h3>
+        <p>No. DIALux evo runs only on 64-bit Windows 10 and Windows 11; DIAL GmbH does not publish a Mac version. It can be run on a Mac through virtualization such as Parallels or Fusion, but that setup is not supported by DIALux.</p>
       </div>
     </div>
   </article>
