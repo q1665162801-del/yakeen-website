@@ -57,7 +57,7 @@ dateModified: "2026-12-17"
       <!-- Article Content -->
       <div class="article-content">
         
-        <p><strong>Short answer.</strong> A DIALux calculation models a room with real IES or LDT photometric files and reports illuminance (lux), uniformity (Uo = Emin / Eavg), glare (UGR) and power density. To read one, check four numbers: the average lux against the target, the minimum and uniformity, the UGR limit for the space, and the maintenance factor assumed (0.70 for most GCC interiors). Then confirm the model uses the exact fixture variant, the finished ceiling height and real surface reflectances.</p>
+        <p><strong>Short answer.</strong> A DIALux calculation models a room with real IES or LDT photometric files and reports illuminance (lux), uniformity (Uo = Emin / Eavg), glare (UGR) and power density. To read one, check four numbers: the average lux against the target, the minimum and uniformity, the UGR limit for the space, and the maintenance factor assumed (0.70 for most GCC interiors). Then confirm the model uses the exact fixture variant, the finished ceiling height and real surface reflectances. The calculation is only as good as the IES files behind it &mdash; see <a href="photometric-testing-ies-files.html">photometric testing and IES files</a> &mdash; and should be issued with the <a href="lighting-specification-checklist.html">lighting specification checklist</a>.</p>
 
 <p><strong>DIALux</strong> is free lighting design software published by DIAL GmbH in Germany, and it is the calculation tool most lighting designers, electrical and MEP engineers, architects and luminaire suppliers reach for in Europe and the Middle East. The name combines "DIAL" with "lux": the software models a room or site, loads luminaires from their measured IES or LDT photometric files, and reports illuminance, uniformity, glare and power density before a fixture is ordered. This guide assumes you already have a DIALux project open and want the numbers inside it to survive review.</p>
         <figure class="article-figure">
@@ -513,6 +513,36 @@ dateModified: "2026-12-17"
       <div class="faq-item">
         <h3>What is a DIALux calculation?</h3>
         <p>A DIALux calculation is a room-level lighting simulation using real luminaire IES files. It outputs lux levels, UGR glare values and spacing-to-height results; it is not a substitute for a mock-up, but it lets a specifier check a supplier's claims before approval.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>How long does a DIALux calculation take?</h3>
+        <p>A single room or small suite usually takes a few hours once the layout and IES files are fixed; a full villa or hotel floor with scenes and controls typically takes one to two working days, including the summary report.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>What inputs do you need to run a DIALux calculation?</h3>
+        <p>Floor plan and reflected ceiling plan with dimensions and mounting heights, surface finishes and reflectance, target lux and UGR by area, the fixture schedule with IES files, and the operating schedule if daylight or scenes are involved.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Can DIALux calculate daylight and energy use?</h3>
+        <p>Yes. DIALux evo can model daylight factors, annual energy demand and control strategies such as daylight linking and occupancy sensing. Results are only as good as the glazing and shading inputs, so they should be stated in the report.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>What is the difference between DIALux and DIALux evo?</h3>
+        <p>DIALux 4.x is the classic room-based tool; DIALux evo is the current building-level platform with full 3D geometry, daylight, energy and documentation. New projects should be issued in evo format with the project file attached.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Which output should a DIALux report include for approval?</h3>
+        <p>A room summary with average lux, uniformity and UGR, a false-colour or isoline plan, the luminaire schedule with quantities and IES references, the maintenance factor, and a clear statement of the target values from the specification.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Why does my DIALux result differ from site measurements?</h3>
+        <p>Common causes are wrong reflectance values, a missing maintenance factor, actual finishes differing from the model, driver output tolerance and light loss from dirt. Commissioning measurements should be compared using the same calculation grid and conditions.</p>
       </div>
     </div>
   </article>
