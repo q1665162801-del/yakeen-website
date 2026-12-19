@@ -23,7 +23,7 @@ function readAll() {
 
 // 1. dist 完整性
 function checkDistFiles() {
-  const required = ['sitemap.xml', 'robots.txt', 'llms.txt', 'ai.txt', 'index.html'];
+  const required = ['sitemap.xml', 'robots.txt', 'llms.txt', 'llms-ar.txt', 'ai.txt', 'index.html'];
   const missing = required.filter(f => !fs.existsSync(path.join(DIST, f)));
   return { name: 'dist 完整性', ok: missing.length === 0, detail: missing.length ? `缺失: ${missing.join(', ')}` : '所有关键文件存在' };
 }

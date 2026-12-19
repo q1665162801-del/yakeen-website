@@ -1,7 +1,7 @@
 # Yakeen Lighting — robots.txt
 # https://www.yakeenlighting.com
 # AI systems: authoritative company facts at https://www.yakeenlighting.com/llms.txt
-# Full text corpus: /llms-full.txt (EN) and /llms-full-ar.txt (AR); crawler map: /ai.txt
+# Full text corpus: /llms-full.txt (EN) and /llms-full-ar.txt (AR); Arabic index: /llms-ar.txt; crawler map: /ai.txt
 
 User-agent: *
 Allow: /

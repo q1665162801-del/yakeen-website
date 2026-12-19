@@ -127,20 +127,20 @@ function buildPageSchema(fm, base) {
     const isAr = fm.lang === 'ar';
     const topics = [];
     const topicMap = [
-      [/dialux|lighting calculation|photometric|lux|uniformity/, ['Lighting calculations and photometric design', 'حسابات الإضاءة والتصميم الضوئي']],
-      [/saso|saber|g-mark|ecas|esma|moiat|gso|certification|compliance/, ['GCC lighting certification and customs compliance', 'شهادات الإضاءة الخليجية والامتثال الجمركي']],
-      [/hotel|hospitality|resort|mock-up/, ['Hospitality and hotel lighting', 'إضاءة الضيافة والفنادق']],
-      [/mosque|islamic/, ['Mosque and Islamic architectural lighting', 'إضاءة المساجد والعمارة الإسلامية']],
-      [/sustainab|leed|qsas|estidama|energy efficien/, ['Sustainable lighting design', 'تصميم الإضاءة المستدامة']],
-      [/outdoor|landscape|facade|wall wash|bollard|in-ground|pool/, ['Outdoor, facade and landscape lighting', 'الإضاءة الخارجية والواجهات وتنسيق الحدائق']],
-      [/chandelier|pendant|decorative/, ['Chandeliers and decorative lighting', 'الثريات والإضاءة الزخرفية']],
-      [/downlight|spotlight|track|linear|cove|wall.step/, ['Architectural luminaire selection', 'اختيار التركيبات المعمارية']],
-      [/cri|cct|ugr|glare|colour rendering|color rendering/, ['Light quality: CRI, CCT and UGR', 'جودة الضوء: CRI وCCT وUGR']],
-      [/cost|budget|quotation|price|value engineering/, ['Lighting cost and specification budgeting', 'تكلفة الإضاءة وميزانية المواصفات']],
-      [/restaurant|cafe|café|f&b|retail|office/, ['Commercial and F&B lighting', 'إضاءة التجاري والأغذية والمشروبات']],
+      [/dialux|lighting calculation|photometric|lux|uniformity|حساب|حسابات|لوكس|ضوئي|فوتومتري/, ['Lighting calculations and photometric design', 'حسابات الإضاءة والتصميم الضوئي']],
+      [/saso|saber|g-mark|ecas|esma|moiat|gso|certification|compliance|شهاد|سابر|امتثال|جمرك|مطابق/, ['GCC lighting certification and customs compliance', 'شهادات الإضاءة الخليجية والامتثال الجمركي']],
+      [/hotel|hospitality|resort|mock-up|فندق|فنادق|ضيافة|غرفة|منتجع/, ['Hospitality and hotel lighting', 'إضاءة الضيافة والفنادق']],
+      [/mosque|islamic|مسجد|مساجد|إسلام/, ['Mosque and Islamic architectural lighting', 'إضاءة المساجد والعمارة الإسلامية']],
+      [/sustainab|leed|qsas|estidama|energy efficien|استدام|مستدام|طاقة|كفاءة|بيئ/, ['Sustainable lighting design', 'تصميم الإضاءة المستدامة']],
+      [/outdoor|landscape|facade|wall wash|bollard|in-ground|pool|خارجي|حدائق|واجه|لاندسكيب|مسبح|حديقة/, ['Outdoor, facade and landscape lighting', 'الإضاءة الخارجية والواجهات وتنسيق الحدائق']],
+      [/chandelier|pendant|decorative|ثريا|ثريات|معلق|زخرفي|ديكور/, ['Chandeliers and decorative lighting', 'الثريات والإضاءة الزخرفية']],
+      [/downlight|spotlight|track|linear|cove|wall.step|كشاف|كشافات|مدمج|مسار|خطي|كوف|جدار|سبوت/, ['Architectural luminaire selection', 'اختيار التركيبات المعمارية']],
+      [/cri|cct|ugr|glare|colour rendering|color rendering|وهج|تجسيد|ألوان|لون/, ['Light quality: CRI, CCT and UGR', 'جودة الضوء: CRI وCCT وUGR']],
+      [/cost|budget|quotation|price|value engineering|تكلفة|ميزانية|سعر|عرض سعر|توفير/, ['Lighting cost and specification budgeting', 'تكلفة الإضاءة وميزانية المواصفات']],
+      [/restaurant|cafe|café|f&b|retail|office|مطعم|مقهى|كافيه|تجزئة|مكتب|تجاري/, ['Commercial and F&B lighting', 'إضاءة التجاري والأغذية والمشروبات']],
     ];
     for (const [re, names] of topicMap) if (hasMeta(re) && topics.length < 5) topics.push(isAr ? names[1] : names[0]);
-    if (!topics.length && fm.articleSection) topics.push(fm.articleSection);
+    if (!topics.length) topics.push(isAr ? 'الإضاءة المعمارية' : (fm.articleSection || 'Architectural lighting'));
     if (topics.length) article.about = topics.map(name => ({ '@type': 'Thing', name }));
 
     const mentions = [];
@@ -186,12 +186,21 @@ function buildPageSchema(fm, base) {
       '@type': 'SpeakableSpecification',
       cssSelector: ['.article-decision-value', '.faq-item p', 'h1'],
     };
-    article.isPartOf = {
-      '@type': 'Blog',
-      '@id': SITE_BASE + 'blog#blog',
-      name: 'Yakeen Lighting Insights',
-      url: SITE_BASE + 'blog',
-    };
+    article.isPartOf = isAr
+      ? {
+          '@type': 'Blog',
+          '@id': SITE_BASE + 'blog/index-ar#blog',
+          name: 'رؤى ياكين للإضاءة',
+          url: SITE_BASE + 'blog/index-ar',
+          inLanguage: 'ar',
+        }
+      : {
+          '@type': 'Blog',
+          '@id': SITE_BASE + 'blog#blog',
+          name: 'Yakeen Lighting Insights',
+          url: SITE_BASE + 'blog',
+          inLanguage: 'en',
+        };
     const wc = (fm._text || '').split(/\s+/).filter(w => /[\u0600-\u06FFA-Za-z0-9]/.test(w)).length;
     if (wc > 50) article.wordCount = wc;
 

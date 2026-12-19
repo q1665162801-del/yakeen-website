@@ -184,6 +184,11 @@ async function build() {
   const { buildLlmsFull } = require('./llms-full');
   buildLlmsFull();
 
+  // Arabic LLM index (companion to llms.txt) — generated before audit so the
+  // head links to /llms-ar.txt resolve during link checking.
+  const { buildLlmsAr } = require('./llms-ar');
+  buildLlmsAr();
+
   // Stats
   const distSize = walkDir(DIST).reduce((sum, f) => sum + fs.statSync(f).size, 0);
 
