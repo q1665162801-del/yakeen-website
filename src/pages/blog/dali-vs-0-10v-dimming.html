@@ -7,7 +7,7 @@ ogImage: "https://www.yakeenlighting.com/images/blog/dali-0-10v-dimming.jpg"
 canonical: "https://www.yakeenlighting.com/blog/dali-vs-0-10v-dimming.html"
 type: "article"
 datePublished: "2026-05-08"
-dateModified: "2026-05-08"
+dateModified: "2026-12-19"
 ---
 <!-- Article Hero -->
   <section class="article-hero">
@@ -179,6 +179,45 @@ dateModified: "2026-05-08"
 <p>At Yakeen, our fixtures support all major control protocols &mdash; 0-10V, DALI, DALI-2, and DMX. We work with lighting designers and MEP engineers to ensure that our fixtures are correctly specified for the chosen control system and that dimming performance, compatibility, and integration are verified before installation.</p>
     
       </div>
+      
+<h2>DALI vs 0-10V: side-by-side comparison</h2>
+<p>Both protocols dim a driver with a low-voltage signal, but they answer different questions. 0-10V answers "how bright should this zone be?" DALI answers "which fixture, at what level, in which scene?"</p>
+<table class="article-table">
+  <thead>
+    <tr><th>Factor</th><th>0-10V</th><th>DALI / DALI-2</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Signal</td><td>Analog voltage, typically 1&ndash;10 V or 0&ndash;10 V</td><td>Digital two-wire bus, polarity-free</td></tr>
+    <tr><td>Addressing</td><td>Per zone or circuit, not per fixture</td><td>Individual fixture addressing, up to 64 per line</td></tr>
+    <tr><td>Dimming floor</td><td>Often 5&ndash;10%, varies by driver</td><td>Typically 0.1&ndash;1% with logarithmic curve</td></tr>
+    <tr><td>Feedback</td><td>None &mdash; one-way signal</td><td>Bidirectional: status, lamp or driver fault, level</td></tr>
+    <tr><td>Wiring</td><td>Control pair per zone, voltage drop matters</td><td>Bus daisy chain or tree, 250 mA PSU per line</td></tr>
+    <tr><td>Scenes and groups</td><td>Through the controller, zone by zone</td><td>Stored in the controller and addressable fixture by fixture</td></tr>
+    <tr><td>Best for</td><td>Simple zones, corridors, small villas, cost-sensitive packages</td><td>Hotels, retail, offices, villas with scene control and diagnostics</td></tr>
+  </tbody>
+</table>
+
+<h2>Wiring and commissioning: what changes on site</h2>
+<p>The protocol decision changes the cable schedule, the control cabinet and the commissioning sequence. These are the items to settle before the first fix.</p>
+<ul>
+  <li><strong>Cable and topology.</strong> 0-10V needs a control pair per zone and is sensitive to voltage drop over long runs; DALI uses a polarity-free bus that can be daisy-chained or branched, with limits on total cable length and voltage drop.</li>
+  <li><strong>Power supply sizing.</strong> A DALI line needs a bus PSU sized for the number of devices and the total current; 0-10V sources must be matched to the driver input type (sink or source).</li>
+  <li><strong>Addressing plan.</strong> DALI commissioning starts with a written addressing plan: fixture numbers, groups, scenes and emergency zones. Without it, the installer invents a scheme that the operator cannot use.</li>
+  <li><strong>Driver compatibility.</strong> Confirm the driver's dimming curve, minimum level and whether it supports DALI-2 and D4i diagnostics before the schedule is frozen.</li>
+  <li><strong>Handover file.</strong> Deliver the addressing table, scene list, controller credentials and a one-page operating guide so the facility team can run the system after handover.</li>
+  <li><strong>Commissioning.</strong> Scene testing and dimming checks follow the <a href="/blog/lighting-commissioning-checklist">lighting commissioning checklist</a>.</li>
+</ul>
+
+<h2>Dimming compatibility with GCC control systems</h2>
+<p>Most GCC projects integrate lighting with a controller, a BMS or a KNX system. The dimming protocol has to fit the wider controls architecture, not sit apart from it.</p>
+<ul>
+  <li><strong>DALI-2 and D4i.</strong> DALI-2 certification covers control gear and control devices; D4i adds diagnostics and energy data inside the driver, which suits large offices and hotel rollouts where fault reporting matters.</li>
+  <li><strong>0-10V with a controller.</strong> Works well where a lighting controller or BMS provides 0-10V outputs per zone; confirm sink or source and the number of channels before ordering.</li>
+  <li><strong>Phase-cut.</strong> Acceptable for simple retrofit dimming, but check flicker and minimum load, especially with low-wattage LED circuits.</li>
+  <li><strong>Gateways.</strong> Where the building uses KNX or a BMS, a DALI gateway or 0-10V output module connects the lighting to the wider system without changing the fixture specification.</li>
+</ul>
+
+
       <h2 id="faq">Frequently Asked Questions</h2>
 
       <div class="faq-item">
@@ -194,6 +233,26 @@ dateModified: "2026-05-08"
       <div class="faq-item">
         <h3>Does the dimming protocol affect compliance?</h3>
         <p>No. The control protocol sits outside the SASO 2902 energy scope and outside the IECEE CB safety scope for the luminaire itself.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>What is the difference between DALI and DALI-2?</h3>
+        <p>DALI is the original digital protocol. DALI-2 adds a certification programme for control devices as well as gear, and defines features such as diagnostics and instance addressing, which makes multi-vendor systems more predictable.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>How many fixtures can one DALI line carry?</h3>
+        <p>Up to 64 individually addressed devices per line, subject to the bus power supply current and cable length limits. Larger installations split into multiple lines with separate power supplies and controllers.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Can 0-10V dim to 1%?</h3>
+        <p>Usually not reliably. Many 0-10V drivers stop around 5&ndash;10% and the low end varies by driver, whereas DALI drivers commonly reach 0.1&ndash;1% with a smooth logarithmic curve. Where a 1% scene matters, specify DALI.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Which dimming protocol should a hotel or villa use?</h3>
+        <p>Use DALI-2 for hotels and larger villas where scene control, individual addressing and diagnostics matter. 0-10V is a reasonable lower-cost choice for simple zones such as corridors, service areas or small villas with basic dimming.</p>
       </div>
 
     </div>
