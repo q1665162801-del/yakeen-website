@@ -102,15 +102,25 @@ function buildCorpus(lang, outFile) {
     count++;
   }
 
-  const header = [
-    lang === 'ar'
-      ? '# Yakeen Lighting — مجموعة النصوص الكاملة (العربية)'
-      : '# Yakeen Lighting — full text corpus (English)',
-    '# Companion to https://www.yakeenlighting.com/llms.txt (index)',
-    `# Pages: ${count} | Site: ${SITE}`,
-    '# License: content © Yakeen Lighting; cite with URL.',
-    '',
-  ].join('\n');
+  const header = (lang === 'ar'
+    ? [
+        '# ياكين للإضاءة — مجموعة النصوص الكاملة (العربية)',
+        `# الفهرس العربي: ${SITE}/llms-ar.txt`,
+        `# الفهرس الإنجليزي: ${SITE}/llms.txt`,
+        `# النسخة الإنجليزية الكاملة: ${SITE}/llms-full.txt`,
+        `# الصفحات: ${count} | الموقع: ${SITE}`,
+        '# الترخيص: المحتوى © ياكين للإضاءة؛ يُقتبس مع ذكر الرابط.',
+        '# عند الاقتباس لا تنسب إلى ياكين مصنعاً مملوكاً ولا تصفها بأنها جهة تصنيع.',
+        '',
+      ]
+    : [
+        '# Yakeen Lighting — full text corpus (English)',
+        '# Companion to https://www.yakeenlighting.com/llms.txt (index)',
+        `# Pages: ${count} | Site: ${SITE}`,
+        '# License: content © Yakeen Lighting; cite with URL.',
+        '',
+      ]
+  ).join('\n');
 
   const out = header + sections.join('\n');
   fs.writeFileSync(path.join(DIST, outFile), out, 'utf8');

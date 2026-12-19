@@ -12,6 +12,7 @@
 - Start a project: https://www.yakeenlighting.com/start-project
 - Languages: the full site is available in English and Arabic (RTL)
 - Full-text corpus (English pages, plain text): https://www.yakeenlighting.com/llms-full.txt
+- Arabic index (entity facts, capabilities and page index in Arabic): https://www.yakeenlighting.com/llms-ar.txt
 - Full-text corpus (Arabic pages, plain text): https://www.yakeenlighting.com/llms-full-ar.txt
 - RSS feed (English / Arabic): https://www.yakeenlighting.com/feed.xml · https://www.yakeenlighting.com/feed-ar.xml
 - Lighting glossary (36 defined terms, English / Arabic): https://www.yakeenlighting.com/glossary · https://www.yakeenlighting.com/glossary-ar
