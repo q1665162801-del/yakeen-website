@@ -374,8 +374,33 @@ dateModified: "2026-12-19"
     </div>
   </section>
 
-  <!-- Hospitality specification and mock-up -->
+  <!-- Guest room control and scene setting -->
   <section class="section section--alt">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-header-left">
+          <div class="section-kicker">Guest room control</div>
+          <h2 class="section-title">Guest room control and scene setting: <em>five scenes, one button.</em></h2>
+          <p class="section-desc">A guest does not evaluate the schedule, the CRI or the beam angle. They press a bedside button and decide whether the room feels right. That is what the control layer has to deliver, and it is settled in the specification long before the mock-up exists.</p>
+        </div>
+      </div>
+
+      <p>A guestroom control scheme needs five scenes and one honest failure mode. The scenes are arrival, relax, reading, work and night, each with a lux level and a colour temperature the brand standard can audit. The failure mode is simpler: the room must never be dark when the guest walks in, and the master switch at bed and door must kill every standby light, including the television and the mirror. Anything less and the room reads as cheap, whatever the fixtures above the ceiling cost.</p>
+
+      <p>The engineering behind those five scenes is mostly protocol and dimming floor. A wired <strong>DALI-2</strong> room controller keeps the scenes inside the drivers, so they still recall when the hotel network is down, and it reaches the 1% floor a night scene needs. A 0-10V room can do neither: no address, no recall, and a floor that usually stops at 5&ndash;10%, which turns the night scene into a dimmed but still bright room. Wireless control is workable in a villa, a heritage property or a room that cannot be recabled, provided the RF survey, the battery schedule and an exported as-built file are part of the package. <a href="../resources/dali-2-vs-0-10v-hotel-lighting-control.html">DALI-2, 0-10V and wireless compared for hotel rooms</a> sets out the limits, dimming floors and commissioning checks in full.</p>
+
+      <h3>What we record in the mock-up room</h3>
+      <ul>
+        <li>Every scene measured at 100%, 50%, 10% and 1%, with flicker and driver noise checked at the bottom of the range.</li>
+        <li>Master switch-off verified circuit by circuit, including standby loads and the mirror light.</li>
+        <li>Fade times set per zone, so two fixture families never fade at different speeds in one scene.</li>
+        <li>Scene table, addressing plan and a spare driver of the same protocol handed over before the first production release.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Hospitality specification and mock-up -->
+  <section class="section">
     <div class="container">
       <div class="section-header">
         <div class="section-header-left">

@@ -1,0 +1,248 @@
+---
+title: "DALI-2 vs 0-10V vs Wireless: Hotel Lighting Control"
+description: "How to choose hotel lighting control: DALI-2, 0-10V and wireless compared on addressing, dimming floor, emergency testing and commissioning."
+navVariant: "transparent"
+lang: "en"
+ogImage: "https://www.yakeenlighting.com/images/editorial-downlight-detail.jpg"
+canonical: "https://www.yakeenlighting.com/resources/dali-2-vs-0-10v-hotel-lighting-control.html"
+---
+
+<!-- ============================================
+       1. HERO
+       ============================================ -->
+<section class="page-hero alt-hero">
+  <div class="page-hero-bg" style="background-image: url('/images/editorial-downlight-detail.jpg')"></div>
+  <div class="container">
+    <div class="alt-hero-content">
+      <span class="alt-hero-kicker">Lighting Control</span>
+      <h1>DALI-2, 0-10V or wireless.<br><em>Choosing hotel control on evidence.</em></h1>
+      <p class="alt-hero-sub">Guest rooms, restaurants and ballrooms are judged on how the light behaves, not on how the fixture looks in a photograph. This page compares the three control options a hotel project actually shortlists &mdash; on addressing, dimming floor, feedback, emergency testing and what has to happen at commissioning.</p>
+      <div class="alt-hero-actions">
+        <a href="../solutions/hospitality.html" class="btn--gold">Hospitality lighting &rarr;</a>
+        <a href="../start-project.html" class="btn--outline-light">Send your control schedule</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+       2. SHORT ANSWER
+       ============================================ -->
+<section class="section">
+  <div class="container">
+    <div class="article-content">
+
+      <p><strong>Short answer.</strong> Use DALI-2 wherever a guest can see the light change: guest rooms, restaurants, the lobby, ballrooms. It addresses each fitting individually, keeps 16 scenes inside the driver, tells the control system when a driver or a battery has failed, and it carries emergency self-test results on the same bus. Use 0-10V only for simple dimming where nobody will ever ask for an address or a scene, such as a cove run or a plant room. Use wireless where the control cable cannot be installed, and treat the RF survey, the battery replacements and the support contract as part of the cost. The mistake that costs the most is choosing on the price of the controller instead of on the dimming floor and the fault reporting the operator will live with for the next decade.</p>
+
+      <h2 id="compared">The three options at a glance</h2>
+
+      <p>The table states what each option can and cannot do. The numbers are the limits published in the standards and in the manufacturer documentation that the certification is based on.</p>
+
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Option</th>
+            <th>Wiring</th>
+            <th>Feedback</th>
+            <th>Addressing</th>
+            <th>Typical dimming floor</th>
+            <th>Where it fits</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>DALI-2 (IEC 62386)</td><td>Two-core mains-rated control cable, polarity-free, 16 V bus</td><td>Two-way: driver status, lamp and battery failures, sensor values</td><td>64 control-gear addresses and 64 control-device addresses per line, 16 groups, 16 scenes</td><td>1% typical; logarithmic curve, driver-dependent below that</td><td>Guest rooms, restaurants, lobbies, ballrooms, any zone with scene recall</td></tr>
+          <tr><td>0-10V</td><td>Separate low-voltage pair alongside mains; polarity matters</td><td>None; commands only</td><td>None; one circuit is one channel</td><td>5&ndash;10% typical, because 1 V often equals 10%</td><td>Cove runs, signage, plant rooms, single-circuit dimming</td></tr>
+          <tr><td>Wireless (Zigbee, Bluetooth mesh, DALI+)</td><td>No control cable; nodes on radio, or DALI over IPv6 in the case of DALI+</td><td>Two-way where the system supports it</td><td>Per node, held in the application rather than in a wiring schedule</td><td>Driver-dependent, commonly 1&ndash;5%</td><td>Retrofit, heritage buildings, sealed ceilings, villas</td></tr>
+          <tr><td>Phase-cut (TRIAC, leading or trailing edge)</td><td>Existing mains dimmer, no data pair</td><td>None</td><td>None</td><td>5&ndash;20%, often unstable at the bottom</td><td>Replacing an existing dimmer on domestic lamps</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="dali2">DALI-2 in a hotel: what the numbers mean on site</h2>
+
+      <p>DALI-2 is the second generation of the DALI protocol, technically managed in IEC 62386 and certified through DiiA, which registers the test results rather than leaving conformity to the supplier's own declaration. The practical limits matter more than the logo. One line carries 64 control-gear addresses and 64 control-device addresses, 16 groups of fittings and 16 scenes, with a maximum of about 300 m of cable between the furthest devices and a 250 mA bus power supply. A 180-fixture floor therefore needs three lines and three gateway ports, not one; plan that at design stage, because a line that is already full at commissioning cannot be fixed with a software update.</p>
+
+      <ul>
+        <li><strong>Scenes live in the driver.</strong> Scene 1 to 16 are stored in the control gear, so a recall still works when the head-end or the network is down. That is the reason a DALI-2 guest room survives a hotel IT outage and an app-based room often does not.</li>
+        <li><strong>D4i puts the data in the luminaire.</strong> The D4i set of specifications (IEC 62386 Part 250 to 253, with Part 351 for luminaire-mounted control devices) keeps model, power and energy data in the driver, so an asset register or an energy report can be built without adding meters.</li>
+        <li><strong>Emergency testing reports itself.</strong> Self-contained emergency control gear is covered by IEC 62386-202 and reports battery condition and the result of its function test. The monthly and annual test log the operator has to keep is generated by the system instead of walked by an electrician with a clipboard.</li>
+        <li><strong>Input devices are part of the standard.</strong> Push-button couplers, absolute inputs and occupancy sensors are certified under Part 301, 302 and 303, which is why a DALI-2 button plate from one brand can drive a driver from another.</li>
+      </ul>
+
+      <h2 id="010v">0-10V: still correct, in a narrower box</h2>
+
+      <p>The 0-10V interface descends from the 1-10V analogue dimming defined in IEC 60929 Annex E. Two low-voltage wires carry a voltage from the controller to the driver: 10 V is full output, 1 V is the bottom of the range, and 0 V should switch off but often does not. Two details cause most of the trouble. First, sinking and sourcing controllers look identical and are not interchangeable, so a mismatch leaves the circuit at full output or dead. Second, the older standard does not define a reliable off state, so the circuit needs mains switching as well, and a small leakage current can leave lamps glowing at night.</p>
+
+      <p>Where 0-10V is the right answer: a cove run on one contactor, a signage circuit, a plant room, or a small villa where one channel per room is enough. Where it is the wrong answer: any guest room with five scenes, any restaurant that has to reach 1% for the evening, and any zone where the operator wants to know which fitting has failed without sending someone to look. A 0-10V circuit cannot answer that question, because nothing on it can talk back.</p>
+
+      <h2 id="wireless">Wireless: where it earns its place, and where it fails</h2>
+
+      <p>Wireless control covers three different things that are often sold as one: Zigbee, Bluetooth mesh systems such as Casambi, and DALI+ over IPv6 and Thread, which is the DALI Alliance route for carrying DALI commands over an IP network (IEC 62386 Part 104). All three remove the control cable. Only DALI+ keeps the DALI command set, which matters when a project already has a DALI-2 specification.</p>
+
+      <ul>
+        <li><strong>Where it wins.</strong> Heritage buildings where chasing walls is not allowed, sealed or existing ceilings, occupied-room retrofits, and villas where the owner wants to change scenes without an electrician.</li>
+        <li><strong>Radio reality.</strong> A hotel is concrete, steel and guest Wi-Fi. Ask for a site survey with the walls as built, not a range figure from a datasheet, and check the channel plan against the operator's IT policy.</li>
+        <li><strong>Batteries become an O&amp;M line.</strong> Battery-powered sensors and switches create a maintenance schedule with a recurring cost. Wired DALI-2 sensors do not.</li>
+        <li><strong>The scene data has to leave the app.</strong> Insist on an exported as-built file with node addresses, group mapping and scene values. If the project's lighting knowledge only exists inside one installer's phone, the hotel inherits a system it cannot maintain.</li>
+        <li><strong>Continuity and security.</strong> Ask how the brand will be supported in seven years, and whether the hotel group's cybersecurity review accepts a cloud account that controls guest-room lighting.</li>
+      </ul>
+
+      <h2 id="by-area">Which protocol belongs in which hotel area</h2>
+
+      <table class="article-table">
+        <thead>
+          <tr><th>Area</th><th>Recommended control</th><th>Reason</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Guest room and suite</td><td>DALI-2 wired per room, with a room controller</td><td>Five scenes, 1% floor, master switch-off and no dependency on a cloud account</td></tr>
+          <tr><td>Corridor and lift lobby</td><td>DALI-2 with DALI-2 occupancy sensors and a time schedule</td><td>Night mode at 20&ndash;30 lux, and the failing fitting is reported by address</td></tr>
+          <tr><td>Lobby and arrival</td><td>DALI-2 for ambient and feature dimming, DMX where a show is required</td><td>Scene recall for morning, evening and late night, plus dimming of the chandelier</td></tr>
+          <tr><td>Restaurant and bar</td><td>DALI-2, 1% floor</td><td>Table accents and a real evening scene; 0-10V stops too high</td></tr>
+          <tr><td>Ballroom and events</td><td>DMX for effects, DALI-2 for preset scenes</td><td>The room changes several times a day and needs recalled looks, not re-focusing</td></tr>
+          <tr><td>Spa and wellness</td><td>DALI-2 with smooth low-end dimming</td><td>Flicker at 1&ndash;5% is visible in a dim treatment room</td></tr>
+          <tr><td>Exterior and landscape</td><td>DALI-2 with an astronomical time clock</td><td>Curfew scenes without a person switching circuits</td></tr>
+          <tr><td>Back of house and plant</td><td>0-10V or DALI-2 with presence detection</td><td>Simple, sensor-driven and easy to maintain</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="scenes">Guest room scenes: the five that decide the review</h2>
+
+      <p>A guest room is not one light level. It is a short sequence of scenes that a brand auditor will test by walking in and pressing buttons. Write the values into the schedule, then make sure the protocol can actually reach them.</p>
+
+      <table class="article-table">
+        <thead>
+          <tr><th>Scene</th><th>Working values</th><th>What has to happen</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Arrival</td><td>100&ndash;150 lux ambient, 2700K</td><td>Entry, bathroom and one bedside come on with the door or the key card; never a dark room</td></tr>
+          <tr><td>Relax</td><td>50&ndash;100 lux, 2700K fading to 2200K</td><td>Cove and accent only; dim-to-warm rather than a colour change the guest has to think about</td></tr>
+          <tr><td>Reading</td><td>200&ndash;300 lux on the page, 3000K</td><td>Narrow beam aimed at the page, no spill onto the partner</td></tr>
+          <tr><td>Work</td><td>300 lux at the desk, 3000&ndash;3500K</td><td>Task light plus enough ambient to avoid a single bright spot in the room</td></tr>
+          <tr><td>Night</td><td>5&ndash;10 lux path, 2200&ndash;2700K</td><td>Master switch at bed and door kills every standby light, including the TV and the mirror</td></tr>
+        </tbody>
+      </table>
+
+      <p>Two engineering points decide whether those scenes work. The dimming floor has to be 1% on the drivers, because a 10% floor turns the night scene into a bright room. And the CCT bins have to be locked, because a room built in phase two with a different bin will not match the mock-up the brand approved. The <a href="../blog/hotel-mockup-room-lighting-checks.html">mock-up room checklist</a> lists the measurements to record against these scenes.</p>
+
+      <h2 id="floor">Dimming floor, flicker and the complaints nobody traces</h2>
+
+      <p>Most control complaints in hotels are not control faults. They are the bottom of the dimming range. Specify 1% for guest rooms and restaurants, and accept 10% on corridors and back of house. The protocol can go lower than the driver can: a DALI-2 logarithmic curve reaches 0.1% on paper, but the published minimum of the actual driver is what the guest experiences.</p>
+
+      <ul>
+        <li><strong>Flicker.</strong> Low-frequency PWM at low output is visible and measurable. Ask for flicker data for the driver and compare it with the IEEE 1789 recommended practice for the modulation depth and frequency you are being offered.</li>
+        <li><strong>Glow when off.</strong> Common on 0-10V and on shared neutrals; a DALI-2 digital off command avoids it where the wiring allows.</li>
+        <li><strong>Different fade rates.</strong> Two fixture families with different drivers fade at different speeds, which reads as a fault in a lobby scene. Require the same fade time per zone in the schedule.</li>
+        <li><strong>Driver noise.</strong> In a guest room the driver is above the ceiling, near the bed head. Specify quiet drivers and test one at 1% in the mock-up.</li>
+      </ul>
+
+      <h2 id="commissioning">Commissioning and handover</h2>
+
+      <p>The control system is finished on site, not in the factory. Budget the commissioning time and make the documents part of the contract:</p>
+
+      <ol>
+        <li><strong>Addressing plan.</strong> Every line, address, group and scene number written down before the first driver is connected, with 20% of addresses left free on each line.</li>
+        <li><strong>Scene table.</strong> Scene name, levels per circuit, fade time and the area it applies to, signed by the operator, not only by the contractor.</li>
+        <li><strong>Functional test.</strong> Every scene tested at 100%, 50%, 10% and 1%, with flicker and noise checked at the bottom of the range.</li>
+        <li><strong>Emergency test log.</strong> A generated report covering the monthly function test and the annual duration test, handed over with the as-built file.</li>
+        <li><strong>Spares.</strong> Spare drivers of the same protocol and firmware, because a substituted driver can drop out of a certified DALI-2 installation.</li>
+        <li><strong>Training and access.</strong> The operator's team trained on scene recall and fault reading, with administrator access handed over in writing.</li>
+      </ol>
+
+      <h2 id="mistakes">The mistakes that show up after handover</h2>
+
+      <table class="article-table">
+        <thead>
+          <tr><th>Mistake</th><th>What the guest or operator sees</th><th>How to prevent it</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>0-10V specified for guest rooms</td><td>No scene recall, no 1% night level, no fault reporting</td><td>Fix the protocol per zone at design stage</td></tr>
+          <tr><td>DALI-2 line loaded beyond 64 addresses</td><td>A second gateway added late, extra cost and a delay</td><td>Count addresses per floor and per riser on the drawing</td></tr>
+          <tr><td>Scene values never written down</td><td>The approved mock-up cannot be repeated in phase two</td><td>Signed scene table as part of the submittal</td></tr>
+          <tr><td>Wireless chosen without an RF survey</td><td>Nodes that drop out in one wing of the building</td><td>Survey with the walls as built, and a channel plan agreed with IT</td></tr>
+          <tr><td>Emergency circuits mixed into a dimmed group</td><td>Emergency fittings dimmed or switched off in a test</td><td>Separate addressing and a documented failure mode</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="spec">What to write in the specification</h2>
+
+      <p>Four lines in the control section do more than a page of description: the protocol per zone, the dimming floor per zone, the feedback the operator requires, and the documents due at handover. Add the emergency testing method and the integration interface, whether that is a gateway to KNX, BACnet/IP into the BMS, or the operator's own platform. Then check the destination market: a change of driver can move a model outside the registered list for SASO 2902 or MOIAT ECAS, so confirm the variant with the importer before the schedule is frozen. The <a href="gcc-lighting-matrix.html">GCC product and market matrix</a> sets out the route per country, and the <a href="../solutions/hospitality.html">hospitality lighting page</a> covers the area-by-area targets these scenes sit inside.</p>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+       3. FAQ
+       ============================================ -->
+<section class="section faq-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-header-left">
+        <div class="section-kicker">FAQ</div>
+        <h2 class="section-title">Hotel lighting control <em>questions.</em></h2>
+      </div>
+    </div>
+    <div class="faq-grid">
+      <div class="faq-item">
+        <h3>Should a hotel guest room use DALI-2 or 0-10V?</h3>
+        <p>DALI-2, if the room has more than one scene. It addresses each fitting, stores 16 scenes in the driver, reaches a 1% dimming floor and reports a failed driver. 0-10V has no addressing, no feedback and usually stops at 5&ndash;10%, which turns a night scene into a bright room.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How many fittings fit on one DALI-2 line?</h3>
+        <p>64 control-gear addresses and 64 control-device addresses per line, in 16 groups with 16 scenes, with about 300 m of cable between the furthest devices and a 250 mA bus supply. Count the addresses per floor before the drawings are issued and leave spare addresses for later changes.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Is wireless lighting control acceptable in a hotel?</h3>
+        <p>Yes, in defined cases: heritage buildings, sealed ceilings, occupied-room retrofits and villas. It needs an RF survey with the walls as built, a channel plan agreed with the operator's IT team, a battery replacement schedule, an exported as-built file and a support path for the life of the property.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What dimming floor should a hotel specify?</h3>
+        <p>1% for guest rooms, restaurants and spa, and 10% for corridors and back of house. The floor has to be confirmed on the driver datasheet and tested in the mock-up, because the protocol can usually dim lower than the driver can.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How does DALI-2 handle emergency lighting testing?</h3>
+        <p>Self-contained emergency control gear covered by IEC 62386-202 reports battery condition and function-test results over the same bus. The system generates the monthly function test and annual duration test log, and the report is handed over with the as-built file instead of being walked manually.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can DALI-2 connect to KNX or a BMS?</h3>
+        <p>Yes, through a gateway. The project needs a points list and a mapping table that names each group, scene and status value, and one party has to own that mapping through commissioning. Without it, the integration is tested by the contractor and never signed off by the operator.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does changing the control protocol affect GCC certification?</h3>
+        <p>It can. The driver is part of the certified luminaire, so a change of driver or dimming interface can move a model outside the registered list for SASO 2902 or the MOIAT ECAS model list. Confirm the exact variant with the importer of record before the schedule is frozen.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Do you supply fixtures with DALI-2, 0-10V and wireless drivers?</h3>
+        <p>Yes. Downlights, linear systems, track and decorative fixtures are supplied with DALI-2, 0-10V or non-dim drivers as specified, with the protocol, dimming floor and fade time stated per line item. Send the control schedule through the <a href="../start-project.html">project form</a> and we return the driver options per model.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+       4. Related
+       ============================================ -->
+<section class="cluster-block cluster-block--products">
+  <h3>Related engineering pages</h3>
+  <p>The control protocol is one line of the specification. These pages cover the rest.</p>
+  <div class="cluster-links">
+    <a href="../solutions/hospitality.html">Hospitality lighting</a>
+    <a href="../products/downlights/index.html">Anti-glare downlights</a>
+    <a href="../products/linear-lighting/index.html">Linear lighting systems</a>
+    <a href="../blog/hotel-lighting-specification-guide.html">Hotel lighting specification guide</a>
+    <a href="../blog/gcc-hotel-lighting.html">GCC hotel lighting rollout</a>
+    <a href="../blog/lighting-submittal-package-checklist.html">Lighting submittal checklist</a>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-content">
+      <h2 class="cta-title">Specifying control for a <em>hotel?</em></h2>
+      <p class="cta-desc">Send the zone list and the scene requirements. We return fixture options with the driver, protocol and dimming floor for each line.</p>
+      <div class="cta-actions">
+        <a href="../start-project.html" class="btn btn--gold">Start a project &rarr;</a>
+        <a href="index.html" class="btn btn--outline">All resources &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
