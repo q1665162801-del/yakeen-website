@@ -208,7 +208,37 @@ dateModified: "2026-12-19"
 <p>Driver life is a separate question: check the driver datasheet for rated ambient temperature and capacitor life, and confirm it is accessible for replacement. The <a href="/blog/cri-cct-ugr-guide">CRI, CCT and UGR guide</a> covers the colour values inside the LM-79 report.</p>
 
 
+<h2 id="delivery-pack">The IES and LDT delivery pack: what a supplier should hand over</h2>
+
+<p>A photometric file is only useful if it belongs to the fixture being supplied. The delivery pack below is what a specifier can require line by line, and what makes a calculation defensible at submittal stage.</p>
+
+<ul>
+  <li><strong>One file per variant, not one per family.</strong> CCT, wattage, beam angle, lens or louvre all change the distribution. A 3000 K 24&deg; version and a 4000 K 36&deg; version need separate files. If a supplier sends a single IES for a whole range, the range has not been measured.</li>
+  <li><strong>LM-63 IES plus EULUMDAT LDT.</strong> IES is the North American format and the default for DIALux evo, Relux and AGi32; LDT (EULUMDAT) is the European format some consultants still require. Both come from the same goniophotometer run, so supplying both costs nothing and removes a review comment.</li>
+  <li><strong>Absolute photometry, Type C.</strong> For LED luminaires the file must carry absolute candela values, not relative intensity normalised to 1000 lm. A relative file forces the software to rescale and hides the real delivered lumens.</li>
+  <li><strong>The LM-79 summary behind the file.</strong> Total luminous flux, efficacy, CCT, CRI and power are measured values; the IES file is the angular distribution of those values. One without the other cannot be checked.</li>
+  <li><strong>LM-80 and TM-21 for the lifetime claim.</strong> LM-80 covers lumen maintenance of the LED package, TM-21 projects it to the quoted hours. A 50,000 h claim without the two documents is a marketing figure.</li>
+  <li><strong>BIM and drawing data matched to the same variant.</strong> A Revit family or dimensioned drawing with a different cut-out or trim than the tested fixture creates a site problem that no calculation catches.</li>
+</ul>
+
+<p>File naming matters more than it sounds. A pack that arrives as <code>IES_files.zip</code> cannot be audited; a pack named <code>YK-DL150-30K-24D-1000lm.ies</code> can be matched to the schedule in seconds. Ask for the naming convention before the order, not after the calculation fails review.</p>
+
+<h3 id="check-file">How to check a file actually matches the fixture</h3>
+
+<ol>
+  <li>Open the IES in DIALux evo and compare total lumens in the file with the datasheet figure. A gap above 5% means a different variant or a relative file.</li>
+  <li>Check the beam angle at 50% of peak intensity against the specified optic, not against the catalogue photo.</li>
+  <li>Confirm the CCT and CRI fields inside the file, not just in the PDF report.</li>
+  <li>Compare the luminous opening dimensions with the cut-out drawing; a mismatched aperture changes the ceiling interface and the glare result.</li>
+  <li>Run one room at the specified maintenance factor and target lux, and check whether U<sub>0</sub> still meets the standard. Files that only work at a 0.80 maintenance factor usually fail at a realistic 0.70.</li>
+</ol>
+
       <h2 id="faq">Frequently Asked Questions</h2>
+
+      <div class="faq-item">
+        <h3>How do I check that an IES file matches the fixture I ordered?</h3>
+        <p>Open it in DIALux evo and compare the file&rsquo;s total lumens with the datasheet: a gap above 5% means a different variant or a relative (normalised) file. Then check beam angle at 50% of peak, the CCT and CRI fields inside the file, the luminous opening against the cut-out drawing, and whether U<sub>0</sub> still meets the standard at a realistic 0.70 maintenance factor.</p>
+      </div>
 
       <div class="faq-item">
         <h3>What is an IES file?</h3>
