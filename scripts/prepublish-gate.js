@@ -5,6 +5,7 @@
 //   2. 阿语页面深度（AR 正文字数 < EN 65% 视为薄页；EN 有 Short answer 而 AR 没有）
 //   3. 非照明内容混入（鞋类/机械/纺织/皮革等无关品类不得进入标题/描述/标题层级）
 //   4. 身份表述（不得把 Yakeen 写成 manufacturer / 第一人称制造表述）
+//   5. 阿语术语（SASO 2902 等标准号必须拉丁写法，不得用阿语字母拼写标准号）
 
 const fs = require('fs');
 const path = require('path');
@@ -47,10 +48,17 @@ function check(name, hits) {
 }
 
 // 2. FAQ 可见数量 vs FAQPage schema 实体数 + JSON-LD 合法性
+// 可见条数用 build/jsonld.js 的 collectFaqPairs 统计（h3/h4+p、faq-question、
+// summary、accordion 四种结构全覆盖），与 schema 提取器同源；只数 .faq-item
+// 会漏掉整站多数 h3+p 版式的 FAQ 页（2026-12-24 复核发现）。
 {
+  const { collectFaqPairs } = require('../build/jsonld');
   const hits = [];
   for (const p of files) {
-    const visible = (p.html.match(/class="faq-item\b/g) || []).length;
+    const visible = Math.max(
+      collectFaqPairs(p.html).length,
+      (p.html.match(/class="faq-item\b/g) || []).length
+    );
     let entities = 0;
     let hasFaqPage = false;
     for (const m of p.html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
@@ -69,7 +77,9 @@ function check(name, hits) {
       }
     }
     if (visible > 0 && !hasFaqPage) hits.push(`${p.rel}: 可见 FAQ ${visible} 条但无 FAQPage schema`);
-    if (visible > entities) hits.push(`${p.rel}: 可见 FAQ ${visible} 条 > schema ${entities} 条`);
+    if (visible !== entities && (visible > 0 || hasFaqPage)) {
+      hits.push(`${p.rel}: 可见 FAQ ${visible} 条 ≠ schema ${entities} 条`);
+    }
   }
   check('FAQ 可见/Schema 一致性', hits);
 }
@@ -150,6 +160,21 @@ function check(name, hits) {
     }
   }
   check('身份表述（非制造商）', hits);
+}
+
+// 6. 阿语术语 — 标准编号必须拉丁写法（AR-SEO内容原则.md §1）
+// 违规形态：阿语字母拼写的机构名 + 标准号（如「ساسو 2902」）；机构名单独出现
+// （"شهادة ساسو"）是该机构的阿语名称，属允许写法，这里不拦。
+{
+  const hits = [];
+  for (const p of files) {
+    if (!p.rel.endsWith('-ar.html')) continue;
+    for (const m of p.html.matchAll(/[\u0621-\u064A]{0,3}ساسو\s*\d+/g)) {
+      hits.push(`${p.rel}: "${m[0]}" → 应写 SASO 2902`);
+    }
+    if (/علامة جي/.test(p.html)) hits.push(`${p.rel}: "علامة جي" → 应写 علامة G-Mark`);
+  }
+  check('阿语术语（标准号拉丁写法）', hits);
 }
 
 console.log('\n🚦 发布前门禁（dist）\n' + '='.repeat(50));

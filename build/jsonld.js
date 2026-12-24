@@ -600,9 +600,10 @@ module.exports = { buildPageSchema, buildBreadcrumbSchema };
 //   3. a heading (h2/h3) containing "FAQ" or "Frequently Asked"
 // Questions may be marked up as h3 OR h4 (site uses both patterns).
 // Returns an HTML string with the FAQPage JSON-LD script tag, or '' if no FAQ found.
-function extractFaqSchema(html, canonical) {
-  if (!html) return '';
 
+// Locates the FAQ block on a page. Shared with the publish gate so the gate
+// measures exactly the region the schema is built from.
+function findFaqSection(html) {
   let faqSection = '';
 
   // Strategy 1: section with faq in its class
@@ -639,26 +640,28 @@ function extractFaqSchema(html, canonical) {
     }
   }
 
-  if (!faqSection) return '';
+  return faqSection;
+}
 
-  // Extract Q&A pairs: h3 or h4 questions followed by <p> answers
-  // Cap raised from 10 to 40: the hub FAQ pages carry 34 Q&As each, and a
-  // silent 10-pair cap dropped visible answers from the FAQPage schema
-  // (visible/schema mismatch). Keep the schema in lockstep with the page.
-  const MAX_FAQ_PAIRS = 60;
+// Collects every visible Q&A pair in the FAQ block, in page order, without
+// de-duplication or capping. The publish gate compares this count against the
+// FAQPage entity count, so two identical questions on a page surface as a
+// mismatch instead of being silently collapsed by the schema.
+function collectFaqPairs(html) {
+  if (!html) return [];
+  const faqSection = findFaqSection(html);
+  if (!faqSection) return [];
+
   const qaPairs = [];
-  const seenQuestions = new Set();
   const clean = (s) => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
   const addPair = (q, a) => {
     const question = clean(q);
     const answer = clean(a);
     if (!question || !answer || answer.length <= 20) return;
-    if (seenQuestions.has(question)) return;
-    if (qaPairs.length >= MAX_FAQ_PAIRS) return;
-    seenQuestions.add(question);
     qaPairs.push({ question, answer });
   };
 
+  // h3 or h4 questions followed by <p> answers
   const qaRegex = /<(h[34])[^>]*>([\s\S]*?)<\/h[34]>\s*(<p[\s\S]*?<\/p>)/g;
   let match;
   while ((match = qaRegex.exec(faqSection)) !== null) {
@@ -686,6 +689,28 @@ function extractFaqSchema(html, canonical) {
     while ((match = accordionRegex.exec(faqSection)) !== null) {
       addPair(match[1], match[2]);
     }
+  }
+
+  return qaPairs;
+}
+
+function extractFaqSchema(html, canonical) {
+  if (!html) return '';
+
+  const rawPairs = collectFaqPairs(html);
+  if (!rawPairs.length) return '';
+
+  // De-duplicate and cap. Cap raised from 10 to 60: the hub FAQ pages carry
+  // 34 Q&As each, and a silent 10-pair cap dropped visible answers from the
+  // FAQPage schema (visible/schema mismatch). Keep schema in lockstep with page.
+  const MAX_FAQ_PAIRS = 60;
+  const qaPairs = [];
+  const seenQuestions = new Set();
+  for (const pair of rawPairs) {
+    if (qaPairs.length >= MAX_FAQ_PAIRS) break;
+    if (seenQuestions.has(pair.question)) continue;
+    seenQuestions.add(pair.question);
+    qaPairs.push(pair);
   }
 
   if (qaPairs.length < 2) return ''; // Need at least 2 Q&A for a valid FAQPage
@@ -763,4 +788,4 @@ function buildPageImageSchema(fm, canonical) {
   return `<script type="application/ld+json">${JSON.stringify(schema)}</script>`;
 }
 
-module.exports = { buildPageSchema, buildBreadcrumbSchema, extractFaqSchema, buildMarketCertificationSchema, buildPageImageSchema };
+module.exports = { buildPageSchema, buildBreadcrumbSchema, extractFaqSchema, buildMarketCertificationSchema, buildPageImageSchema, findFaqSection, collectFaqPairs };
