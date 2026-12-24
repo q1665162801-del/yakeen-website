@@ -466,6 +466,11 @@
 /kuwait-ar.html                                 /markets/kuwait-ar                                   301
 /oman-ar.html                                   /markets/oman-ar                                     301
 /products/Yakeen-Portfolio-2025.pdf             /resources/                                          301
+# 2026-12-24：Bing 仍按位置 3.67 在给这个 PDF 排名，但线上已是 404。
+# 该文件在 dist 中不存在（唯一 PDF 是 /assets/downloads/gcc-lighting-compliance-checklist.pdf），
+# 死链会持续漏信任，301 到资源中心最接近，避免直接 410 丢掉已有的排名信号。
+/assets/Yakeen-Catalog-2026.pdf                  /resources/                                          301
+/assets/yakeen-catalog-2026.pdf                  /resources/                                          301
 /cdn-cgi/l/email-protection                     /                                                     301
 
 # --- ar/ 产品旧 URL 补充 ---
