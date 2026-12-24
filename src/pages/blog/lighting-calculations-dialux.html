@@ -515,6 +515,42 @@ dateModified: "2026-12-19"
 
 <p>If the result is too high, the fastest fixes are to reduce the luminance of the aperture &mdash; lower output, a deeper recess, a louvre or a honeycomb &mdash; or to raise the background luminance. Moving a row of downlights by 200 mm usually changes UGR far less than adding a glare shield does.</p>
 
+<h2 id="calculation-settings">Calculation settings that decide the result</h2>
+
+<p>Most DIALux questions from specifiers are not about the software but about four settings that move the numbers: the calculation surface, the maintenance factor, the grid resolution, and what happens to light that leaves the modelled room. Check these four before a report leaves the office.</p>
+
+<h3 id="light-level-plan">How to get a light level plan out of DIALux evo</h3>
+
+<p>A light level plan is the drawing that shows illuminance across a surface, together with the grid values behind the colours. The sequence that produces a defensible one: build the room at real dimensions, set the working plane height, define a calculation surface over the whole area rather than only the task zone, load the IES or LDT file for the exact variant being supplied, set the target values for that room type, run the calculation, then export the documentation set &mdash; not a screenshot.</p>
+
+<p>Targets that cover most GCC interiors: 500 lux with U<sub>0</sub> &ge; 0.60 for offices with screen work, 300 lux for general retail, 200 lux for hotel corridors, 100 lux for circulation and back-of-house, 50 lux for car parks. Working plane heights: 0.85 m for offices, 0.75 m for desks and dining tables, 0 m for floors and circulation, 1.2&ndash;1.5 m for vertical wall-wash checks.</p>
+
+<p>The output that survives consultant review contains four items: the false colour plan locked to a fixed scale, the grid values at the worst point rather than the average, a summary table with E<sub>avg</sub>, E<sub>min</sub>, U<sub>0</sub> and UGR per room, and the fixture schedule listing the photometric file names actually used.</p>
+
+<h3 id="settings-that-move-numbers">Which calculation settings change the result most</h3>
+
+<p>Four settings account for most of the difference between two calculations of the same room:</p>
+
+<ul>
+  <li><strong>Maintenance factor.</strong> DIALux defaults to 0.80. In GCC interiors with dusty supply air and cleaning cycles longer than six months, 0.70 is the realistic figure for recessed downlights and 0.60 is not pessimistic for open, upward-facing fixtures. A 0.80 default in a dusty hotel corridor overstates maintained illuminance by roughly 14%.</li>
+  <li><strong>Reflectances.</strong> Software defaults are optimistic. Painted white drywall reads 75&ndash;80%, not 90%; a dark timber floor reads 15&ndash;20%, not 30%. Entering real values typically drops wall illuminance by 10&ndash;20% and changes wall-washer spacing.</li>
+  <li><strong>Grid resolution.</strong> A coarse grid averages the dip between fixtures. Set 0.25 m or finer on task areas: on a 1 m grid a U<sub>0</sub> of 0.65 can be reported for a room that measures 0.45 between rows.</li>
+  <li><strong>Calculation surface coverage.</strong> If the surface stops 500 mm short of the wall, the darkest band &mdash; where desks and bedside tables actually sit &mdash; is never calculated and E<sub>min</sub> is overstated.</li>
+</ul>
+
+<h3 id="light-leakage">Light leakage in DIALux: where the light actually goes</h3>
+
+<p>&ldquo;Light leakage&rdquo; covers four different losses, and they are handled differently:</p>
+
+<ul>
+  <li><strong>Flux leaving the model.</strong> Luminaires placed partly outside the room, or aimed through an atrium opening, emit flux that never lands on a calculated surface. Sum the luminaire flux against the flux received on all surfaces; a gap larger than 10% means geometry, not photometry, is wrong.</li>
+  <li><strong>Cove and indirect losses.</strong> Cove efficiency of 50&ndash;80% is normal, because the cove absorbs and scatters before light reaches the ceiling. A cove model that assumes 100% of the flux arrives overstates ceiling illuminance by a third or more.</li>
+  <li><strong>Spill through glazing.</strong> Facade and garden fixtures aimed toward a window send light into the interior model and inflate interior uniformity. Model exterior and interior as separate calculation tasks.</li>
+  <li><strong>Mounting gaps.</strong> A surface-mounted fixture modelled flush, but installed with a 15&ndash;20 mm shadow gap, loses a few percent of its upward component. On wall washers this shows as a dark line at the ceiling line.</li>
+</ul>
+
+<p>The practical check is a vertical-plane grid on the wall being washed, plus the flux balance. If both agree, the reported values are usually sound; if the flux balance is off by more than 10%, fix the model before quoting the number.</p>
+
 <h2 id="false-color">Reading false color maps</h2>
 
 <p>The false color map is the most useful output in the report and the one most often skipped. A few habits make it readable:</p>
@@ -737,6 +773,21 @@ dateModified: "2026-12-19"
       <div class="faq-item">
         <h3>Does DIALux run on a Mac?</h3>
         <p>No. DIALux evo runs only on 64-bit Windows 10 and Windows 11; DIAL GmbH does not publish a Mac version. It can be run on a Mac through virtualization such as Parallels or Fusion, but that setup is not supported by DIALux.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>How do I get a light level plan out of DIALux evo?</h3>
+        <p>Set the working plane (0.85 m for offices, 0.75 m for desks, 0 m for floors), define a calculation surface across the whole room, load the IES or LDT file for the exact fixture variant, run the calculation, then export the documentation set: false colour plan on a fixed scale, grid values at the worst point, and the summary table with E<sub>avg</sub>, E<sub>min</sub>, U<sub>0</sub> and UGR. A screenshot is not a light level plan.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Which DIALux settings change the result most?</h3>
+        <p>Maintenance factor, reflectances, grid resolution and calculation surface coverage. A 0.80 maintenance factor in a dusty GCC interior overstates maintained illuminance by about 14% against a realistic 0.70; software default reflectances read 10&ndash;20% too high; a 1 m grid can report U<sub>0</sub> = 0.65 for a room that measures 0.45 between fixture rows.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Why does DIALux show less light than expected at walls and edges?</h3>
+        <p>Usually light leakage in the model rather than the fixture. Flux aimed partly outside the room, cove efficiency of 50&ndash;80%, spill through glazing and unfilled 15&ndash;20 mm mounting gaps all remove light before it reaches the surface. Add a vertical-plane grid on the wall and compare total luminaire flux with the flux received; a gap above 10% means the geometry needs fixing.</p>
       </div>
     </div>
   </article>
