@@ -108,7 +108,15 @@ async function main() {
           failures.push(`${page.url} 返回 ${res.status}`);
           break;
         }
-        const live = fingerprint(await res.text());
+        const body = await res.text();
+        // 空页防线（2026-12-16 教训）：Bing 曾在抓取时拿到 200 + 0 字节的响应，
+        // 这类页面在索引里等于空白，会连带降权。指纹相等只能证明「和 dist 一致」，
+        // 证明不了「有内容」——dist 里若生成了空壳，指纹照样相等。所以单独立一条字节下限。
+        if (body.length < 8000) {
+          failures.push(`${page.url} 线上正文仅 ${body.length} 字节，疑似空页`);
+          break;
+        }
+        const live = fingerprint(body);
         if (live === local) break;
         if (attempt === 2) failures.push(`${page.url} 线上正文与 dist 不一致（未部署或被缓存）`);
         else await new Promise((r) => setTimeout(r, 3000));
