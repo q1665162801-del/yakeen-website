@@ -20,25 +20,15 @@ const { EMAIL, PHONE_DISPLAY, PHONE_TEL, WHATSAPP_NUMBER, WHATSAPP_DISPLAY } = r
 //   flat:        page.html            / page-ar.html
 //   nested dir:  products/x/index.html / products/x/index-ar.html
 // Returns page paths (relative to src/pages) AND public URL paths (root-relative).
-// Some Arabic posts were published under a different slug than their English
-// counterpart. Without this table no hreflang is emitted for those pairs, so
-// Google treats them as unrelated pages instead of translations.
-const AR_SLUG_ALIAS = {
-  'blog/hotel-lighting-middle-east.html': 'blog/hotel-middle-east-ar.html',
-  'blog/hotel-lighting-specification-guide.html': 'blog/hotel-lighting-spec-ar.html',
-  'blog/lighting-manama-bahrain.html': 'blog/lighting-manama-ar.html',
-  'blog/lighting-muscat-oman.html': 'blog/lighting-muscat-ar.html',
-  'blog/mosque-lighting-specification-guide.html': 'blog/mosque-lighting-spec-ar.html',
-  'blog/custom-lighting-process-step-by-step.html': 'blog/custom-lighting-process-ar.html',
-  'blog/villa-palace-lighting-specification.html': 'blog/villa-palace-lighting-spec-ar.html',
-  'blog/restaurant-lighting-specification-guide.html': 'blog/restaurant-lighting-spec-ar.html',
-  'blog/retail-lighting-specification-guide.html': 'blog/retail-lighting-spec-ar.html',
-  'blog/how-much-does-architectural-lighting-cost.html': 'blog/how-much-does-lighting-cost-ar.html',
-  'blog/how-long-does-custom-lighting-take.html': 'blog/how-long-does-lighting-last-ar.html',
-  'blog/dali-vs-0-10v-dimming.html': 'blog/dali-vs-0-10v-ar.html',
-  'blog/restaurant-cafe-lighting-design.html': 'blog/restaurant-lighting-design-ar.html',
-  'blog/villa-lighting-design-guide.html': 'blog/villa-lighting-design-ar.html',
-};
+// Historically some Arabic posts were published under a different slug than their
+// English counterpart, and this table existed to pair them for hreflang.
+//
+// 2026-12-26: those 14 short Arabic pages were replaced by full-length translations
+// published under the standard -ar slug (old pages averaged 41% of the English word
+// count, new ones 89%). The old URLs now 301 to the new ones, so the table is empty
+// and every pair resolves by the plain `page.html` ↔ `page-ar.html` rule. Keep the
+// mechanism — it is still the right place to declare a future one-off slug.
+const AR_SLUG_ALIAS = {};
 const AR_SLUG_ALIAS_REV = Object.fromEntries(Object.entries(AR_SLUG_ALIAS).map(([en, ar]) => [ar, en]));
 
 function resolveCounterparts(normPath) {

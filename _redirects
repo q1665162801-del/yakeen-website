@@ -766,3 +766,19 @@
 /products/surface-ceiling-ar         /products/surface-ceiling/index-ar       301
 /products/track-spotlights-ar        /products/track-spotlights/index-ar      301
 /products/wall-step-ar               /products/wall-step/index-ar             301
+
+# 旧短阿语页 → 新长阿语页（2026-12-26 合并重复内容：旧页平均只有英文 41%，新页 89%）
+/blog/hotel-middle-east-ar                  /blog/hotel-lighting-middle-east-ar                    301
+/blog/hotel-lighting-spec-ar                /blog/hotel-lighting-specification-guide-ar            301
+/blog/lighting-manama-ar                    /blog/lighting-manama-bahrain-ar                       301
+/blog/lighting-muscat-ar                    /blog/lighting-muscat-oman-ar                          301
+/blog/mosque-lighting-spec-ar               /blog/mosque-lighting-specification-guide-ar           301
+/blog/custom-lighting-process-ar            /blog/custom-lighting-process-step-by-step-ar          301
+/blog/villa-palace-lighting-spec-ar         /blog/villa-palace-lighting-specification-ar           301
+/blog/restaurant-lighting-spec-ar           /blog/restaurant-lighting-specification-guide-ar       301
+/blog/retail-lighting-spec-ar               /blog/retail-lighting-specification-guide-ar           301
+/blog/how-much-does-lighting-cost-ar        /blog/how-much-does-architectural-lighting-cost-ar      301
+/blog/how-long-does-lighting-last-ar        /blog/how-long-does-custom-lighting-take-ar            301
+/blog/dali-vs-0-10v-ar                      /blog/dali-vs-0-10v-dimming-ar                         301
+/blog/restaurant-lighting-design-ar         /blog/restaurant-cafe-lighting-design-ar               301
+/blog/villa-lighting-design-ar              /blog/villa-lighting-design-guide-ar                   301
