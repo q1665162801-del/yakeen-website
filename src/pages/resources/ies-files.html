@@ -1,0 +1,162 @@
+---
+title: "IES / LDT Pack: What a Submittable File Set Contains"
+description: "A GCC-submittable IES or LDT pack: one file per variant, absolute photometry, integrated flux within 5% of the datasheet, LM-79 traceability, hashed manifest."
+navVariant: "transparent"
+lang: "en"
+ogImage: "https://www.yakeenlighting.com/images/hero-resources-v3.jpg"
+canonical: "https://www.yakeenlighting.com/resources/ies-files.html"
+---
+
+<section class="page-hero alt-hero">
+  <div class="container">
+    <div class="alt-hero-content">
+      <span class="alt-hero-kicker">Photometric Data</span>
+      <h1>IES / LDT pack.<br><em>One file per variant. Checked before it leaves.</em></h1>
+      <p class="alt-hero-sub">A lighting submittal is rejected on the photometric file more often than on the fixture. This page sets out what the pack contains, how the files are named, the five tests each file has to pass, and how the set is issued for the type marks on your schedule.</p>
+      <div class="alt-hero-actions">
+        <a href="../assets/downloads/yakeen-ies-request-sheet-2026.pdf" class="btn--gold">Download the request sheet (PDF) &rarr;</a>
+        <a href="/blog/photometric-curve-vs-ies-file.html" class="btn--outline-light">Curve vs IES file</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="article-content">
+
+      <p><strong>Short answer.</strong> An IES or LDT pack is one photometric file per luminaire variant, measured with absolute photometry, accompanied by the LM-79 report the file came from. It is not a folder of files scraped from a catalogue. A reviewer loads each file into DIALux or Relux, integrates the candela distribution, and compares the result with the lumens printed on the datasheet. If the two disagree by more than a few percent, the submittal comes back.</p>
+
+      <p>That check is why a pack is assembled file by file rather than exported as a batch. Below is what we require before a set is issued, and what we do when a file fails.</p>
+
+      <h2 id="contents">What the pack contains</h2>
+
+      <table class="article-table">
+        <thead>
+          <tr><th>Item</th><th>Format</th><th>What the reviewer checks</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Photometric file</td><td><code>.ies</code> (IES LM-63-2002)</td><td>Absolute candela values, angle grid dense enough for the beam, integrated flux against the datasheet</td></tr>
+          <tr><td>EULUMDAT file</td><td><code>.ldt</code> (EULUMDAT)</td><td>Same measurement in the European format, for Relux and European offices</td></tr>
+          <tr><td>LM-79 report</td><td>PDF</td><td>The same laboratory, the same test date and the same model as the <code>.ies</code> &mdash; this is the traceability link</td></tr>
+          <tr><td>LM-80 data and TM-21 projection</td><td>PDF</td><td>Lumen maintenance on the LED source itself, at the drive current actually used</td></tr>
+          <tr><td>ISTMT</td><td>PDF</td><td>In-situ temperature of the LED board and driver inside the finished luminaire, not on a bare source</td></tr>
+          <tr><td>Manifest</td><td>CSV</td><td>One row per file: type mark, watts, CCT, beam, integrated lumens, byte size, SHA-256 hash</td></tr>
+        </tbody>
+      </table>
+
+      <p>The first three items are the minimum for a lighting submittal. LM-80 and ISTMT are what the laboratory needs to justify the lumen-maintenance figure at the end of the warranty period, and they are the documents most often missing from a set that otherwise looks complete.</p>
+
+      <h2 id="naming">Naming: one line per variant</h2>
+
+      <p>A pack is read by people who did not assemble it. The file name has to answer three questions without opening the file: which type mark, which power, which beam. We use one pattern throughout:</p>
+
+      <table class="article-table">
+        <thead>
+          <tr><th>File</th><th>Type mark</th><th>Power</th><th>CCT</th><th>Beam</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>dl-1-8w-3000k-36d.ies</code></td><td>DL-1</td><td>8 W</td><td>3000 K</td><td>36&deg;</td></tr>
+          <tr><td><code>dl-2-12w-4000k-24d.ies</code></td><td>DL-2</td><td>12 W</td><td>4000 K</td><td>24&deg;</td></tr>
+          <tr><td><code>st-1-15w-2700k-15d.ies</code></td><td>ST-1</td><td>15 W</td><td>2700 K</td><td>15&deg;</td></tr>
+        </tbody>
+      </table>
+
+      <p>Lower case, hyphen separated, no spaces, no Chinese characters, no version suffixes such as <code>final</code> or <code>new</code>. A revision is carried by the pack revision, not by the file name &mdash; otherwise two files called the same thing end up on two reviewers' machines.</p>
+
+      <h2 id="rules">The five tests every file passes before issue</h2>
+
+      <ol>
+        <li><strong>Absolute photometry, not normalised.</strong> The candela values must be the measured values. A file scaled so that its integral equals a round number is worthless for a room calculation, and it is the single easiest thing for a reviewer to detect.</li>
+        <li><strong>One file per variant.</strong> Every power, CCT and beam combination on the schedule gets its own measurement. A family cannot be represented by its middle variant, and an interpolated file must be labelled as interpolated.</li>
+        <li><strong>Integrated flux within 5% of the datasheet.</strong> We integrate the candela distribution over the full sphere and compare it with the nominal lumen figure. Outside 5% either the file or the datasheet is wrong, and the datasheet is what the energy calculation is based on.</li>
+        <li><strong>Same source as the LM-79 report.</strong> Model, test date, laboratory and drive current must match. A file with no report behind it cannot be defended in a review meeting.</li>
+        <li><strong>Angle grid dense enough for the optics.</strong> A narrow beam needs vertical angles closer together than a wide one. Too coarse a grid and the peak intensity is missed, which distorts both the flux and the calculated illuminance.</li>
+      </ol>
+
+      <h2 id="bounce">What makes a file bounce</h2>
+
+      <table class="article-table">
+        <thead>
+          <tr><th>Review comment</th><th>What is usually wrong</th><th>What we issue instead</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Photometry does not reproduce the stated output</td><td>Normalised file, or datasheet lumens quoted from a bare LED source rather than the finished luminaire</td><td>Re-issued file with absolute values and the LM-79 summary table attached</td></tr>
+          <tr><td>File missing for the specified variant</td><td>One file used for the whole family</td><td>One measurement per variant on the schedule, including the low-output ones</td></tr>
+          <tr><td>Beam too wide in the calculation</td><td>Grid too coarse, so peak intensity is smoothed away</td><td>Finer vertical angles around the beam axis</td></tr>
+          <tr><td>Cannot trace the file to a test report</td><td>Report from a different model or an earlier revision</td><td>File and report from the same test, with the model code matched</td></tr>
+          <tr><td>Lumen maintenance claim not supported</td><td>LM-80 data from a different drive current, or no ISTMT</td><td>LM-80 plus TM-21 at the actual current, with the ISTMT report</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="flux">Why the integrated flux is the number that matters</h2>
+
+      <p>Total flux is the sum of intensity over solid angle. In practice that means stepping through every pair of vertical angles, multiplying the average intensity in that band by the solid angle of the band, and adding the horizontal sweep:</p>
+
+      <ul>
+        <li><strong>Solid angle of a band</strong> = |cos&theta;<sub>1</sub> &minus; cos&theta;<sub>2</sub>| &times; &Delta;&phi;, with &theta; measured from nadir.</li>
+        <li><strong>Band flux</strong> = average candela of the four grid corners &times; that solid angle &times; the candela multiplier.</li>
+        <li><strong>Total</strong> = the sum over the whole grid. For a symmetric downward distribution, the bottom hemisphere carries everything and the integral should land on the datasheet figure.</li>
+      </ul>
+
+      <p>Two things commonly break this. A file whose candela multiplier has been altered to make the numbers look better, and a file exported after a re-scale in the design software. Both survive a visual check of the curve and both fail the integral. That is why the manifest records the integrated value per file: a reviewer can reproduce it in a minute and does not have to take our word for it.</p>
+
+      <h2 id="manifest">The manifest, and why each file carries a hash</h2>
+
+      <p>The manifest is a single CSV with one row per file: type mark, watts, CCT, beam, nominal lumens, integrated lumens, the difference between them, grid size, byte size and SHA-256 hash. It exists for one reason &mdash; so that the file a reviewer has on their machine can be proven to be the file that was issued, without another email exchange. When a pack is revised, the hash changes and the revision number changes with it, so two versions cannot be confused in a submittal folder.</p>
+
+      <h2 id="request">Getting the set for your type marks</h2>
+
+      <p>We do not publish a single generic file and invite people to scale it: a file that does not correspond to the specified variant creates more work in review than it saves. Send the type marks from your schedule &mdash; type mark, watts, CCT, beam, and the nominal lumens you have priced against &mdash; and the pack is assembled for those variants, with the LM-79 report behind each one and the manifest included.</p>
+
+      <p>If your schedule is still open, the <a href="lighting-specification-template.html">luminaire schedule and submittal template</a> defines the columns a reviewer expects, and the <a href="../blog/photometric-curve-vs-ies-file.html">curve versus IES file guide</a> explains what a polar curve drawing does and does not prove. The <a href="../assets/downloads/yakeen-ies-request-sheet-2026.pdf">one-page request sheet</a> is the form we send to the production line, and it doubles as the checklist a reviewer can hold us to. To start, <a href="../contact.html">send the schedule line</a> for the variants you are pricing.</p>
+
+      <h2 id="related">Related reference</h2>
+      <ul>
+        <li><a href="../blog/photometric-testing-ies-files.html">Photometric testing and IES files</a> &mdash; how the measurement is made and what the report contains.</li>
+        <li><a href="../blog/photometric-curve-vs-ies-file.html">Photometric curve vs IES file</a> &mdash; why a curve image in a catalogue is not a photometric file.</li>
+        <li><a href="lighting-specification-template.html">Luminaire schedule and submittal template</a> &mdash; the fields a submittal is reviewed against.</li>
+        <li><a href="../glossary.html">Lighting glossary</a> &mdash; LM-63, LM-79, LM-80, TM-21, ISTMT, EULUMDAT, candela and luminous flux.</li>
+        <li><a href="gcc-lighting-reference.html">GCC lighting reference data</a> &mdash; the lux and UGR targets the files are calculated against.</li>
+      </ul>
+
+    </div>
+  </div>
+</section>
+
+<section class="section faq-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-header-left">
+        <div class="section-kicker">FAQ</div>
+        <h2 class="section-title">Questions about IES and LDT files</h2>
+      </div>
+    </div>
+    <div class="faq-grid">
+      <div class="faq-item">
+        <h3>What is the difference between an IES file and an LDT file?</h3>
+        <p>They carry the same measurement in two formats. An IES file follows IES LM-63-2002 and is read by DIALux, Relux, AGi32 and most American and Asian offices. An LDT file follows EULUMDAT and is the native format for many European tools. A submittable pack usually carries both so the reviewer does not have to convert.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does one IES file cover a whole product family?</h3>
+        <p>No. Each power, colour temperature and beam combination is a different optical and thermal result and needs its own measurement. A family represented by one file means the other variants are being calculated from data that was never measured for them.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why does the integrated flux have to match the datasheet?</h3>
+        <p>Because the datasheet lumen figure is what the energy calculation, the lighting power density check and the illuminance levels are all based on. If the file integrates to a different total, the room calculation and the specification disagree, and the reviewer cannot tell which number is real.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What does the -1 in the lumens-per-lamp field mean?</h3>
+        <p>It marks absolute photometry, which is how LM-79 reports luminaires: the candela values are the measured values and total flux is obtained by integrating them, so the header does not declare a lumen total. Seeing -1 is normal and not an error. A normalised file, by contrast, has been scaled so its integral equals a chosen number.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What is the manifest in the pack for?</h3>
+        <p>It lists every file with its type mark, integrated lumens, byte size and SHA-256 hash. It lets a reviewer confirm that the file on their machine is the file that was issued, and it makes two revisions of the same pack impossible to confuse.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can the pack include interpolated photometry?</h3>
+        <p>Yes, if it is labelled as interpolated and the measured variants it was interpolated from are included. Presenting an interpolated file as a measurement is what turns a review comment into a credibility problem.</p>
+      </div>
+    </div>
+  </div>
+</section>
