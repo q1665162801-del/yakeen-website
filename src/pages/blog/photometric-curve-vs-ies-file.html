@@ -1,0 +1,150 @@
+---
+title: "Photometric Curve vs IES File: What GCC Consultants Need"
+description: "Why a photometric curve image fails submittal review while an IES file passes: the 5 checks a consultant runs, and how to verify a file matches your fixture."
+navVariant: "transparent"
+lang: "en"
+ogImage: "https://www.yakeenlighting.com/images/blog/saber-common-mistakes.jpg"
+canonical: "https://www.yakeenlighting.com/blog/photometric-curve-vs-ies-file.html"
+type: "article"
+datePublished: "2026-12-25"
+dateModified: "2026-12-25"
+---
+<!-- Article Hero -->
+  <section class="article-hero">
+    <div class="container">
+      <div class="article-meta">
+        <a href="/blog/index" class="article-breadcrumb">Insights</a>
+        <span class="article-dot">&middot;</span>
+        <span class="article-category">Photometry</span>
+        <span class="article-dot">&middot;</span>
+        <span class="article-read-time">9 min read</span>
+      </div>
+      <h1 class="article-title">Photometric Curve vs IES File: What GCC Consultants Need</h1>
+      <p class="article-subtitle">A curve image tells a reviewer which way the light goes. An IES file lets them recalculate the room. Those are two different documents, and only one of them survives a Gulf submittal review.</p>
+      <div class="article-author">
+        <span>Yakeen Lighting &middot; Engineering desk</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>The difference in one table</h2>
+      <p>Both documents describe the same optic, but they are consumed by different readers and settle different questions.</p>
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>What it is</th>
+            <th>Photometric curve image</th>
+            <th>IES / LDT data file</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Format</td>
+            <td>JPG or PDF pasted into a specification card</td>
+            <td>LM-63 IES or EULUMDAT LDT, a text data file</td>
+          </tr>
+          <tr>
+            <td>Read by</td>
+            <td>The human eye</td>
+            <td>DIALux, Relux, AGi32 and other calculation software</td>
+          </tr>
+          <tr>
+            <td>Answers</td>
+            <td>&ldquo;Does the light go roughly where I expect?&rdquo;</td>
+            <td>&ldquo;What lux, uniformity and UGR will this room have?&rdquo;</td>
+          </tr>
+          <tr>
+            <td>Can be recalculated</td>
+            <td>No</td>
+            <td>Yes, against the project's own rooms and surfaces</td>
+          </tr>
+          <tr>
+            <td>Behaviour in GCC review</td>
+            <td>Accepted as supporting information only</td>
+            <td>Required before the calculation is accepted</td>
+          </tr>
+          <tr>
+            <td>Typical failure</td>
+            <td>Reviewer cannot verify the claims behind the picture</td>
+            <td>File integrates to fewer lumens than the datasheet</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section section-light">
+    <div class="container">
+      <h2>What we actually see in specification documents</h2>
+      <p>This is not a theoretical distinction. In a commercial interior specification we reviewed recently &mdash; ten luminaire types, a full per-type card for each &mdash; all ten cards carried a <em>photometric curve</em> column, and the document contained <strong>no IES or LDT files at all</strong>. The same cards specified light output, colour rendering and IP rating, but the distribution was supplied as a picture.</p>
+      <p>For that project's own review process it was sufficient. For a Gulf consultant it would not be: the calculation has to be re-run in DIALux against the actual room, and a picture cannot be loaded into a calculation. This is one of the most common, most avoidable reasons a submittal is returned &mdash; and it is not a quality problem, it is a document-format problem.</p>
+      <p>We are describing the pattern, not the project: anonymised, because specification documents belong to the parties who commissioned them.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>The five checks a reviewer runs on an IES file</h2>
+      <p>When a file is supplied, it is not simply accepted. It is checked, usually in this order.</p>
+      <h3>1. Does it integrate to the lumens claimed?</h3>
+      <p>Open the file in DIALux or a simple viewer and read the integrated flux. For the variant being offered at that CCT and CRI, it should match the scheduled lumen figure within about five percent. A larger gap means the file describes a different build, and the reviewer will follow the file rather than the datasheet.</p>
+
+      <h3>2. Is the optic the one being supplied?</h3>
+      <p>Beam angle alone is not enough: 36&deg; from a deep reflector, a TIR lens and a zoom optic are three different products with three different distributions. The file has to belong to the optic family in the schedule.</p>
+
+      <h3>3. Are the photometry's own fields consistent?</h3>
+      <p>A file carries its CCT, CRI and sometimes its test date. If the file says 3000K and the schedule says 4000K, the row is unverified regardless of how good the beam looks.</p>
+
+      <h3>4. Is the beam angle what the drawing needs?</h3>
+      <p>Read the half-peak angle from the distribution rather than the marketing number. The measured half-peak angle on a nominal 24&deg; optic is frequently 22&deg; or 27&deg;, and around a reception desk that difference shows up in the wall-wash.</p>
+
+      <h3>5. Does the calculation still pass at maintained values?</h3>
+      <p>Files are tested new. A room calculated at the maintenance factor used in the design &mdash; commonly 0.80 for interior schemes &mdash; must still meet the target. A 300 lux target verified at 0.70 instead of 0.80 can look compliant on paper and fail on site.</p>
+    </div>
+  </section>
+
+  <section class="section section-light">
+    <div class="container">
+      <h2>How files should be delivered</h2>
+      <ul>
+        <li><strong>One file per variant.</strong> CCT, CRI option and optic each create a variant; a single &ldquo;series&rdquo; file cannot serve all of them.</li>
+        <li><strong>Both formats where possible.</strong> LM-63 IES for DIALux and Relux; EULUMDAT LDT where a European or Gulf reviewer asks for it.</li>
+        <li><strong>Absolute photometry, not normalised.</strong> Normalised intensity hides the delivered lumen figure, which is exactly what the reviewer needs.</li>
+        <li><strong>Named to the type mark.</strong> A file called <em>123.ies</em> costs the reviewer minutes per fixture; a file named to the type mark and variant costs seconds.</li>
+        <li><strong>Sent with the schedule, not after approval.</strong> Photometry attached to the row removes an entire round of correspondence.</li>
+      </ul>
+      <p>The calculation side of this is covered in the <a href="/blog/lighting-calculations-dialux">DIALux calculation guide</a>, and the full document sequence is in the <a href="/blog/lighting-submittal-package-checklist">submittal package checklist</a>. If you want to see the format in use, the <a href="/products/downlights/">downlight</a> and <a href="/products/linear-lighting/">linear</a> ranges are specified this way, and the <a href="/blog/luminaire-submittal-review">submittal review guide</a> lists the seven findings that return a package.</p>
+      <p>IES and LDT files are available per model on request, issued against the model and variant rather than as a series drop. <a href="/start-project">Send us the schedule</a> and we will return the photometry with the type marks already matched.</p>
+    </div>
+  </section>
+
+  <section class="section section-light faq-section" id="faq">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">FAQ</div>
+        <h2 class="section-title">IES files &mdash; <em>common questions.</em></h2>
+      </div>
+      <h3>What is an IES file?</h3>
+      <p>An IES file is a photometric data file that records how much light a luminaire emits in each direction, measured on a tested sample. Calculation software reads it to produce lux levels, uniformity and glare values for a specific room, which a curve image cannot do.</p>
+
+      <h3>Is a photometric curve image acceptable in a submittal?</h3>
+      <p>It is accepted as supporting information, not as evidence. Gulf consultants normally require the data file so the calculation can be re-run. A package that supplies only a curve image is commonly returned with a request for the IES file.</p>
+
+      <h3>How can I tell if an IES file matches my fixture?</h3>
+      <p>Read the integrated flux from the file and compare it with the scheduled lumens for that variant; a difference beyond roughly five percent means the file describes another build. Then confirm the CCT and CRI fields inside the file, and read the half-peak angle rather than trusting the nominal beam figure.</p>
+
+      <h3>Should the file be IES or LDT?</h3>
+      <p>LM-63 IES is read by DIALux, Relux and most review workflows. EULUMDAT LDT is still requested in parts of Europe and the Gulf. Supply both where the variant exists, with absolute photometry.</p>
+
+      <h3>How many files do I need for one fixture type?</h3>
+      <p>One per variant: each CCT, each CRI option and each optic. A single file for a whole series cannot represent the options being offered, and reviewers check the variant they are approving.</p>
+
+      <h3>Does the IES file replace a test report?</h3>
+      <p>No. The file is the calculation input; the LM-79 report is the evidence behind it. A complete package carries both, with the LM-80 and TM-21 projection where a lifetime is claimed.</p>
+
+      <h3>Can photometry be issued before the order is placed?</h3>
+      <p>Yes, and it should be. Photometry is issued against the model and variant during tender, so the calculation can be verified before approval rather than after the ceiling closes.</p>
+    </div>
+  </section>
