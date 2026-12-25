@@ -158,6 +158,20 @@ function check(name, hits) {
     for (const phrase of phrases) {
       if (lower.includes(phrase)) hits.push(`${p.rel}: 第一人称 "${phrase}"`);
     }
+
+    // 表格里的「责任方 = 工厂」形态。第一人称列表抓不到这种，但它在合规页面
+    // 里最常见（交付流程表、文件清单表把签发方写成 Factory / المصنع）。
+    // 官方文件名称（Manufacturer DoC / إعلان مطابقة المصنع）和审核流程
+    // （factory audit / تدقيق المصنع）不在此列，所以只匹配「整格只有工厂」和
+    // 「工厂 + 机构」两种形态。
+    const bare = /\<td[^>]*\>\s*(?:<[^>]+>\s*)*(?:Factor(?:y|ies)|المصنع|المصانع)(?:\s*<[^>]+>)*\s*\<\/td\>/gi;
+    for (const m of body.matchAll(bare)) {
+      hits.push(`${p.rel}: 责任方被写成工厂 "${m[0].replace(/<[^>]+>/g, '').trim()}"`);
+    }
+    const plus = /(?:Factor(?:y|ies)|المصنع)\s*\+\s*(?:test|lab|جهة|مختبر)/gi;
+    for (const m of body.matchAll(plus)) {
+      hits.push(`${p.rel}: 自称工厂 "${m[0].replace(/\s+/g, ' ').trim()}"`);
+    }
   }
   check('身份表述（非制造商）', hits);
 }
