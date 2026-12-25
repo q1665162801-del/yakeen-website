@@ -16,7 +16,7 @@ const crypto = require('crypto');
 
 const { DIST } = require('./config');
 
-const HASHED = /^(.*)\.([0-9a-f]{8})(\.(?:jpg|jpeg|png|webp|svg|gif))$/i;
+const HASHED = /^(.*)\.([0-9a-f]{8})(\.(?:jpg|jpeg|png|webp|avif|svg|gif))$/i;
 const TEXT_EXT = new Set(['.html', '.css', '.js', '.webmanifest', '.json', '.txt', '.xml']);
 
 function walk(dir) {

@@ -973,7 +973,7 @@ function runAudit() {
   console.log('\n🔍 Check 15: Hashed image filename ↔ content');
   {
     const imagesDir = path.join(DIST, 'images');
-    const hashedName = /^(.*)\.([0-9a-f]{8})\.(jpg|jpeg|png|webp|svg|gif)$/i;
+    const hashedName = /^(.*)\.([0-9a-f]{8})\.(jpg|jpeg|png|webp|avif|svg|gif)$/i;
     let bad = 0;
     let total = 0;
     if (fs.existsSync(imagesDir)) {

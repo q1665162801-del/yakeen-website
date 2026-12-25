@@ -178,9 +178,9 @@ async function main() {
   for (const page of pages) {
     const html = fs.readFileSync(page.file, 'utf8');
     const raw = [
-      ...[...html.matchAll(/(?:src|href|data-bg(?:-mobile)?|content)="([^"]+\.(?:jpg|jpeg|png|webp|svg|gif))"/gi)].map((m) => m[1]),
+      ...[...html.matchAll(/(?:src|href|data-bg(?:-mobile)?|content)="([^"]+\.(?:jpg|jpeg|png|webp|avif|svg|gif))"/gi)].map((m) => m[1]),
       ...[...html.matchAll(/srcset="([^"]+)"/gi)].flatMap((m) => m[1].split(',').map((s) => s.trim().split(/\s+/)[0])),
-      ...[...html.matchAll(/url\(['"]?([^)'"]+\.(?:jpg|jpeg|png|webp|svg|gif))['"]?\)/gi)].map((m) => m[1]),
+      ...[...html.matchAll(/url\(['"]?([^)'"]+\.(?:jpg|jpeg|png|webp|avif|svg|gif))['"]?\)/gi)].map((m) => m[1]),
     ];
     for (const ref of raw) {
       if (!ref || /^data:/i.test(ref)) continue;
@@ -198,7 +198,7 @@ async function main() {
       const res = await fetch(url, { headers: { 'Cache-Control': 'no-cache' } });
       res.body?.cancel?.();
       if (res.status !== 200) failures.push(`${url} 返回 ${res.status}（引用自 ${from}）`);
-      const isHashed = /\.[0-9a-f]{8}\.(?:jpg|jpeg|png|webp|svg|gif)$/i.test(url);
+      const isHashed = /\.[0-9a-f]{8}\.(?:jpg|jpeg|png|webp|avif|svg|gif)$/i.test(url);
       if (isHashed && !/immutable/.test((res.headers.get('cache-control') || '').toLowerCase())) {
         failures.push(`${url} 缺少 immutable（内容已哈希却只缓存 ${res.headers.get('cache-control')}）`);
       }

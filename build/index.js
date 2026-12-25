@@ -80,6 +80,12 @@ async function build() {
   const { generateMobileHeroes } = require('./hero-mobile');
   await generateMobileHeroes();
 
+  // AVIF siblings for the heavy mobile variants (>=30 KB). Runs on images/
+  // before the static copy so the new files land in dist/ with everything else.
+  console.log('\n🗜️  Generating mobile AVIF variants...');
+  const { generateMobileAvif } = require('./mobile-avif');
+  await generateMobileAvif();
+
   // Copy static asset directories
   for (const dir of STATIC_DIRS) {
     const srcDir = path.join(ROOT, dir);
@@ -155,7 +161,12 @@ async function build() {
 
   // <picture> heroes (home, AR home, 21 articles) never got a preload — the
   // browser only discovered the LCP image after parsing the body. Must run after
-  // hero-webp.js (which claims the .hero-bg pages) and before hash-assets.js.
+  // picture-avif.js (so the preload points at the AVIF the browser will pick)
+  // and before hash-assets.js.
+  console.log('\n🗜️  Injecting mobile AVIF sources...');
+  const { pictureAvif } = require('./picture-avif');
+  pictureAvif();
+
   console.log('\n⚡  Preloading <picture> hero images...');
   const { heroPicturePreload } = require('./hero-picture-preload');
   heroPicturePreload();

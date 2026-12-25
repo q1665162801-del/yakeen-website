@@ -1,0 +1,64 @@
+/**
+ * build/picture-avif.js — 在移动端 <source> 前面插入 AVIF
+ *
+ * 只改一种结构：`<source media="(max-width: 768px)" srcset="x.webp" type="image/webp">`。
+ * 若 images/ 里存在同名 .avif，就在它前面插一条 type="image/avif" 的同尺寸源。
+ * 不支持的浏览器按浏览器的规则直接忽略该 <source>，仍然拿 WebP。
+ *
+ * 必须在 hash-assets.js 之前跑，让新插入的 URL 一起被内容哈希改写。
+ */
+
+const fs = require('fs');
+const path = require('path');
+const { DIST } = require('./config');
+
+function walk(dir, out = []) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) walk(p, out);
+    else if (e.name.endsWith('.html')) out.push(p);
+  }
+  return out;
+}
+
+function avifExists(webpUrl) {
+  const avifUrl = webpUrl.replace(/\.webp$/, '.avif');
+  const rel = avifUrl.replace(/^(\.\.\/)+/, '').replace(/^\//, '');
+  return fs.existsSync(path.join(DIST, rel)) ? avifUrl : null;
+}
+
+const MOBILE_SOURCE = /<source\s+media="\(max-width:\s*768px\)"\s+srcset="([^"]+\.webp)"\s+type="image\/webp"\s*>/g;
+
+function pictureAvif() {
+  if (!fs.existsSync(DIST)) return { injected: 0 };
+
+  let injected = 0;
+  for (const file of walk(DIST)) {
+    const html = fs.readFileSync(file, 'utf-8');
+    if (!html.includes('max-width: 768px')) continue;
+
+    let changed = false;
+    const next = html.replace(MOBILE_SOURCE, (tag, srcset) => {
+      if (/image\/avif/.test(html)) return tag; // 已经升级过
+      const avif = avifExists(srcset);
+      if (!avif) return tag;
+      changed = true;
+      return (
+        `<source media="(max-width: 768px)" srcset="${avif}" type="image/avif">` +
+        `\n    <source media="(max-width: 768px)" srcset="${srcset}" type="image/webp">`
+      );
+    });
+
+    if (changed) {
+      fs.writeFileSync(file, next);
+      injected++;
+    }
+  }
+
+  console.log(`   ✅ ${injected} 个页面插入移动端 AVIF 源`);
+  return { injected };
+}
+
+if (require.main === module) pictureAvif();
+
+module.exports = { pictureAvif };

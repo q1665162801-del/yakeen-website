@@ -36,7 +36,9 @@ function preloadsFor(html) {
   for (const block of pictures) {
     if (!/fetchpriority="high"/.test(block)) continue;
 
-    const mobile = block.match(/<source[^>]*media="\(max-width:\s*768px\)"[^>]*srcset="([^"]+\.webp)"/i);
+    // AVIF 排在 WebP 前面，所以这里优先取 AVIF —— preload 必须指向浏览器
+    // 真正会选中的那个文件，否则等于多下一份。
+    const mobile = block.match(/<source[^>]*media="\(max-width:\s*768px\)"[^>]*srcset="([^"]+\.(?:avif|webp))"/i);
     const desktop = block.match(/<source(?![^>]*media=)[^>]*srcset="([^"]+\.webp)"/i);
 
     if (mobile) {

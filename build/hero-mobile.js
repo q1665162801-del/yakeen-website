@@ -29,12 +29,23 @@ async function processImage(file) {
   const srcPath = path.join(IMG_DIR, file);
   const mobilePath = path.join(IMG_DIR, `${baseName}-mobile.webp`);
 
-  // Skip if mobile version already exists and is newer
+  // Skip if mobile version already exists and is newer — but never accept a
+  // "-mobile" file whose width drifted above the target. One stale 1280px
+  // variant was being grandfathered on the home page (104 KB instead of ~50 KB)
+  // purely because its mtime was newer than the source.
   if (fs.existsSync(mobilePath)) {
     const srcMtime = fs.statSync(srcPath).mtimeMs;
     const mobMtime = fs.statSync(mobilePath).mtimeMs;
     if (mobMtime >= srcMtime) {
-      return { skipped: true, reason: 'up-to-date' };
+      try {
+        const existing = await sharp(mobilePath).metadata();
+        if (existing.width && existing.width <= MOBILE_WIDTH * 1.15) {
+          return { skipped: true, reason: 'up-to-date' };
+        }
+        console.log(`   ↻ ${path.basename(mobilePath)} 宽 ${existing.width}px → 重做为 ${MOBILE_WIDTH}px`);
+      } catch (e) {
+        // 读不出尺寸就当过期处理，重新生成
+      }
     }
   }
 
@@ -85,6 +96,33 @@ async function generateMobileHeroes() {
       skipped++;
     } else if (result.error) {
       console.log(`   ⚠️  ${file}: ${result.error}`);
+    }
+  }
+
+  // 尺寸漂移兜底：<picture> 里当首屏图的 hero 不走 refs.hero，它的 -mobile.webp
+  // 可能来自早期生成（1280px / 104 KB）。这里按尺寸而不是按引用扫一遍，
+  // 凡是宽过 768×1.15 的移动变体一律按原图重做。
+  const drift = [];
+  for (const f of fs.readdirSync(IMG_DIR)) {
+    if (!/-mobile\.webp$/.test(f)) continue;
+    const p = path.join(IMG_DIR, f);
+    try {
+      const meta = await sharp(p).metadata();
+      if (meta.width && meta.width > MOBILE_WIDTH * 1.15) drift.push([f, meta.width]);
+    } catch (e) { /* 读不出尺寸就跳过 */ }
+  }
+  for (const [f, width] of drift) {
+    const stem = f.replace(/-mobile\.webp$/, '');
+    const src = ['.jpg', '.jpeg', '.webp', '.png'].map((e) => path.join(IMG_DIR, stem + e)).find((p) => fs.existsSync(p));
+    if (!src) continue;
+    try {
+      const before = fs.statSync(path.join(IMG_DIR, f)).size;
+      await sharp(src).resize({ width: MOBILE_WIDTH, withoutEnlargement: true }).webp({ quality: 78, effort: 6 }).toFile(path.join(IMG_DIR, f));
+      const after = fs.statSync(path.join(IMG_DIR, f)).size;
+      console.log(`   ↻ ${f} ${width}px → ${MOBILE_WIDTH}px（${Math.round(before / 1024)} KB → ${Math.round(after / 1024)} KB）`);
+      created++;
+    } catch (e) {
+      console.log(`   ⚠️  ${f}: ${e.message}`);
     }
   }
 
