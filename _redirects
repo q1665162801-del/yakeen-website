@@ -755,3 +755,14 @@
 /ar/blog/* /blog/index-ar 301
 /ar/* /index-ar 301
 
+
+# ── Arabic product short paths 2026-12-25 ──
+# 阿语产品页真实路径是 /products/<cat>/index-ar，短路径 /products/<cat>-ar 之前 404。
+# canonical 仍指向 index-ar，这里只补短路径别名，避免破坏已收录路径。
+/products/custom-chandeliers-ar      /products/custom-chandeliers/index-ar    301
+/products/downlights-ar              /products/downlights/index-ar            301
+/products/linear-lighting-ar         /products/linear-lighting/index-ar       301
+/products/outdoor-landscape-ar       /products/outdoor-landscape/index-ar     301
+/products/surface-ceiling-ar         /products/surface-ceiling/index-ar       301
+/products/track-spotlights-ar        /products/track-spotlights/index-ar      301
+/products/wall-step-ar               /products/wall-step/index-ar             301
