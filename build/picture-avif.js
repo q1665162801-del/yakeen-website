@@ -28,6 +28,8 @@ function avifExists(webpUrl) {
 }
 
 const MOBILE_SOURCE = /<source\s+media="\(max-width:\s*768px\)"\s+srcset="([^"]+\.webp)"\s+type="image\/webp"\s*>/g;
+// 桌面源没有 media 属性，srcset 紧跟 <source，这是和移动源唯一可靠的区分点
+const DESKTOP_SOURCE = /<source\s+srcset="([^"]+\.webp)"\s+type="image\/webp"\s*>/g;
 
 function pictureAvif() {
   if (!fs.existsSync(DIST)) return { injected: 0 };
@@ -35,10 +37,12 @@ function pictureAvif() {
   let injected = 0;
   for (const file of walk(DIST)) {
     const html = fs.readFileSync(file, 'utf-8');
-    if (!html.includes('max-width: 768px')) continue;
+    if (!html.includes('type="image/webp"')) continue;
 
     let changed = false;
-    const next = html.replace(MOBILE_SOURCE, (tag, srcset) => {
+
+    // 移动源：插入 768px 的 AVIF
+    let next = html.replace(MOBILE_SOURCE, (tag, srcset) => {
       const avif = avifExists(srcset);
       if (!avif) return tag;
       // Guard 按"这张图"判断，不能按整页判断——hero preload 里的
@@ -52,13 +56,22 @@ function pictureAvif() {
       );
     });
 
+    // 桌面源：插入原宽的 AVIF（桌面与 769–1024px 平板档吃这条）
+    next = next.replace(DESKTOP_SOURCE, (tag, srcset) => {
+      const avif = avifExists(srcset);
+      if (!avif) return tag;
+      if (next.includes(`"${avif}"`)) return tag;
+      changed = true;
+      return `<source srcset="${avif}" type="image/avif">\n    ${tag}`;
+    });
+
     if (changed) {
       fs.writeFileSync(file, next);
       injected++;
     }
   }
 
-  console.log(`   ✅ ${injected} 个页面插入移动端 AVIF 源`);
+  console.log(`   ✅ ${injected} 个页面插入 AVIF 源（移动 + 桌面）`);
   return { injected };
 }
 

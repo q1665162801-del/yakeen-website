@@ -80,11 +80,11 @@ async function build() {
   const { generateMobileHeroes } = require('./hero-mobile');
   await generateMobileHeroes();
 
-  // AVIF siblings for the heavy mobile variants (>=30 KB). Runs on images/
-  // before the static copy so the new files land in dist/ with everything else.
-  console.log('\n🗜️  Generating mobile AVIF variants...');
-  const { generateMobileAvif } = require('./mobile-avif');
-  await generateMobileAvif();
+  // AVIF siblings for mobile (>=30 KB), desktop (>=80 KB) and hero backgrounds.
+  // Runs on images/ before the static copy so the new files land in dist/.
+  console.log('\n🗜️  Generating AVIF variants...');
+  const { generateAvifVariants } = require('./avif-variants');
+  await generateAvifVariants();
 
   // Copy static asset directories
   for (const dir of STATIC_DIRS) {
@@ -163,7 +163,7 @@ async function build() {
   // browser only discovered the LCP image after parsing the body. Must run after
   // picture-avif.js (so the preload points at the AVIF the browser will pick)
   // and before hash-assets.js.
-  console.log('\n🗜️  Injecting mobile AVIF sources...');
+  console.log('\n🗜️  Injecting AVIF <source> tags...');
   const { pictureAvif } = require('./picture-avif');
   pictureAvif();
 
