@@ -37,6 +37,29 @@ if (!commitHash) {
   console.warn('   要做到「线上 = 某个 commit」，先 commit 再发布。');
 }
 
+// 硬门禁：源文件必须先提交。
+//
+// 起因：2026-12-26 发现 head.html / head-ar.html 的 sameAs 与 llms.txt 的档案区块
+// 被直接改在上作区就发布了，没经过 commit —— 内容是对的，但 git 历史里查不到这一步，
+// 事后只能靠 diff 反推。部署的每一次都应该对应一个 commit。
+//
+// 只检查源目录，不检查构建产物：build 会重写 llms.txt、ai.txt 和
+// functions/_redirect-map.js（它们被跟踪，因为 Pages Functions 需要），
+// 把它们算进来会让每次正常构建都变成「脏」，门禁就永远误报。
+const WATCHED = 'src build scripts wrangler.toml package.json';
+const dirtySource = git(`status --porcelain -- ${WATCHED}`)
+  .split('\n')
+  .filter((l) => l.trim());
+
+if (dirtySource.length) {
+  console.error('\n✗ 源文件有未提交改动，拒绝部署。');
+  console.error('  线上应当等于某个 commit，否则出问题无法回滚到确切版本。\n');
+  console.error('  待提交的文件：');
+  dirtySource.forEach((l) => console.error('    ' + l));
+  console.error('\n  先 git add + git commit，再重新发布。\n');
+  process.exit(1);
+}
+
 run('npm run build');
 run('npm run gate');
 
