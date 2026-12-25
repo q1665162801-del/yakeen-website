@@ -153,6 +153,13 @@ async function build() {
   const { heroWebpInject } = require('./hero-webp');
   heroWebpInject();
 
+  // <picture> heroes (home, AR home, 21 articles) never got a preload — the
+  // browser only discovered the LCP image after parsing the body. Must run after
+  // hero-webp.js (which claims the .hero-bg pages) and before hash-assets.js.
+  console.log('\n⚡  Preloading <picture> hero images...');
+  const { heroPicturePreload } = require('./hero-picture-preload');
+  heroPicturePreload();
+
   // Mark below-the-fold background images for lazy loading
   console.log('\n🐢  Marking below-the-fold background images for lazy loading...');
   const { bgLazyMark } = require('./bg-lazy');

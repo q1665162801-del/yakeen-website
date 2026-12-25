@@ -349,6 +349,31 @@ function checkTagBalance() {
   };
 }
 
+// 17. 首屏图 preload 覆盖
+// LCP 图没有 preload，浏览器要解析到 <picture>/<img> 才知道下哪一张，移动端
+// 白等一个 RTT。这条检查锁住 build/hero-picture-preload.js 的成果。
+function checkHeroPreload() {
+  const hits = [];
+  (function walk(dir) {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, e.name);
+      if (e.isDirectory()) { walk(p); continue; }
+      if (!e.name.endsWith('.html')) continue;
+      const html = fs.readFileSync(p, 'utf8');
+      if (!/fetchpriority="high"/.test(html)) continue;
+      if (/data-hero-preload/.test(html)) continue;
+      hits.push(path.relative(DIST, p).replace(/\\/g, '/'));
+    }
+  })(DIST);
+  return {
+    name: '首屏图 preload',
+    ok: hits.length === 0,
+    detail: hits.length
+      ? `${hits.length} 页有 fetchpriority=high 首屏图但无 preload: ${hits.slice(0, 5).join('; ')}`
+      : '所有高优先级首屏图都有 preload',
+  };
+}
+
 // 运行全部检查
 const checks = [
   checkDistFiles(),
@@ -367,6 +392,7 @@ const checks = [
   checkDuplicateParagraphs(),
   checkArticleGrid(),
   checkTagBalance(),
+  checkHeroPreload(),
 ];
 
 console.log('\n🔍 全站审计报告\n' + '='.repeat(50));
