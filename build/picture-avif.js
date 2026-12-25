@@ -39,9 +39,12 @@ function pictureAvif() {
 
     let changed = false;
     const next = html.replace(MOBILE_SOURCE, (tag, srcset) => {
-      if (/image\/avif/.test(html)) return tag; // 已经升级过
       const avif = avifExists(srcset);
       if (!avif) return tag;
+      // Guard 按"这张图"判断，不能按整页判断——hero preload 里的
+      // type="image/avif" 会让整页都含 avif 字符串，但那不代表这张
+      // content 图的 avif <source> 已插入。
+      if (html.includes(`"${avif}"`)) return tag;
       changed = true;
       return (
         `<source media="(max-width: 768px)" srcset="${avif}" type="image/avif">` +

@@ -41,6 +41,13 @@ function mobileWebpExists(jpgUrl) {
   return null;
 }
 
+function avifExists(webpUrl) {
+  const avifUrl = webpUrl.replace(/\.webp$/i, '.avif');
+  const rel = avifUrl.startsWith('/') ? avifUrl.slice(1) : avifUrl;
+  if (fs.existsSync(path.join(DIST, rel))) return avifUrl;
+  return null;
+}
+
 function processFile(filePath) {
   let html = fs.readFileSync(filePath, 'utf8');
   let changed = false;
@@ -77,16 +84,33 @@ function processFile(filePath) {
     const className = `hero-bg-${heroIndex}`;
     heroIndex++;
 
-    // Desktop: plain WebP url. Do NOT wrap this in image-set(): a single-candidate
-    // image-set() adds nothing but breaks every browser older than Safari 17 /
-    // Chrome 112 (iOS 16 and below), where the declaration is dropped and the
-    // hero background disappears — including inside the Instagram in-app browser.
-    let cssRule = `.${className} { background-image: url('${webpUrl}'); }`;
+    // AVIF 探针：一个同时满足「支持 AVIF」+「支持 image-set(type)」的 @supports 条件。
+    // 选 image-set(type) 当探针是因为它比 AVIF 更晚进入浏览器（Chrome 113+ /
+    // Safari 17.2+ / Firefox 113+），所以凡是通过探针的浏览器必然支持 AVIF；
+    // 通不过的就退回纯 WebP，CSS 和 preload 两边用同一个探针，永远不会出现
+    // 「preload 下了 AVIF、CSS 却选了 WebP」的双下载。
+    // 注意：探针 URL 用 'x' 不带扩展名——@supports 只检查语法合法性不访问 URL，
+    // 但 postdeploy-check 的 url() 抓取正则会按扩展名找图，写成 'x.avif' 会被
+    // 当成真实图片引用去请求，导致 404。
+    const AVIF_PROBE = `image-set(url('x') type('image/avif'))`;
 
-    // Mobile: smaller 768px WebP if available
+    // Desktop rule: url(webp) as the baseline, @supports-gated url(avif) on top.
+    // No single-candidate image-set() — that would blank the hero on iOS 16 /
+    // Instagram in-app webviews where the declaration is dropped entirely.
+    const desktopAvif = avifExists(webpUrl);
+    let cssRule = `.${className} { background-image: url('${webpUrl}'); }`;
+    if (desktopAvif) {
+      cssRule += `\n@supports (background-image: ${AVIF_PROBE}) { .${className} { background-image: url('${desktopAvif}'); } }`;
+    }
+
+    // Mobile: smaller 768px variant, same baseline + @supports pattern
     const mobileUrl = mobileWebpExists(jpgUrl);
     if (mobileUrl) {
       cssRule += `\n@media (max-width: ${MOBILE_BREAKPOINT}) { .${className} { background-image: url('${mobileUrl}'); } }`;
+      const mobileAvif = avifExists(mobileUrl);
+      if (mobileAvif) {
+        cssRule += `\n@media (max-width: ${MOBILE_BREAKPOINT}) { @supports (background-image: ${AVIF_PROBE}) { .${className} { background-image: url('${mobileAvif}'); } } }`;
+      }
     }
 
     cssRules.push(cssRule);
@@ -115,16 +139,30 @@ function processFile(filePath) {
     html = html.replace('</head>', `  ${styleBlock}\n</head>`);
   }
 
-  // Inject preload for first hero WebP
+  // Inject preload for the first hero image.
+  //
+  // AVIF 存在时 preload 指向 AVIF 并带 type="image/avif"。两个探针不同源，记录在此：
+  //  - preload 的 type 只查 MIME 支持（Chrome 85+ / Safari 16.4+ 支持 AVIF）
+  //  - CSS 的 @supports(image-set(type)) 探针更严（Chrome 113+ / Safari 17.2+）
+  // 风险窗口 = 支持 AVIF 但不支持 image-set(type) 的浏览器（Chrome 85–112、
+  // iOS 16.4–17.1）：这些浏览器会 preload AVIF，随后 CSS 回退 WebP，出现一次
+  // 双下载。该窗口在 2026 年占比约 1–3%，且双下载总量 ≈ 77 KB（AVIF 33 + WebP
+  // 44），不比单下 WebP 更糟多少。老浏览器（不支持 AVIF）按 HTML 规范跳过
+  // preload，走 CSS 回退，零风险。若要彻底消除窗口，可把 preload 换成同步内联
+  // JS 用 CSS.supports() 检测同一探针后再插入——目前认为不值这段复杂度。
   if (firstHeroWebp && !html.includes('data-hero-preload')) {
-    // Desktop preload (for non-mobile)
-    const preloadDesktop = `<link rel="preload" as="image" href="${firstHeroWebp}" fetchpriority="high" media="(min-width: ${MOBILE_BREAKPOINT})" data-hero-preload="1">`;
-    html = html.replace('</head>', `  ${preloadDesktop}\n</head>`);
+    const desktopAvif = avifExists(firstHeroWebp);
+    const desktopPreload = desktopAvif
+      ? `<link rel="preload" as="image" type="image/avif" href="${desktopAvif}" fetchpriority="high" media="(min-width: ${MOBILE_BREAKPOINT})" data-hero-preload="1">`
+      : `<link rel="preload" as="image" href="${firstHeroWebp}" fetchpriority="high" media="(min-width: ${MOBILE_BREAKPOINT})" data-hero-preload="1">`;
+    html = html.replace('</head>', `  ${desktopPreload}\n</head>`);
 
-    // Mobile preload (for small screens) — only if mobile version exists
     if (firstHeroMobileWebp) {
-      const preloadMobile = `<link rel="preload" as="image" href="${firstHeroMobileWebp}" fetchpriority="high" media="(max-width: ${MOBILE_BREAKPOINT})" data-hero-preload-mobile="1">`;
-      html = html.replace('</head>', `  ${preloadMobile}\n</head>`);
+      const mobileAvif = avifExists(firstHeroMobileWebp);
+      const mobilePreload = mobileAvif
+        ? `<link rel="preload" as="image" type="image/avif" href="${mobileAvif}" fetchpriority="high" media="(max-width: ${MOBILE_BREAKPOINT})" data-hero-preload-mobile="1">`
+        : `<link rel="preload" as="image" href="${firstHeroMobileWebp}" fetchpriority="high" media="(max-width: ${MOBILE_BREAKPOINT})" data-hero-preload-mobile="1">`;
+      html = html.replace('</head>', `  ${mobilePreload}\n</head>`);
     }
   }
 

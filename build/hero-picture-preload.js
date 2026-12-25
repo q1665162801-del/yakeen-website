@@ -42,13 +42,19 @@ function preloadsFor(html) {
     const desktop = block.match(/<source(?![^>]*media=)[^>]*srcset="([^"]+\.webp)"/i);
 
     if (mobile) {
+      // AVIF preload 必须带 type：不支持的浏览器按 HTML 规范跳过这条 preload，
+      // picture 里的 <source type="image/avif"> 也会被同一个浏览器忽略，
+      // 两边一致回退到 WebP。不带 type 老浏览器会下了 AVIF 解码失败，
+      // picture 又回退 WebP，变成双下载。
+      const typeAttr = /\.avif$/i.test(mobile[1]) ? ' type="image/avif"' : '';
       tags.push(
-        `  <link rel="preload" as="image" href="${mobile[1]}" fetchpriority="high" media="(max-width: 768px)" data-hero-preload-mobile="1">`
+        `  <link rel="preload" as="image"${typeAttr} href="${mobile[1]}" fetchpriority="high" media="(max-width: 768px)" data-hero-preload-mobile="1">`
       );
     }
     if (desktop) {
+      const typeAttr = /\.avif$/i.test(desktop[1]) ? ' type="image/avif"' : '';
       tags.push(
-        `  <link rel="preload" as="image" href="${desktop[1]}" fetchpriority="high" media="(min-width: 768px)" data-hero-preload="1">`
+        `  <link rel="preload" as="image"${typeAttr} href="${desktop[1]}" fetchpriority="high" media="(min-width: 768px)" data-hero-preload="1">`
       );
     }
     break; // 一页只有一个 LCP 图
