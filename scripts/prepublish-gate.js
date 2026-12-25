@@ -152,6 +152,16 @@ function check(name, hits) {
   for (const p of files) {
     const body = p.html.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ');
     for (const m of body.matchAll(/\byakeen\b[^<>\n]{0,40}\bmanufacturers?\b|\bmanufacturers?\b[^<>\n]{0,20}\byakeen\b/gi)) {
+      // 与 build/audit.js 一致：仅豁免问题标题 + 紧邻答案明确否认的 FAQ。
+      const headingOpen = body.lastIndexOf('<h3', m.index);
+      const previousHeadingClose = body.lastIndexOf('</h3>', m.index);
+      const headingClose = body.indexOf('</h3>', m.index);
+      if (headingOpen > previousHeadingClose && headingClose !== -1) {
+        const heading = body.slice(headingOpen, headingClose);
+        const answer = body.slice(headingClose + 5).match(/^\s*<p\b[^>]*>([\s\S]*?)<\/p>/i);
+        const answerText = answer && answer[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+        if (/[?؟]/.test(heading) && answerText && /^(?:no\b|لا(?=\s|،|\.|,|:)|ليست?(?=\s|،|\.|,|:))/i.test(answerText)) continue;
+      }
       hits.push(`${p.rel}: "${m[0].replace(/\s+/g, ' ').trim().slice(0, 80)}"`);
     }
     const lower = p.html.toLowerCase();
