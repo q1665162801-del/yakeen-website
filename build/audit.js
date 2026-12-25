@@ -131,9 +131,19 @@ function checkIdentityClaims() {
       const c = html.match(/<link rel="canonical" href="([^"]+)"/);
       if (c && /manufacturer/i.test(c[1])) hits.push(rel + ' → canonical 含 manufacturer: ' + c[1]);
       // 8c. 正文第三人称身份标签 — "Yakeen ... manufacturer" / "manufacturer ... Yakeen"
-      // 近距离同现即视为身份声明：AI 抽取不会区分语境、对比对象与引号归属。
+      // 近距离同现默认视为身份声明。唯一豁免：FAQ 的问题标题，且紧跟的答案
+      // 以明确否认开头（"Is Yakeen ...? No."），避免把辟谣误记为自称。
       const bodyText = html.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ');
       for (const m of bodyText.matchAll(/\byakeen\b[^<>\n]{0,40}\bmanufacturers?\b|\bmanufacturers?\b[^<>\n]{0,20}\byakeen\b/gi)) {
+        const headingOpen = bodyText.lastIndexOf('<h3', m.index);
+        const previousHeadingClose = bodyText.lastIndexOf('</h3>', m.index);
+        const headingClose = bodyText.indexOf('</h3>', m.index);
+        if (headingOpen > previousHeadingClose && headingClose !== -1) {
+          const heading = bodyText.slice(headingOpen, headingClose);
+          const answer = bodyText.slice(headingClose + 5).match(/^\s*<p\b[^>]*>([\s\S]*?)<\/p>/i);
+          const answerText = answer && answer[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+          if (/[?؟]/.test(heading) && answerText && /^(?:no\b|لا(?=\s|،|\.|,|:)|ليست?(?=\s|،|\.|,|:))/i.test(answerText)) continue;
+        }
         hits.push(rel + ' → 正文: "' + m[0].replace(/\s+/g, ' ').trim().slice(0, 90) + '"');
       }
     }
