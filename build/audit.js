@@ -385,6 +385,39 @@ function checkHeroPreload() {
 }
 
 // 运行全部检查
+// 18. 合规宣称 —— 历史页面长期残留、而原有 17 项检查全部漏掉的五类问题。
+// 只拦截“以我们为主体”的断言；博客里的行业通识（Typical programme、证书有效期、
+// 海运周期、对别人产品的评价）不在拦截范围。
+function checkComplianceClaims() {
+  const rules = [
+    ['认证自称', /\b(?:G-Mark|KUCAS|DGSM|ECAS|MOIAT|SASO(?:\s*2902)?)\s+(?:Certified|Approved)\b/gi],
+    ['完全认证宣称', /\bfully certified\b/gi],
+    ['SABER 注册自称', /\bSABER\s+Registered\b/gi],
+    ['无依据固定质保年限', /\b5\s*[–-]\s*8\s*yr\b/gi],
+    ['我们承诺固定交期', /\bwe\s+(?:typically\s+)?(?:deliver|ship)\b[^.<]{0,80}?\bin\s+\d+\s*[–-]?\s*\d*\s*(?:weeks|days)\b/gi],
+  ];
+  const hits = [];
+  (function walk(dir) {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, e.name);
+      if (e.isDirectory()) { walk(p); continue; }
+      if (!e.name.endsWith('.html')) continue;
+      const rel = path.relative(DIST, p);
+      const html = fs.readFileSync(p, 'utf8').replace(/<script[\s\S]*?<\/script>/gi, ' ');
+      for (const [label, re] of rules) {
+        re.lastIndex = 0;
+        const m = html.match(re);
+        if (m) hits.push(`${rel} → ${label}: "${m[0].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 70)}"`);
+      }
+    }
+  })(DIST);
+  return {
+    name: '合规宣称（认证/质保/交期）',
+    ok: hits.length === 0,
+    detail: hits.length ? `${hits.length} 处: ${hits.slice(0, 3).join('; ')}` : '无认证自称、固定质保年限或固定交期承诺',
+  };
+}
+
 const checks = [
   checkDistFiles(),
   checkWholesaleWords(),
@@ -403,6 +436,7 @@ const checks = [
   checkArticleGrid(),
   checkTagBalance(),
   checkHeroPreload(),
+  checkComplianceClaims(),
 ];
 
 console.log('\n🔍 全站审计报告\n' + '='.repeat(50));
