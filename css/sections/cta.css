@@ -78,6 +78,17 @@
   margin-left: 2px;
 }
 
+/* Optional fields stay labelled as such: a buyer deciding whether to fill the
+   form should see at a glance that only three fields are mandatory. */
+.form-label .form-optional {
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 12px;
+  color: var(--color-text-muted);
+  margin-left: 6px;
+}
+
 .form-input, .form-select, .form-textarea {
   width: 100%;
   padding: 12px 16px;

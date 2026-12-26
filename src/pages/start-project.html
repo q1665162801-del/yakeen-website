@@ -1,6 +1,6 @@
 ---
-title: "Request a Lighting Quote | Yakeen Lighting — GCC Projects"
-description: "Tell us about your project — drawings, specifications or a concept sketch. We return a specification package with product recommendations and lead time."
+title: "Lighting Quote Request — GCC Projects | Yakeen Lighting"
+description: "Send drawings, a BOQ or a concept sketch. An engineer reviews the scope and returns one document: model schedule, compliance route and one price."
 navVariant: "transparent"
 lang: "en"
 canonical: "https://www.yakeenlighting.com/start-project.html"
@@ -14,29 +14,30 @@ canonical: "https://www.yakeenlighting.com/start-project.html"
         <div class="eyebrow">Start Your Project</div>
         <h1>Custom architectural lighting for GCC projects. <em>Engineer-led specification review.</em></h1>
         <p>
-          Send us your project details &mdash; drawings, specifications, or even just a concept sketch. 
-          We'll return a full specification package with product recommendations, technical data, and lead time.
+          Send drawings, a BOQ, or a concept sketch. One engineer reads it and returns a single document:
+          the scope split by category, a model schedule with IES and DIALux notes, the compliance route
+          for your market, and one price for the package.
         </p>
         <div class="quote-timeline">
           <div class="quote-step">
             <div class="quote-step-icon">1</div>
             <div class="quote-step-text">
               <strong>Submit Details</strong>
-              <span>Fill in the form below</span>
+              <span>Form first, then files on WhatsApp</span>
             </div>
           </div>
           <div class="quote-step">
             <div class="quote-step-icon">2</div>
             <div class="quote-step-text">
               <strong>We Review</strong>
-              <span>Prompt, personal</span>
+              <span>Scope, quantities, compliance route</span>
             </div>
           </div>
           <div class="quote-step">
             <div class="quote-step-icon">3</div>
             <div class="quote-step-text">
               <strong>Receive Proposal</strong>
-              <span>Engineer-led spec review</span>
+              <span>One document, one price</span>
             </div>
           </div>
         </div>
@@ -57,33 +58,56 @@ canonical: "https://www.yakeenlighting.com/start-project.html"
             <input type="text" name="_yk_ref_code" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
             <input type="hidden" name="form_type" value="inquiry">
             
-            <div class="form-group">
-              <label for="form-name" class="form-label">Your Name <span class="req" aria-hidden="true">*</span></label>
-              <input type="text" id="form-name" name="name" class="form-input" placeholder="Your name" required aria-required="true">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="form-name" class="form-label">Your Name <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="form-name" name="name" class="form-input" placeholder="Your name" required aria-required="true">
+              </div>
+
+              <div class="form-group">
+                <label for="form-email" class="form-label">Email <span class="req" aria-hidden="true">*</span></label>
+                <input type="email" id="form-email" name="email" class="form-input" placeholder="you@company.com" required aria-required="true">
+              </div>
             </div>
             
-            <div class="form-group">
-              <label for="form-email" class="form-label">Email <span class="req" aria-hidden="true">*</span></label>
-              <input type="email" id="form-email" name="email" class="form-input" placeholder="you@company.com" required aria-required="true">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="form-country" class="form-label">Country / Region <span class="req" aria-hidden="true">*</span></label>
+                <select id="form-country" name="country" class="form-select" required aria-required="true">
+                  <option value="">Where is your project?</option>
+                  <option>Saudi Arabia</option>
+                  <option>United Arab Emirates</option>
+                  <option>Qatar</option>
+                  <option>Kuwait</option>
+                  <option>Oman</option>
+                  <option>Bahrain</option>
+                  <option>Other</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="form-phone" class="form-label">Phone / WhatsApp <span class="form-optional">optional</span></label>
+                <input type="tel" id="form-phone" name="phone" class="form-input" placeholder="+966 …" autocomplete="tel">
+              </div>
             </div>
-            
+
             <div class="form-group">
-              <label for="form-country" class="form-label">Country / Region <span class="req" aria-hidden="true">*</span></label>
-              <select id="form-country" name="country" class="form-select" required aria-required="true">
-                <option value="">Where is your project?</option>
-                <option>Saudi Arabia</option>
-                <option>United Arab Emirates</option>
-                <option>Qatar</option>
-                <option>Kuwait</option>
-                <option>Oman</option>
-                <option>Bahrain</option>
-                <option>Other</option>
+              <label for="form-type" class="form-label">Project type <span class="form-optional">optional</span></label>
+              <select id="form-type" name="project_type" class="form-select">
+                <option value="">Not sure yet — that's fine</option>
+                <option value="villa">Villa or palace</option>
+                <option value="hotel">Hotel or hospitality</option>
+                <option value="mosque">Mosque</option>
+                <option value="retail">Retail or restaurant</option>
+                <option value="facade">Facade or landscape</option>
+                <option value="office">Office or commercial</option>
+                <option value="other">Other</option>
               </select>
             </div>
             
             <div class="form-group">
-              <label for="form-message" class="form-label">Tell us about your project <span class="req" aria-hidden="true">*</span></label>
-              <textarea id="form-message" name="message" class="form-textarea" placeholder="A few words about your project &mdash; what do you need, when do you need it, and what's the approximate scope?..." required aria-required="true" rows="5"></textarea>
+              <label for="form-message" class="form-label">What is in scope <span class="req" aria-hidden="true">*</span></label>
+              <textarea id="form-message" name="message" class="form-textarea" placeholder="Project name and city, the rooms or areas in scope, ceiling heights, and the date you need the material on site. Rough numbers are enough — we ask for the rest." required aria-required="true" rows="5"></textarea>
             </div>
             
             <button type="submit" class="submit-btn">
@@ -91,8 +115,9 @@ canonical: "https://www.yakeenlighting.com/start-project.html"
             </button>
             
             <p class="form-note">
-              Prefer email? Write to <a href="mailto:{{EMAIL}}"><strong>{{EMAIL}}</strong></a> directly.
-              <br>Our engineers respond personally.
+              No drawings yet? A room list and a ceiling height are enough to start.<br>
+              An engineer reads every inquiry and replies personally. If we are not the right fit, we say so.<br>
+              Prefer email? Write to <a href="mailto:{{EMAIL}}"><strong>{{EMAIL}}</strong></a>.
             </p>
           </form>
           
@@ -107,31 +132,30 @@ canonical: "https://www.yakeenlighting.com/start-project.html"
         <div class="quote-sidebar">
           
           <div class="sidebar-card">
-            <h3>What you get</h3>
+            <h4>What comes back</h4>
             <ul class="sidebar-list">
-              <li>Detailed specification package</li>
-              <li>Product recommendations</li>
-              <li>Photometric data if needed</li>
-              <li>Lead time estimate</li>
-              <li>Shipping &amp; logistics options</li>
-              <li>Refundable sample deposit</li>
+              <li>One document: scope split by category</li>
+              <li>Model schedule, with IES and DIALux notes</li>
+              <li>Quantities checked against your drawings</li>
+              <li>Compliance route for your market</li>
+              <li>One price for the package, delivery schedule included</li>
+              <li>Sample or mock-up approved before production</li>
             </ul>
           </div>
           
           <div class="sidebar-card">
-            <h3>Quality Guarantee</h3>
+            <h4>Who you are dealing with</h4>
             <ul class="sidebar-list">
-              <li>Premium Cree / Lumileds LEDs</li>
-              <li>Project warranty — typically 5 yrs, up to 8</li>
-              <li>Batch QC review before shipping</li>
-              <li>SASO 2902 &amp; G-Mark (factory-held)</li>
-              <li>IEC 60598 compliant</li>
-              <li>LM-80 rated components</li>
+              <li>An engineering lighting supplier — we specify, engineer and supply. Production runs at vetted partner facilities.</li>
+              <li>The Declaration of Conformity is issued by the production partner, and travels with the shipment.</li>
+              <li>The PCoC is issued in the SABER platform through your Saudi importer's account, because the importer of record holds that certificate.</li>
+              <li>IEC 60598 test reports and LM-80 data come with the quotation, for the model specified.</li>
+              <li>Mutual NDA on request, before you send confidential drawings.</li>
             </ul>
           </div>
           
           <div class="sidebar-card sidebar-contact">
-            <h3>Prefer direct contact?</h3>
+            <h4>Prefer direct contact?</h4>
             <div class="sidebar-contact-item">
               <div class="sidebar-contact-label">Sales Email</div>
               <div class="sidebar-contact-value">
@@ -145,8 +169,8 @@ canonical: "https://www.yakeenlighting.com/start-project.html"
               </div>
             </div>
             <div class="sidebar-contact-item">
-              <div class="sidebar-contact-label">Response Time</div>
-              <div class="sidebar-contact-value">Direct from engineers</div>
+              <div class="sidebar-contact-label">Who replies</div>
+              <div class="sidebar-contact-value">An engineer, not a call centre</div>
             </div>
           </div>
           
@@ -259,8 +283,12 @@ canonical: "https://www.yakeenlighting.com/start-project.html"
           <p>Yes. Samples carry a refundable deposit, credited toward your production order. Standard samples ship quickly; project and custom sample schedules are confirmed at quotation.</p>
         </div>
         <div class="faq-item reveal">
-          <h3>What certifications do you have?</h3>
-          <p>SASO 2902 energy efficiency, GCC G-Mark, CE, RoHS, and IEC 60598 compliance. We handle SABER registration for Saudi Arabia imports.</p>
+          <h3>What certification documents come with the order?</h3>
+          <p>IEC 60598 test reports and LM-80 data come from the production partner, per model. For Saudi Arabia the shipment needs the SASO 2902 energy-efficiency registration and a PCoC issued in SABER; G-Mark where the Gulf scheme applies; ECAS for the UAE. The Declaration of Conformity is issued by the production partner, and the PCoC is issued through your Saudi importer's SABER account — the importer of record holds it, not us. We prepare the file and tell you which document your customs broker will ask for.</p>
+        </div>
+        <div class="faq-item reveal">
+          <h3>Are you a manufacturer or a supplier?</h3>
+          <p>No. Yakeen is an engineering lighting supplier: we specify, engineer and quality-control the fixtures, and production runs at vetted partner facilities that issue the Declaration of Conformity. Photographs, test reports and audit records relate to those partners, and every quotation names them, so your consultant can verify the trail instead of taking our word for it.</p>
         </div>
         <div class="faq-item reveal">
           <h3>What's the minimum project size?</h3>

@@ -23,6 +23,14 @@
   color: var(--color-gold-primary);
 }
 
+/* Optional-field marker: three required fields should be obvious at a glance,
+   so a buyer is not put off by a form that looks longer than it is. */
+.ar-form-label-opt {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  margin-inline-start: 6px;
+}
+
 .ar-form-input-rtl {
   text-align: right;
 }
