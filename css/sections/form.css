@@ -114,6 +114,7 @@
   margin-bottom: 20px;
 }
 
+.sidebar-card h3,
 .sidebar-card h4 {
   font-family: var(--font-sans);
   font-size: 1.1rem;
