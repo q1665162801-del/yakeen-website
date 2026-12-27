@@ -16,8 +16,11 @@ const { DIST } = require('./config');
 const MOBILE_BREAKPOINT = '768px';
 
 function findHeroBgImages(html) {
-  // Find all hero bg divs with JPG background-image in inline style
-  const re = /<div([^>]*class="[^"]*(?:page-hero-bg|home-hero-bg)[^"]*"[^>]*style="[^"]*background-image:\s*url\(['"]?([^'")]+\.jpg)['"]?\)[^"]*"[^>]*)>/gi;
+  // Find all hero bg divs with a raster background-image in inline style.
+  // WebP is matched too: several heroes ship only as WebP, and skipping them
+  // left the inline style in place (over the inline-style budget) while the
+  // page kept a reference that had no file behind it.
+  const re = /<div([^>]*class="[^"]*(?:page-hero-bg|home-hero-bg)[^"]*"[^>]*style="[^"]*background-image:\s*url\(['"]?([^'")]+\.(?:jpg|jpeg|png|webp))['"]?\)[^"]*"[^>]*)>/gi;
   const results = [];
   let m;
   while ((m = re.exec(html)) !== null) {
