@@ -44,7 +44,9 @@ const LIMITS = {
   resource: 120,
   message: 5000,
   page: 300,
-  elapsed: 10,
+  // Milliseconds since page load; Date.now() differences run to 13 digits, so
+  // a 10-char cap truncated the value and made the reported dwell time wrong.
+  elapsed: 16,
   source: 80,
   medium: 40,
   campaign: 120,
@@ -294,7 +296,13 @@ function internalEmail(lead, kind, unverified) {
   lines.push('Page:     ' + (lead.page || '—'));
   lines.push('Language: ' + lead.lang);
   if (unverified) {
-    lines.push('', 'Turnstile: NOT VERIFIED — delivered via degraded path, page open ' + (lead.elapsed || '?') + 'ms before submit.');
+    const elapsedMs = parseInt(lead.elapsed, 10);
+    // Guard against a stale or truncated value reporting an absurd dwell time.
+    const sane = !isNaN(elapsedMs) && elapsedMs > 0 && elapsedMs < 86400000;
+    const timing = sane
+      ? 'page open ' + Math.round(elapsedMs / 1000) + 's before submit'
+      : 'form script did not run, so timing was not recorded';
+    lines.push('', 'Turnstile: NOT VERIFIED — delivered via degraded checks; ' + timing + '.');
   }
 
   if (lead.message) lines.push('', 'Message:', lead.message);
@@ -605,10 +613,18 @@ export async function onRequestPost(context) {
   if (verdict === 'absent' || verdict === 'fail') {
     // Degraded path: the visitor's network could not run the Turnstile
     // script (e.g. mainland China), a real token aged out, or the token was
-    // rejected. Honeypot was already checked above; now require human-like
-    // time on page and a stricter per-IP ceiling.
-    const elapsed = parseInt(lead.elapsed, 10);
-    if (!elapsed || elapsed < 2000) {
+    // rejected. Honeypot was already checked above; now check human-like
+    // time on page and apply a stricter per-IP ceiling.
+    //
+    // A MISSING elapsed value is not evidence of a bot. It means the form
+    // script never ran (JS blocked, native submit, prerender) — the visitor
+    // still typed a real enquiry. Treating that as "0 ms on page" silently
+    // discarded genuine leads while the client showed a success message.
+    // Only an explicitly measured, sub-2s submission counts as automated.
+    const elapsedRaw = lead.elapsed;
+    const elapsed = typeof elapsedRaw === 'number' ? elapsedRaw : parseInt(elapsedRaw, 10);
+    const measured = elapsedRaw !== undefined && elapsedRaw !== null && elapsedRaw !== '' && !isNaN(elapsed);
+    if (measured && elapsed < 2000) {
       await logLeadEvent(env, 'drop-elapsed', { page: lead.page, lang: lead.lang, verdict, elapsed: lead.elapsed }, 86400);
       return json({ ok: true });
     }
