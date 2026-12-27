@@ -38,6 +38,7 @@ const LIMITS = {
   company: 160,
   country: 80,
   project_type: 60,
+  role: 40,
   project_location: 120,
   timeline: 60,
   resource: 120,
@@ -115,6 +116,7 @@ function describe(lead, kind) {
   const lines = [];
   if (kind === 'resource' && lead.resource) lines.push('Requested resource: ' + lead.resource);
   if (lead.project_type) lines.push('Project type: ' + lead.project_type);
+if (lead.role) lines.push('Role: ' + lead.role);
   if (lead.project_location) lines.push('Project location: ' + lead.project_location);
   if (lead.timeline) lines.push('Timeline: ' + lead.timeline);
   if (lead.source) {

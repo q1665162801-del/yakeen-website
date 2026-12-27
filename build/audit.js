@@ -395,6 +395,10 @@ function checkComplianceClaims() {
     ['SABER 注册自称', /\bSABER\s+Registered\b/gi],
     ['无依据固定质保年限', /\b5\s*[–-]\s*8\s*yr\b/gi],
     ['我们承诺固定交期', /\bwe\s+(?:typically\s+)?(?:deliver|ship)\b[^.<]{0,80}?\bin\s+\d+\s*[–-]?\s*\d*\s*(?:weeks|days)\b/gi],
+    // 阿语版长期漏网：Round 54 只清了英文，市场页 FAQ 仍写“نعم，所有产品获 SASO/G-Mark 认证”。
+    // 正确写法是“مطابقة لـ（符合标准）”，不能是“معتمدة（已获认证）”。
+    ['阿语认证自称', /معتمد(?:ة)?\s*(?:SASO|KUCAS|DGSM|ECAS|MOIAT|G-Mark)/g],
+    ['阿语欧洲品质暗示', /جودة أوروبية/g],
   ];
   const hits = [];
   (function walk(dir) {
