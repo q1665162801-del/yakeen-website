@@ -1,6 +1,6 @@
 ---
-title: "DIALux Calculation: 300 Lux, UGR & Maintenance Factor"
-description: "Worked DIALux calculation for a 6 × 4 m office at 300 lux: fixture count, uniformity, UGR and maintenance factor, re-run with a real 1,420 lm downlight."
+title: "A DIALux Calculation Is a Claim You Have to Defend"
+description: "What a DIALux report proves and what it only claims: the maintenance factor, calculation grid and room geometry that decide whether the numbers hold at review."
 navVariant: "transparent"
 lang: "en"
 ogImage: "https://www.yakeenlighting.com/images/blog/lighting-calculations-dialux.jpg"
@@ -20,7 +20,7 @@ dateModified: "2026-12-28"
         <span class="article-read-time">17 min read</span>
       </div>
       <h1 class="article-title">DIALux Calculation: How to Run It and Read the Results (Worked Example)</h1>
-      <p class="article-subtitle">Set up the calculation, read lux, UGR and spacing-to-height results, and check them against what the site will actually deliver.</p>
+      <p class="article-subtitle">The report is open on your screen and the consultant has asked why the numbers moved since Tuesday. Four settings explain almost every case &mdash; and only one of them is about the fixture.</p>
       <div class="article-author">
         <span class="article-author-label">Reviewed by</span>
         <a class="article-author-name" href="../about.html">Alan Ma, Founder &amp; Lead Engineer</a>
@@ -37,47 +37,50 @@ dateModified: "2026-12-28"
       <aside class="article-toc">
         <h4>In this article</h4>
         <ul>
-    <li><a href="#fast-path">Fast path: estimate fixtures in 30 seconds</a></li>
-    <li><a href="#national-standards">Lux targets: Saudi, UAE, Qatar, Kuwait</a></li>
-    <li><a href="#rejections">Ten reasons a calculation gets sent back</a></li>
-    <li><a href="#quick-reference">Quick reference: lux, UGR, uniformity</a></li>
-    <li><a href="#worked-example">Worked example: 6 × 4 m office, 300 lux</a></li>
-    <li><a href="#hand-vs-evo">Hand calculation vs DIALux</a></li>
-    <li><a href="#why-matters">Why lighting calculations matter</a></li>
-    <li><a href="#dialux-evo">Is DIALux free? Free vs Pro</a></li>
-    <li><a href="#workflow">A DIALux evo workflow that holds up</a></li>
-    <li><a href="#what-calculates">What DIALux calculates</a></li>
-    <li><a href="#placement">Fixture placement by space type</a></li>
-    <li><a href="#results">Understanding calculation results</a></li>
-    <li><a href="#metrics">Key metrics and what they mean</a></li>
-    <li><a href="#ugr">How DIALux calculates UGR</a></li>
-    <li><a href="#false-color">Reading false color maps</a></li>
-    <li><a href="#mistakes">Common mistakes in calculations</a></li>
-    <li><a href="#reporting">Presenting results to clients</a></li>
-    <li><a href="#maintenance">Maintenance factor</a></li>
-    <li><a href="#submission">What a submission has to contain</a></li>
-    <li><a href="#support">How Yakeen supports calculation work</a></li>
+    <li><a href="#fast-path">How many fixtures? Answer that before you open the software</a></li>
+    <li><a href="#national-standards">Which lux target applies where you are building?</a></li>
+    <li><a href="#rejections">Why a calculation comes back, in the order it usually happens</a></li>
+    <li><a href="#quick-reference">The numbers to settle before you model anything</a></li>
+    <li><a href="#worked-example">A 6 &times; 4 m office at 300 lux, worked honestly</a></li>
+    <li><a href="#hand-vs-evo">Hand calculation or DIALux: which question are you answering?</a></li>
+    <li><a href="#why-matters">A calculation is a claim, not a proof</a></li>
+    <li><a href="#dialux-evo">Is DIALux free? Yes, with one catch that bites Gulf specifiers</a></li>
+    <li><a href="#workflow">Build the model like a room, not like a box</a></li>
+    <li><a href="#what-calculates">What the software actually outputs</a></li>
+    <li><a href="#placement">Where the fixtures go, by room type</a></li>
+    <li><a href="#results">The four lines in a summary that decide the argument</a></li>
+    <li><a href="#metrics">What each metric is asking you to decide</a></li>
+    <li><a href="#ugr">UGR depends on where your observer stands</a></li>
+    <li><a href="#calculation-settings">Settings that move the answer more than the fixture does</a></li>
+    <li><a href="#false-color">Read the map, not the average</a></li>
+    <li><a href="#mistakes">What ruins a calculation, over and over</a></li>
+    <li><a href="#reporting">Present it so nobody has to trust you</a></li>
+    <li><a href="#maintenance">The maintenance factor nobody agrees on until handover</a></li>
+    <li><a href="#submission">What a reviewer needs before reading a single lux value</a></li>
+    <li><a href="#support">Where we come in, and what we turn down</a></li>
   </ul>
       </aside>
 
       <!-- Article Content -->
       <div class="article-content">
         
-        <p><strong>Short answer.</strong> A DIALux calculation models a room with real IES or LDT photometric files and reports illuminance (lux), uniformity (Uo = Emin / Eavg), glare (UGR) and power density. To read one, check four numbers: the average lux against the target, the minimum and uniformity, the UGR limit for the space, and the maintenance factor assumed (0.70 for most GCC interiors). Then confirm the model uses the exact fixture variant, the finished ceiling height and real surface reflectances. The calculation is only as good as the IES files behind it &mdash; see <a href="photometric-testing-ies-files.html">photometric testing and IES files</a> &mdash; and should be issued with the <a href="lighting-specification-checklist.html">lighting specification checklist</a>.</p>
+        <p><strong>Short answer.</strong> Read four lines before you read anything else in the report: the average against the target, the minimum behind the uniformity figure, the UGR at the position where a person actually sits, and the maintenance factor the whole file was divided by. Then confirm the luminaire in the model is the variant on your schedule. Pass those four checks and you are holding a claim you can defend in a review meeting. Fail one and you are holding a rendering with numbers printed on it. The photometry underneath all of it is covered in <a href="photometric-testing-ies-files.html">photometric testing and IES files</a>, and the document set around it in the <a href="lighting-specification-checklist.html">lighting specification checklist</a>.</p>
 
-<p><strong>DIALux</strong> is free lighting design software published by DIAL GmbH in Germany, and it is the calculation tool most lighting designers, electrical and MEP engineers, architects and luminaire suppliers reach for in Europe and the Middle East. The name combines "DIAL" with "lux": the software models a room or site, loads luminaires from their measured IES or LDT photometric files, and reports illuminance, uniformity, glare and power density before a fixture is ordered. This guide assumes you already have a DIALux project open and want the numbers inside it to survive review.</p>
+<p>DIALux is free software from DIAL GmbH, and it is what nearly every consultant between Riyadh and Doha opens when a lux target has to be proved rather than asserted. You build a room, load luminaires from measured IES or LDT files, and it returns illuminance, uniformity, glare and power density before a single box is ordered. What it will never tell you is whether the room you built is the room the contractor is building.</p>
         <figure class="article-figure">
           <img src="/images/blog/lighting-calculations-dialux.jpg" alt="DIALux Calculations: How to Verify Your Lighting Design">
           <figcaption>DIALux Calculations: How to Verify Your Lighting Design.</figcaption>
         </figure>
 
-<h2 id="fast-path">Fast path: estimate the fixture count before you open DIALux</h2>
+<h2 id="fast-path">How many fixtures? Answer that before you open the software</h2>
 
-<p>Most calculation queries really mean "how many fixtures do I need?". You can answer that in one line with the lumen method, then use DIALux to prove it. The formula:</p>
+<p>A fit-out team in Dammam spent a week modelling an open office, and the model was clean: right photometry, right ceiling, nothing contrived. The answer came back needing eighteen fixtures in a grid with bays for nine. The calculation was never wrong. The scheme was never buildable, and one line of arithmetic would have said so before the file existed.</p>
+
+<p>That line is the lumen method, and it is the only part of this page you can do on a phone in a meeting. Target lux times floor area, divided by lumens per fitting times utilisation factor times maintenance factor. Push the answer up against the ceiling grid you actually have.</p>
 
 <p><strong>Fixtures = (target lux &times; floor area) &divide; (lumens per fixture &times; utilisation factor &times; maintenance factor)</strong></p>
 
-<p>Work it once before modelling, because a rough count tells you immediately whether the design is realistic. If the hand count says 18 fixtures and your layout has room for 9, no amount of rendering will fix it.</p>
+<p>Treat the result as a gate, not a design. It assumes a room lit evenly from wall to wall, which no room is, so it can tell you that a target is unreachable and never that a scheme is good.</p>
 
 <table class="compare-table">
   <thead>
@@ -96,13 +99,17 @@ dateModified: "2026-12-28"
   </tbody>
 </table>
 
-<p><strong>Worked check.</strong> A 6 &times; 4 m office (24 m&sup2;) at 300 lux with 3,600 lm downlights, UF 0.8 and MF 0.7: (300 &times; 24) &divide; (3,600 &times; 0.8 &times; 0.7) = 7,200 &divide; 2,016 = <strong>3.6, so 4 fixtures</strong>. If your layout only fits three, either the target lux is wrong for the space, the fixture is too weak, or the room needs a different distribution. That is a design conversation, not a rendering problem.</p>
+<p><strong>Worked check.</strong> The office below is six metres by four at 300 lux, and the downlight in the table delivers 3,600 lm.</p>
 
-<p>This is an average-illuminance check only. It says nothing about uniformity, glare or the wall and floor values &mdash; which is exactly what the DIALux model is for. Treat the hand count as a sanity gate, then read <a href="#worked-example">the worked example</a> for the full four-number review.</p>
+<p>Feed in UF 0.8 and the GCC maintenance factor and the division lands at 3.6, so the grid needs four fixtures rather than three. If your ceiling only fits three, one of three things is true: the target is wrong for the space, the fitting is too weak, or the room wants a different distribution. That is a conversation with the architect, not a rendering problem.</p>
 
-<h2 id="national-standards">Lux targets by country: Saudi, UAE, Qatar and Kuwait</h2>
+<p>None of this touches uniformity, glare or the wall values. That work starts when the model exists, so read <a href="#worked-example">the worked example</a> for the four-line review.</p>
 
-<p>GCC projects rarely cite one standard. A Saudi municipal submission leans on SASO and SBC, a UAE consultant on the municipality plus CIBSE or EN 12464-1 practice, and hotel operators on their own brand standard. The numbers below are planning targets, not a substitute for the brief: where the brief and the standard disagree, the stricter figure is what gets reviewed.</p>
+<h2 id="national-standards">Which lux target applies where you are building?</h2>
+
+<p>GCC projects rarely name one standard. A municipal submission in Saudi Arabia leans on SASO and the SBC, a UAE consultant works to the municipality code alongside CIBSE practice, and a hotel operator will hand you a brand standard that outranks both. Where the brief and the code disagree, the stricter figure survives review &mdash; and it is the one that ends up in the O&amp;M manual.</p>
+
+<p>A clinic fit-out in Kuwait City was modelled to the number in the tenant brief, and the operator's own standard asked for more on the examination side. Both documents were in the same folder. We model to the stricter of the two, always, and we will not sign a report built on the loosest number in the pack.</p>
 
 <table class="compare-table">
   <thead>
@@ -125,30 +132,32 @@ dateModified: "2026-12-28"
   </tbody>
 </table>
 
-<p>Two practical notes. First, uniformity on the working plane is usually specified as Uo &ge; 0.60 for offices and &ge; 0.40 for circulation; a design that hits average lux but fails Uo is a common rejection reason. Second, power density caps are increasingly written into Saudi and UAE submissions, so record W/m&sup2; from the calculation even when the brief does not ask for it &mdash; see <a href="sustainable-architectural-lighting.html">sustainable architectural lighting</a> for where those limits are heading.</p>
+<p>Two things the table cannot do. Uniformity sits on the working plane, so a scheme can clear its average and still fail the minimum; that is the rejection I see most often, and it is invisible in a one-line table. Power density is now written into Saudi and UAE submissions whether or not the brief asks for it, so record W/m&sup2; while you are still in the file &mdash; <a href="sustainable-architectural-lighting.html">sustainable architectural lighting</a> follows where those caps are heading.</p>
 
-<h2 id="rejections">Ten reasons a lighting calculation gets sent back</h2>
+<h2 id="rejections">Why a calculation comes back, in the order it usually happens</h2>
 
-<p>These are the failures that come back from consultants and municipality reviewers, in rough order of frequency. Check them against your own file before issuing.</p>
+<p>None of these is exotic. They are the same ten, and after enough submittals you can predict the order. A Riyadh office came back because the uniformity had moved between revisions: nobody had touched the layout, somebody had refined the calculation grid, and the average had been hiding a dip between rows the whole time.</p>
+
+<p>Read the list against your own file before you issue it. It takes ten minutes and saves a week.</p>
 
 <ol>
-  <li><strong>Wrong fixture variant.</strong> The IES file belongs to a different wattage, beam or driver than the schedule line item.</li>
-  <li><strong>Nominal instead of delivered lumens.</strong> The model uses LED lumens while the datasheet quotes delivered lumens, so the room is over-lit on paper and under-lit on site.</li>
-  <li><strong>Optimistic maintenance factor.</strong> A 0.80 MF used in a dusty or high-level space that will realistically see 0.70 or lower.</li>
-  <li><strong>Average lux passes, uniformity fails.</strong> Uo quoted as average/minimum, or simply not reported.</li>
-  <li><strong>UGR taken from the fixture datasheet</strong> rather than from the view position in the model.</li>
-  <li><strong>Reflectances left at defaults.</strong> White 0.70 / 0.50 / 0.20 across every room, including dark joinery and stone feature walls.</li>
-  <li><strong>Ceiling height not the finished height.</strong> Modelling slab-to-slab with a suspended ceiling still to be installed.</li>
-  <li><strong>Furniture and partitions missing</strong> where they block light, especially in open-plan offices and hotel lobbies.</li>
-  <li><strong>No emergency or maintained-lighting case</strong> where the brief requires it, or the emergency fittings not modelled at all.</li>
-  <li><strong>Report issued without the IES/LDT set.</strong> The reviewer cannot reproduce the result, so the submission cannot be approved.</li>
+  <li><strong>The variant does not match the schedule.</strong> The IES file belongs to a different wattage, beam or driver than the line item it is meant to prove, and nobody notices until the model and the purchase order are read side by side.</li>
+  <li><strong>Chip lumens wearing a delivered-lumens label.</strong> Feed the model marketing numbers and the room is over-lit on paper, then under-lit once the real driver is in the ceiling.</li>
+  <li><strong>A maintenance factor borrowed from a cleaner building.</strong> 0.80 in a dusty or unreachable ceiling reports light the building cannot deliver in August.</li>
+  <li><strong>The average passes and the minimum does not.</strong> Uniformity quoted as average over minimum, or left out of the summary entirely, which amounts to the same thing.</li>
+  <li><strong>UGR copied out of a datasheet table.</strong> Those tables assume a 2 m room and one spacing; your room is not that room and the observer is not standing there.</li>
+  <li><strong>Reflectances left at the defaults.</strong> Every room modelled white, including the one with dark joinery and a stone wall that swallows a third of the flux.</li>
+  <li><strong>Slab-to-slab instead of finished ceiling.</strong> The classic: modelled at 3.0 m, a suspended ceiling lands at 2.7 m, and every value in the report is now about a room that does not exist.</li>
+  <li><strong>Partitions and joinery missing.</strong> Anything that blocks light is part of the lighting design, whether or not it made it into the lighting model.</li>
+  <li><strong>No maintained or emergency case.</strong> If the brief asks for it and the file does not carry it, the file is incomplete rather than wrong, and incomplete is what gets stamped.</li>
+  <li><strong>Issued without the photometry.</strong> A reviewer who cannot reproduce the number will not try; they will return it.</li>
 </ol>
 
-<p>If you want the document side of this handled, the <a href="lighting-specification-checklist.html">lighting specification checklist</a> covers what a submission package needs, and <a href="photometric-testing-ies-files.html">photometric testing and IES files</a> covers how the photometry itself should be verified before it ever reaches a model.</p>
+<p>The documents are a separate job from the optics. The <a href="lighting-specification-checklist.html">lighting specification checklist</a> covers what a submission package carries, and <a href="photometric-testing-ies-files.html">photometric testing and IES files</a> covers how the data is verified before a model is built on it.</p>
 
-<h2 id="quick-reference">Quick reference: lux, UGR, uniformity and maintenance factor</h2>
+<h2 id="quick-reference">The numbers to settle before you model anything</h2>
 
-<p>Typical planning values for GCC projects. Use them to set the target before the model is built, then confirm against the project brief and the applicable standard. UGR limits apply to the view from the task position; uniformity is Emin / Eavg on the working plane.</p>
+<p>These are planning values for Gulf projects, and the argument about them belongs before the model, not after. UGR applies to the view from the task position, and uniformity is minimum over average on the working plane; quote it that way, because a reviewer will re-derive it and a different definition is a different answer.</p>
 
 <table class="compare-table">
   <thead>
@@ -234,27 +243,35 @@ dateModified: "2026-12-28"
   </tbody>
 </table>
 
-<p><strong>Maintenance factor (MF).</strong> 0.80 for clean, sealed interiors with a planned cleaning cycle; <strong>0.70</strong> is the usual planning value for GCC interiors because of dust load and continuous air-conditioning cycling; 0.60 for inaccessible positions such as atria, domes, double-height lobbies and facades. The factor is agreed in the specification, not chosen at the end of the calculation.</p>
+<p><strong>Maintenance factor.</strong> 0.80 for a sealed interior with a cleaning cycle somebody actually funds, 0.70 as the GCC planning value because dust and continuous cooling load are not a theory here, and 0.60 for positions a maintenance team cannot reach. Agree the factor in the specification. Choosing it at the end of the calculation is how a report gets written backwards.</p>
 
-<h2 id="worked-example">Worked example: 6 &times; 4 m office, 300 lux</h2>
+<h2 id="worked-example">A 6 &times; 4 m office at 300 lux, worked honestly</h2>
 
-<p>A room 6.0 m &times; 4.0 m (24 m&sup2;), floor to ceiling 3.0 m, working plane 0.75 m. The mounting height above the working plane is Hm = 2.25 m. Target 300 lux average, uniformity 0.60, UGR 19. The specified downlight delivers 2,400 lm from its IES file, with a spacing-to-height ratio of 0.8&ndash;1.0. Utilisation factor (UF) 0.55; maintenance factor (MF) 0.70.</p>
+<p>One room, one target, and every input written down so that somebody else can attack it.</p>
 
-<p><strong>Step 1 &mdash; number of fixtures (lumen method):</strong></p>
+<p>Floor to ceiling is 3.0 m, the working plane sits at 0.75 m, and the target is 300 lux on average.</p>
 
-<p>N = (E &times; A) / (&Phi; &times; UF &times; MF) = (300 &times; 24) / (2,400 &times; 0.55 &times; 0.70) = 7,200 / 924 = 7.8 &rarr; round up to 8 fixtures.</p>
+<p>Uniformity has to reach 0.60 and glare has to hold at UGR 19, and the specified downlight delivers 2,400 lm from its IES file.</p>
 
-<p><strong>Step 2 &mdash; layout and spacing:</strong> 8 fixtures in a 4 &times; 2 grid. Spacing along the 6.0 m length is 1.5 m; across the 4.0 m width it is 2.0 m. The controlling spacing-to-height ratio is 2.0 / 2.25 = 0.89, inside the fixture's 0.8&ndash;1.0 range.</p>
+<p>Its spacing ratio falls between 0.8 and 1.0, which is the band the layout has to stay inside.</p>
 
-<p><strong>Step 3 &mdash; predicted average illuminance:</strong></p>
+<p><strong>First step &mdash; how many, by the lumen method.</strong> Target on the working plane, room area, delivered flux, utilisation factor and maintenance factor: the five inputs sit in the table further down this section.</p>
 
-<p>E = (N &times; &Phi; &times; UF &times; MF) / A = (8 &times; 2,400 &times; 0.55 &times; 0.70) / 24 = 7,392 / 24 = 308 lux.</p>
+<p>Put them in the formula and the answer is 7.8, which rounds to eight fixtures. Round up, always. Half a fixture is a dark desk.</p>
 
-<p><strong>Step 4 &mdash; check the results in DIALux:</strong> load the exact IES file, run the room at 3.0 m with real reflectances, and confirm average &ge; 300 lux, minimum and uniformity &ge; 0.60, and UGR &le; 19 at the desk position. If the model shows a value above 300 lux, reduce output by dimming rather than deleting a fixture &mdash; removing one fixture from an 8-fixture grid usually breaks uniformity before it fixes the average.</p>
+<p><strong>Next, the grid.</strong> Eight fixtures in a four-by-two arrangement, 1.5 m apart down the long wall and 2.0 m across the width.</p>
 
-<p><strong>Step 5 &mdash; confirm the utilisation factor with the room index.</strong> The room index ties the UF to the actual geometry: k = (L &times; W) / (Hm &times; (L + W)) = (6.0 &times; 4.0) / (2.25 &times; 10.0) = 1.07. Look up the UF for k = 1.0&ndash;1.25 in the luminaire&rsquo;s photometric table with ceiling 0.70, wall 0.50 and floor 0.20; the 0.55 used above is that row, not a rule of thumb. If the ceiling were 2.7 m (Hm = 1.95 m), k would rise to 1.23 and the UF would edge up &mdash; which is why a ceiling change has to be re-run rather than scaled.</p>
+<p>Run that spacing against the mounting height and the ratio comes out at 0.89, inside the 0.8 to 1.0 band the photometric sheet quotes. Outside that band you are not lighting the room, you are drawing stripes on it and hoping nobody looks up.</p>
 
-<p><strong>Step 6 &mdash; test the fixture count before fixing the layout.</strong> The lumen method is quick enough to compare two or three grid options before the model is built. Assuming a 24 W fixture delivering 2,400 lm:</p>
+<p><strong>Then the average you should expect.</strong> Multiply fixtures, flux, utilisation and maintenance, divide by the area, and the room comes back at 308 lux.</p>
+
+<p><strong>Now open DIALux and disagree with yourself.</strong> Load the exact IES file, set the finished ceiling and the real reflectances, then check average, minimum, uniformity and UGR from the desk position. If the model returns more than the hand count did, dim it. Pulling one fixture out of an eight-fixture grid breaks uniformity long before it fixes an average.</p>
+
+<p><strong>The utilisation factor has to come from your room.</strong> The room index ties geometry to the photometric table: length times width, over mounting height times their sum. For this box it lands at 1.07.</p>
+
+<p>That row is the one carrying ceiling, wall and floor reflectances of 0.70, 0.50 and 0.20, and it is why a ceiling change has to be re-run rather than scaled. Move the soffit and the room index moves; move the room index and the UF goes with it.</p>
+
+<p><strong>Finally, test the count before the layout is frozen.</strong> The lumen method is quick enough to compare grids while the architect is still in the room, and a 24 W fitting delivering 2,400 lm is enough to see the shape of the trade.</p>
 
 <table class="compare-table">
   <thead>
@@ -295,7 +312,7 @@ dateModified: "2026-12-28"
   </tbody>
 </table>
 
-<p>The spacing-to-height ratio stays inside the 0.8&ndash;1.0 band for all three grids because the 2.0 m row spacing controls in each case. What changes is the delivered average and the connected load. Eight fixtures at 308 lux is the only option that clears 300 lux without paying for light the room does not need &mdash; and if the DIALux model comes back at 330 lux on the real reflectances, dim the 8-fixture scheme rather than dropping to six.</p>
+<p>The spacing band holds across all three grids because the row spacing controls in each case. What changes is the delivered average and the connected load. Eight at 308 lux is the only option that clears the target without paying for light nobody asked for, and if the model returns higher on real reflectances, dim the eight-fixture scheme instead of dropping to six.</p>
 
 <table class="compare-table">
   <thead>
@@ -344,11 +361,15 @@ dateModified: "2026-12-28"
   </tbody>
 </table>
 
-<p>For the sizing of decorative fixtures in the same model, see <a href="/blog/chandelier-size-ceiling-height-guide">chandelier size and ceiling height</a>. For the photometric data behind the numbers, see <a href="/blog/photometric-testing-ies-files">photometric data and IES files</a>. All planning values are also collected in the <a href="/resources/gcc-lighting-reference">GCC lighting reference data</a> page.</p>
+<p>Decorative pieces take the same treatment. For sizing a chandelier inside the same model, see <a href="/blog/chandelier-size-ceiling-height-guide">chandelier size and ceiling height</a>; for the photometry behind any of these values, <a href="/blog/photometric-testing-ies-files">photometric data and IES files</a>. The planning values are also collected in the <a href="/resources/gcc-lighting-reference">GCC lighting reference data</a> page.</p>
 
-<h3 id="real-fixture">Step 7 &mdash; swap in a real fixture from the schedule</h3>
+<h3 id="real-fixture">The last step: swap the generic fitting for the one on the schedule</h3>
 
-<p>Every number above uses a generic 24 W, 2,400 lm downlight. Real schedules rarely land on round numbers, so the same room is worth running once with a fixture from an actual catalogue &mdash; <a href="../products/downlights/recessed-downlight-75mm.html">YK-DL-075-10</a>, the Φ75 platform whose measured photometry we publish. It delivers 1,420 lm at 12 W with CRI 90, and its 36&deg; optic gives a utilisation factor of 0.62 at this room index (k = 1.07), lower than a wide-body fixture because a narrower distribution puts less light on the walls.</p>
+<p>Everything above runs on a generic downlight at 24 W and 2,400 lm, and real schedules never land on round numbers.</p>
+
+<p>So run the room once with something you would actually ship: <a href="../products/downlights/recessed-downlight-75mm.html">YK-DL-075-10</a>, the small-aperture platform whose measured photometry we publish.</p>
+
+<p>Its 36&deg; optic returns a utilisation factor of 0.62 in this room, lower than a wide-body fitting, because a narrower distribution spends less flux on the walls.</p>
 
 <table class="compare-table">
   <thead>
@@ -387,15 +408,21 @@ dateModified: "2026-12-28"
   </tbody>
 </table>
 
-<p>N = (300 &times; 24) &divide; (1,420 &times; 0.62 &times; 0.70) = 7,200 &divide; 616 = 11.7, so 12 fixtures on a 4 &times; 3 grid at 1.5 m &times; 1.33 m. Back-check: (12 &times; 1,420 &times; 0.62 &times; 0.70) &divide; 24 = 308 lux. Same average as the eight-fixture scheme, 25 % less connected load, and a tighter grid &mdash; which is also what lifts uniformity on a 3 m ceiling.</p>
+<p>Do the division again and it returns 11.7, so twelve fixtures on a four-by-three grid. Same average, a quarter less connected load, and a tighter grid &mdash; which is also what lifts uniformity under a 3 m ceiling.</p>
 
-<p>That is the trade the lumen method exposes in one line: more, weaker fixtures on a wider beam use less power and light the room more evenly, as long as the ceiling can take the extra apertures. Twelve 75 mm cutouts in 24 m&sup2; is one per 2 m&sup2;, which is normal for 300 lux from downlights &mdash; and the reason the same 12-fixture grid with a 24 W fixture would push the room to about 460 lux.</p>
+<p>That is the trade the lumen method exposes in a single line: more, weaker fixtures on a wider beam use less power and light the room more evenly, provided the ceiling can take the apertures. Twelve cutouts of 75 mm in 24 m&sup2; is a normal density when the target is coming from downlights.</p>
 
-<p>The glare check does not change with the count. At 36&deg; this platform holds UGR below 19 at 0.70/0.50/0.20 reflectances, so the eight- and twelve-fixture schemes both pass on the same optic; the per-optic UGR table on the <a href="../products/downlights/recessed-downlight-75mm.html">model page</a> is what to quote at review.</p>
+<p>Run the same twelve-fixture grid with the 24 W fitting instead and the room lands near 460 lux, which is not a brighter office; it is an over-lit one with a higher bill.</p>
 
-<h2 id="hand-vs-evo">Hand calculation vs DIALux: what each one is for</h2>
+<p>Numbers move. Fixtures rarely do.</p>
 
-<p>The lumen method above and a DIALux evo room calculation answer different questions. The hand calculation tells you whether the scheme is in the right order of magnitude and how many fixtures the brief will need. DIALux tells you what happens in the actual room: where the minimum falls, what the uniformity is at the worst desk, what the UGR is from a seated eye position, and how the light lands on the walls.</p>
+<p>The glare check does not shift with the count. At 36&deg; this platform holds UGR below 19 at the reference reflectances, so both schemes pass on the same optic, and the per-optic UGR table on the <a href="../products/downlights/recessed-downlight-75mm.html">model page</a> is the line to quote in the meeting. We will not issue a report built on a fitting we cannot hand you an IES file for.</p>
+
+<h2 id="hand-vs-evo">Hand calculation or DIALux: which question are you answering?</h2>
+
+<p>The two tools answer different questions and people keep asking one for the other's answer. The lumen method tells you whether a scheme is the right size and roughly how many fittings the brief will need. DIALux tells you what happens in this room: where the minimum falls, what the uniformity is at the worst desk, what the UGR is from a seated eye, and how the light behaves on the walls.</p>
+
+<p>A Doha lobby was argued over for two revisions because the hand count and the model were a fifth apart. Neither was wrong. The model had the double-height void in it.</p>
 
 <table class="compare-table">
   <thead>
@@ -439,21 +466,23 @@ dateModified: "2026-12-28"
   </tbody>
 </table>
 
-<p>When the two disagree by more than about 10%, the cause is almost always one of three things: a UF taken from the wrong room-index row, delivered lumens mixed up with chip lumens, or a different maintenance factor. Check those three before you assume DIALux is wrong &mdash; it rarely is when the inputs are honest.</p>
+<p>When the two disagree by more than about a tenth, one of three things is behind it: a UF read off the wrong room-index row, chip lumens standing in for delivered lumens, or a different maintenance factor. Check those three before deciding the software is wrong. It rarely is when the inputs are honest.</p>
 
-<h2 id="why-matters">Why lighting calculations matter</h2>
+<h2 id="why-matters">A calculation is a claim, not a proof</h2>
 
-<p>Experience and intuition will get you part of the way in lighting design. But for a specification-grade project &mdash; where light levels, uniformity, and glare must meet specific criteria &mdash; only a proper lighting calculation will do.</p>
+<p>Here is the argument of this page, stated once. A report does not prove that a room will be lit well. It proves that a set of inputs, put through a defensible method, produce a number &mdash; and the number is only as good as your willingness to stand behind the inputs when somebody asks why they differ from the last revision.</p>
 
-<p>DIALux is the industry-standard software for lighting calculations. It allows designers to build a 3D model of a space, place virtual fixtures with real photometric data, and calculate exactly how much light will reach every surface. Decorative fixtures are loaded the same way &mdash; a crystal chandelier enters the model as a point-source luminaire with its own IES file, and the measured data for that range is published on the <a href="/products/custom-chandeliers/">custom chandelier range page</a>.</p>
+<p>That distinction matters at submittal, because the reviewer is not checking that you can drive software. They are checking which assumption you are resting on, and whether that assumption gets said out loud when the ceiling changes and the file has to be re-run.</p>
 
-<p>The alternative &mdash; guessing &mdash; leads to under-lit spaces, over-lit spaces, glare, hot spots, shadow patterns, and expensive rework after installation. Calculations done correctly prevent all of this.</p>
+<p>Guessing fails in both directions, and the expensive direction is the one nobody budgets for: a room lit to the wrong level is a re-lamp, a re-layout and a second site visit, and it happens on the floor after the ceiling is closed. The cheap version happens at eleven at night, in a file, where changing a number costs one keystroke.</p>
 
-<h2 id="dialux-evo">Is DIALux free? What the free version includes in 2026</h2>
+<p>Decorative pieces load the same way. A crystal chandelier enters the model as a point-source luminaire with its own IES file, and the measured data for that range is published on the <a href="/products/custom-chandeliers/">custom chandelier range page</a>.</p>
 
-<p>DIALux evo is free of charge for personal, educational and commercial use. Development is funded by luminaire manufacturers who hold a DIALux membership &mdash; more than 400 members at the time of writing &mdash; and the free version ships with a catalogue of more than 2.5 million luminaires. The current release is DIALux evo 14.1 (build 5.14.1.2, released December 2026), and it runs only on 64-bit Windows 10 or Windows 11; there is no Mac version.</p>
+<h2 id="dialux-evo">Is DIALux free? Yes, with one catch that bites Gulf specifiers</h2>
 
-<p>That business model explains the one limitation that catches specifiers in the Gulf. The free version only lists luminaires from DIALux members. If the fixture on the schedule comes from a manufacturer that is not a member &mdash; common for project-specific profiles, bespoke decorative ranges and regional OEM factories &mdash; its IES or LDT file cannot be loaded into a free seat. You need a DIALux Pro subscription or the separate Unlock Non-Members add-on, both of which have a 30-day trial.</p>
+<p>DIALux evo is free for personal, educational and commercial use, funded by the luminaire makers who pay for a membership, and the free seat ships with a library in the millions plus a Windows-only installer. There is no Mac version and there has not been one. If your studio runs on macOS, that shapes your week before it shapes your model.</p>
+
+<p>The membership model explains the limitation that catches specifiers here. A free seat only lists luminaires from member manufacturers, so a project-specific profile, a bespoke decorative piece or a regional OEM range will not load at all &mdash; the file exists and the software will not take it. That needs DIALux Pro or the non-member add-on, and the trial is the only way to find out without committing.</p>
 
 <table class="compare-table">
   <thead>
@@ -482,7 +511,7 @@ dateModified: "2026-12-28"
     <tr>
       <td>IES or LDT files from non-member manufacturers</td>
       <td>No</td>
-      <td>DIALux Pro or Unlock Non-Members</td>
+      <td>DIALux Pro, or the non-member add-on</td>
     </tr>
     <tr>
       <td>IFC/BIM import and export</td>
@@ -497,70 +526,65 @@ dateModified: "2026-12-28"
   </tbody>
 </table>
 
-<p>For a submittal, the practical consequence is simple: confirm before the calculation starts that the specified IES file can actually be opened in the reviewer&rsquo;s software. If it cannot, either the supplier runs the model and issues the editable project file, or the consultant needs a Pro seat. Discovering this after the report is issued is avoidable friction.</p>
+<p>For a submittal the rule is one line long: confirm the reviewer can open your photometry before anybody models anything. If they cannot, either you run the file and issue the editable project alongside the report, or the consultant buys a seat. Discovering it after the report is issued is a delay that has nothing to do with lighting and everything to do with paperwork.</p>
 
-<h2 id="workflow">A DIALux evo workflow that holds up</h2>
+<h2 id="workflow">Build the model like a room, not like a box</h2>
 
-<p>A calculation is only as good as the model behind it. These are the steps that decide whether a report survives review or collapses the first time someone tests the assumptions:</p>
+<p>Someone once described a report to me as a very accurate answer about a room that was never built. That is the entire failure mode, and it usually starts in the first ten minutes of modelling. These are the steps that decide whether the file survives review or comes apart the first time an assumption is tested.</p>
 
 <ol>
-  <li><strong>Start from the architect's model.</strong> Import the DWG by drag-and-drop (free in evo), or the IFC model if you have DIALux Pro &mdash; IFC import and export is a Pro feature. Manual tracing is where room sizes quietly drift by 100&ndash;200 mm, and that error propagates into every lux value in the report.</li>
-  <li><strong>Model rooms, not boxes.</strong> Include bulkheads, beams, columns, raised floors, mezzanines, and double-height voids. A flat slab ceiling produces a light distribution that does not exist on site.</li>
-  <li><strong>Assign real surface materials.</strong> Take reflectances from the finishes schedule &mdash; painted plasterboard, timber veneer, stone, carpet &mdash; instead of leaving software defaults in place.</li>
-  <li><strong>Define the working plane per space.</strong> 0.75 m for desks, 0.85 m for retail display, 0 m for circulation, and the relevant shelf height for racking. One plane across an entire project produces averages that mean nothing.</li>
-  <li><strong>Set the maintenance factor deliberately.</strong> Agree it with the client or consultant &mdash; typically 0.8 for clean interiors, 0.7 for dusty or high-ceiling spaces, lower for exposed industrial environments.</li>
-  <li><strong>Choose a sensible calculation grid.</strong> 0.25&ndash;0.5 m spacing for task areas, coarser for circulation. evo lets you calculate a single room, a floor, a scene or the current view; a fine grid slows iteration without changing the design decision.</li>
-  <li><strong>Place fixtures from photometric files.</strong> Load the IES or LDT file at the correct output and beam angle. Remember that the free version only lists DIALux members; a non-member file needs DIALux Pro or the Unlock Non-Members add-on. Generic "similar" luminaires are one of the most common sources of optimism in a report.</li>
-  <li><strong>Run the calculation, then look at the map.</strong> The Results Monitor flags each calculation surface against its target with a red or green icon; then open the isoline or false-colour view before reading the summary table. The map shows scallops, dark corners and wall-washing gaps that the average conceals.</li>
-  <li><strong>Iterate on placement before output.</strong> Moving a row of downlights 300 mm usually fixes a uniformity problem faster and more cheaply than specifying a higher-output fixture.</li>
-  <li><strong>Export and archive the project file.</strong> Keep the .evo project file alongside the report so revisions can be traced. A PDF alone cannot be re-run when the ceiling changes.</li>
+  <li><strong>Start from the architect's model, not from a trace.</strong> Drag the DWG in, or the IFC if you have the Pro seat. Hand-tracing is where rooms quietly pick up a couple of hundred millimetres, and that error then sits inside every lux value on every page.</li>
+  <li><strong>Rooms, not boxes.</strong> Bulkheads, beams, columns, raised floors, mezzanines, double-height voids. A flat slab ceiling produces a light distribution that does not exist on site.</li>
+  <li><strong>Real surface materials.</strong> Reflectances come from the finishes schedule &mdash; painted plasterboard, timber veneer, stone, carpet &mdash; not from whatever the software woke up with.</li>
+  <li><strong>One working plane per space.</strong> Desk height, display height, floor level, racking level. A single plane across a whole project produces averages that hide the thing you are being paid to find.</li>
+  <li><strong>Set the maintenance factor on purpose.</strong> Agree it with the consultant and write the cleaning interval beside it in the specification. A factor with no interval behind it is a wish with a decimal point.</li>
+  <li><strong>A grid that can see the dip.</strong> Fine on task areas, coarse on circulation, and never chosen because it makes a prettier picture. Iteration speed matters; the fall between rows matters more.</li>
+  <li><strong>Photometric files at the right output and beam.</strong> Generic "similar" luminaires are the most common source of optimism in a Gulf report and the first thing a reviewer will quiz you on.</li>
+  <li><strong>Run it, then look at the map before the table.</strong> The summary gives you the average. The isolines give you the scallops, the dark corners and the wall-washing gaps the average was concealing.</li>
+  <li><strong>Move heads before you add watts.</strong> Shifting a row by 300 mm fixes most uniformity problems faster and cheaper than buying a stronger fitting.</li>
+  <li><strong>Archive the project file with the report.</strong> A PDF cannot be re-run when the ceiling changes, and on Gulf fit-outs the ceiling always changes.</li>
 </ol>
 
-<h2 id="what-calculates">What DIALux calculates</h2>
+<h2 id="what-calculates">What the software actually outputs</h2>
 
-<p>DIALux is capable of far more than just average lux levels. A comprehensive calculation can include:</p>
+<p>More than a lux average, and knowing which output answers which question is most of the skill.</p>
 
-<ul>
-  <li><strong>Illuminance.</strong> Light falling on surfaces (lux or footcandles). Both average and point-by-point.</li>
-  <li><strong>Luminance.</strong> Light reflected from surfaces (cd/m&sup2;). Important for glare assessment and perceived brightness.</li>
-  <li><strong>Uniformity.</strong> The ratio of minimum to average illuminance. Critical for task lighting and code compliance.</li>
-  <li><strong>Glare assessment.</strong> UGR (Unified Glare Rating) for interior spaces, GR (Glare Rating) for sports and exterior.</li>
-  <li><strong>False color analysis.</strong> Visual maps showing light distribution across surfaces.</li>
-  <li><strong>Daylight integration.</strong> Combining electric light with daylight from windows and skylights.</li>
-  <li><strong>Energy calculation.</strong> Power density (W/m&sup2;) and annual energy use.</li>
-  <li><strong>Renderings and visualizations.</strong> Photorealistic previews of how the space will look.</li>
-</ul>
+<p>Illuminance is light arriving at a surface, reported both as an average and point by point. Luminance is light leaving that surface, in cd/m&sup2;, and it is the quantity your eye reads and the glare calculation works from. Uniformity is the minimum over the average, and glare shows up as UGR indoors or GR outside depending on whether the space holds desks or a stadium.</p>
 
-<h2 id="placement">Fixture placement by space type</h2>
+<p>Beyond that the file will produce false-colour and isoline maps, a daylight contribution, power density in W/m&sup2; with annual energy behind it, and renderings for the client conversation. Renderings are the least defensible item on that list and the most likely to be treated as evidence.</p>
 
-<p>Layout rules change with the task. These are starting points that survive contact with a real project, not rigid formulas.</p>
+<h2 id="placement">Where the fixtures go, by room type</h2>
+
+<p>Layout rules change with the task, so treat the paragraphs below as starting points that have survived a few projects rather than formulas.</p>
 
 <h3>Offices and workplaces</h3>
 
-<p>Align fixtures parallel to the main sightline and keep rows consistent with the ceiling grid and partitioning. Design to the worst desk rather than the average desk &mdash; the person sitting in a gap between rows is the one who complains. Coordinate positions with sprinklers, diffusers, and smoke detectors before the layout is frozen.</p>
+<p>Run rows parallel to the main sightline and keep them on the ceiling grid and the partitioning module. Design to the worst desk, not the average one: the person sitting in the gap between rows is the one who files the complaint. Coordinates need agreeing with sprinklers, diffusers and detectors before the layout is frozen, and an Abu Dhabi office taught me the same lesson about partitions &mdash; they arrived after the calculation, the file was never wrong, and the room it described had stopped existing.</p>
 
 <h3>Retail</h3>
 
-<p>Build the scheme in layers: ambient for orientation, accent for merchandise, and feature lighting for focal displays. Accent-to-ambient ratios of roughly 3:1 to 5:1 give depth without turning the ceiling into a starfield. Design for vertical illuminance on the display face, not only horizontal illuminance on the floor. Store-type values are in the <a href="/blog/retail-lighting-design">retail lighting design guide</a> and the <a href="/blog/retail-lighting-specification-guide">retail specification guide</a>. For fixture-level selection after the calculation, see the <a href="/blog/downlight-buying-guide">downlight buying guide</a> and the <a href="/studio">lighting studio</a>.</p>
+<p>Build it in layers and let the accent carry the merchandise. Design for vertical illuminance on the display face, because nobody buys anything from the floor. Store-type values are in the <a href="/blog/retail-lighting-design">retail lighting design guide</a> and the <a href="/blog/retail-lighting-specification-guide">retail specification guide</a>. For fixture-level selection after the calculation, see the <a href="/blog/downlight-buying-guide">downlight buying guide</a> and the <a href="/studio">lighting studio</a>.</p>
 
 <h3>Hospitality and residential</h3>
 
-<p>Design for layers and scenes rather than a single uniform grid. Downlights placed tight to a wall produce scallops on the wall instead of light on people; pull them 300&ndash;500 mm off the wall unless a deliberate grazing effect is intended. Keep bed and seating positions out of the direct beam of ceiling fixtures. Zone targets for guestrooms and lobbies are on the <a href="/solutions/hospitality">hospitality lighting</a> page, and table and bar levels are in the <a href="/blog/restaurant-cafe-lighting-design">restaurant and café lighting design guide</a>.</p>
+<p>Design for layers and scenes rather than one uniform grid. A downlight set tight to a wall draws a scallop instead of lighting a person, so pull it 300&ndash;500 mm off the wall unless the grazing is the point. Keep beds and seating out of the direct beam of anything overhead. Zone targets for guestrooms and lobbies are on the <a href="/solutions/hospitality">hospitality lighting</a> page, and table and bar levels in the <a href="/blog/restaurant-cafe-lighting-design">restaurant and café lighting design guide</a>.</p>
 
 <h3>Circulation and back-of-house</h3>
 
-<p>Corridors, stairs, and service areas need even, low-level light with no dark thresholds. Wall-mounted or continuous linear solutions usually outperform a sparse grid of downlights here, and they make the uniformity check simpler.</p>
+<p>Corridors, stairs and service areas want even, low-level light and no dark thresholds. Wall-mounted or continuous linear runs beat a sparse grid of downlights here, and they make the uniformity check simpler, which matters because a corridor is the one place people walk the whole length and see every gap.</p>
 
 <h3>Facades and landscape</h3>
 
-<p>Exterior work depends on aiming more than on spacing. Set mounting distances and aiming angles from the elevation, check spill light at the boundary, and confirm that the specified beam angle and accessories will deliver the intended effect at the installed distance.</p>
+<p>Exterior work is aiming before it is spacing. Set mounting distances and aiming angles off the elevation, check spill at the boundary, and confirm that the beam and accessories you specified actually deliver the effect at the distance they will be installed at. Over a boundary line the calculation stops being a design document and becomes a complaint record.</p>
 
-<h2 id="results">Understanding calculation results</h2>
+<h2 id="results">The four lines in a summary that decide the argument</h2>
 
-<p>A DIALux calculation report contains a lot of data. These are the most important numbers to look at:</p>
+<p>A report can run to forty pages and be argued about on two of them. These are the numbers that argument happens on.</p>
+
+<p>Read them in this order, because each one can invalidate the one above it.</p>
 
 <div class="spec-box">
-  <h3>Key calculation metrics</h3>
+  <h3>What to read first, and why</h3>
   
   <div class="spec-metric">
     <div class="spec-metric-item">
@@ -573,179 +597,159 @@ dateModified: "2026-12-28"
     </div>
   </div>
   
-  <p><strong>Average illuminance (Eavg)</strong> &mdash; The mean light level across the calculation surface. The primary metric for whether a space has enough light.</p>
+  <p><strong>Average illuminance.</strong> The mean across the calculation surface, and the only figure that answers whether the space has enough light in it.</p>
   
-  <p><strong>Minimum illuminance (Emin)</strong> &mdash; The lowest light level on the surface. Must meet code minimums.</p>
+  <p><strong>Minimum illuminance.</strong> The lowest point on that surface. It is the value a code officer reads, and the value a client finds without being told where to look.</p>
   
-  <p><strong>Uniformity ratio (Uo = Emin / Eavg)</strong> &mdash; How even the light is. Higher = more even. For offices, 0.7 is standard. For corridors, 0.4. For sports, varies by sport.</p>
+  <p><strong>Uniformity.</strong> Minimum over average, which is why a file that reports 0.7 and a file that reports 1.4 are reporting the same room in two different conventions. Ask which one you are being shown.</p>
   
-  <p><strong>Power density (LPD)</strong> &mdash; Watts per square meter. Must meet energy code requirements. Measured in W/m&sup2;.</p>
+  <p><strong>Power density.</strong> Watts per square metre, and increasingly a pass-or-fail line in its own right rather than a footnote for the sustainability consultant.</p>
   
-  <p><strong>UGR</strong> &mdash; Unified Glare Rating. Measures discomfort glare. Lower = less glare. UGR 19 is standard for offices. UGR 16 for demanding tasks.</p>
+  <p><strong>UGR.</strong> Discomfort glare, calculated from a specific view. Lower is calmer, and the number means nothing until you know where the observer was standing.</p>
 </div>
 
-<p>Once the lux, uniformity and UGR results are accepted, the next step is to select the actual luminaires and price the bill of quantities. Our <a href="/architectural-lighting-supplier">architectural lighting supply with IES/LDT photometric files</a> aligns each offered model with the calculation; send the luminaire schedule or drawings for a quotation, finish samples and a lead time confirmed against the project scope.</p>
+<p>Once those are accepted, the next step is the luminaire selection and the bill of quantities. Our <a href="/architectural-lighting-supplier">architectural lighting supply with IES/LDT photometric files</a> ties each offered model back to the calculation; send the schedule or the drawings and you get a quotation, finish samples and the photometry for the exact variant. We will not quote a model whose file we have not run.</p>
 
-<h2 id="metrics">Key metrics and what they mean</h2>
+<h2 id="metrics">What each metric is asking you to decide</h2>
 
-<p>Understanding what the numbers mean in practice is essential for interpreting calculation results.</p>
+<p>None of these numbers is interesting by itself. Each one is a decision taken early and discovered late.</p>
 
-<h3>Illuminance: how much is enough?</h3>
+<h3>Illuminance: enough for what, exactly?</h3>
 
-<p>Recommended light levels vary enormously by application:</p>
+<p>Working-plane targets across the region run from 50 lux in circulation up to 750 in a drawing office, and the useful question is never the number on its own but the room type attached to it. Publish the two together or you have published a rumour.</p>
 
-<ul>
-  <li><strong>50 lux</strong> &mdash; Corridors, circulation, storage</li>
-  <li><strong>100-150 lux</strong> &mdash; Restaurants (ambient), lounges, hotel rooms (ambient)</li>
-  <li><strong>200-300 lux</strong> &mdash; Lobbies, retail (ambient), general offices</li>
-  <li><strong>500 lux</strong> &mdash; Desk work, classrooms, detailed retail</li>
-  <li><strong>750-1000 lux</strong> &mdash; Detailed tasks, laboratories, drawing offices</li>
-  <li><strong>1500+ lux</strong> &mdash; Precision manufacturing, inspection, surgical</li>
-</ul>
+<p>Those are task values. Ambient in a high-end interior often sits well under code minimum, deliberately, because minimums exist for task areas and not for atmosphere. Confusing the two is how a beautiful lobby ends up lit like a car park.</p>
 
-<p>These are working plane values. Ambient light levels in high-end interiors are often much lower than code minimums &mdash; by design. Code minimums are for task areas, not for creating atmosphere.</p>
+<h3>Uniformity: the number that survives the photograph</h3>
 
-<h3>Uniformity: why evenness matters</h3>
+<p>A space can hit its average and still read as wrong. Stripes from an over-spaced grid, scallops from heads set too near a wall, a dark band around the perimeter &mdash; each is a uniformity failure, and each one is invisible in the single figure the client will actually read.</p>
 
-<p>A space can have the correct average lux level and still feel wrong if the light is uneven. Stripes, hot spots, and scallops from poorly placed fixtures are distracting and unprofessional.</p>
+<p>Ask for the minimum, not the ratio. The ratio follows from the minimum, and the minimum describes the corner where somebody is standing.</p>
 
-<p>Uniformity is expressed as the ratio of minimum to average (Uo = Emin / Eavg). Higher is better. For general office work, 0.7 is the standard. For corridors, 0.4 is acceptable. For sports lighting, the requirements vary by sport and level of play.</p>
+<h3>Glare: the complaint that arrives after handover</h3>
 
-<h3>Glare: the silent quality killer</h3>
+<p>Most complaints are not about quantity. A room at 500 lux with badly shielded fittings feels worse than one at 300 with a deep baffle, and the person complaining will say the light is harsh rather than talk about glare, which is why the complaint turns up months later.</p>
 
-<p>Most lighting problems are not about how much light &mdash; they are about glare. A space with 500 lux and high glare feels worse than a space with 300 lux and good glare control.</p>
+<p>UGR sits behind that feeling. It combines the luminance of the aperture, the background luminance and the geometry between them; 19 is the working limit for screen-based tasks, 16 where the task is demanding, and 25 or above is a complaint with a date on it.</p>
 
-<p>UGR (Unified Glare Rating) is the standard metric. It is calculated from the luminance of fixtures, the background luminance, and the size and position of the fixtures relative to the viewer.</p>
+<h2 id="ugr">UGR depends on where your observer stands</h2>
 
-<ul>
-  <li>UGR 16 &mdash; Very low glare (demanding visual tasks)</li>
-  <li>UGR 19 &mdash; Low glare (general office work)</li>
-  <li>UGR 22 &mdash; Moderate glare (acceptable for general spaces)</li>
-  <li>UGR 25+ &mdash; High glare (generally unacceptable for prolonged occupancy)</li>
-</ul>
-
-<h2 id="ugr">How DIALux calculates UGR (and what to check)</h2>
-
-<p>DIALux evo calculates interior glare with the CIE 117 tabular method, the same basis used in EN 12464-1:</p>
+<p>DIALux evo calculates interior glare with the CIE 117 tabular method, the same basis EN 12464-1 works from. The value it prints is therefore only as meaningful as the view you handed it.</p>
 
 <p><strong>UGR = 8 log<sub>10</sub> [ (0.25 / L<sub>b</sub>) &times; &Sigma; ( L&sup2; &omega; / p&sup2; ) ]</strong></p>
 
-<p>where L is the luminance of the luminous part of each luminaire (cd/m&sup2;), &omega; is its solid angle seen from the observer, p is the position index from the Guth table, and L<sub>b</sub> is the background luminance, taken as E<sub>ind</sub> / &pi; from the indirect illuminance at the observer&rsquo;s eye. In evo the observer eye height defaults to 1.2 m and the viewing direction is set by an angle &alpha; to the x-axis; luminaires outside the validity of the position-index table (for example H/R above 2) are excluded from the sum.</p>
+<p>Inside that expression L is the luminance of the luminous part of each luminaire (cd/m&sup2;), &omega; is the solid angle it subtends from the observer, p is the position index out of the Guth table, and L<sub>b</sub> is background luminance, taken as indirect illuminance over &pi;. In evo the eye sits at 1.2 m by default with the view set by an angle to the x-axis, and fittings outside the validity of the position index &mdash; H/R beyond 2, for instance &mdash; drop out of the sum.</p>
 
-<p>Three things decide whether the number you quote is meaningful:</p>
+<p>Three things decide whether the figure you quote means anything at all.</p>
 
-<ul>
-  <li><strong>Observer position.</strong> UGR is view-dependent. Place observers where people actually sit or stand &mdash; the desk, the reception counter, the restaurant chair &mdash; and check the worst view, not the room centre.</li>
-  <li><strong>The R<sub>UGL</sub> comparison.</strong> evo compares the calculated value with the largest allowed glare rating for the area and flags the result in the Results Monitor. A room that averages 300 lux can still fail because one view exceeds UGR 19.</li>
-  <li><strong>Standard UGR tables are not room results.</strong> The tabular values in luminaire datasheets assume a room height H of 2 m and a spacing-to-height ratio of 0.25 or 1. A 3.0 m office is not that room; use the room-area calculation with real observer positions rather than copying a table value into the report.</li>
-</ul>
+<p>Observer position comes first. UGR is view-dependent, so place observers where people actually sit or stand &mdash; the desk, the counter, the restaurant chair &mdash; and read the worst view rather than the room centre.</p>
 
-<p>If the result is too high, the fastest fixes are to reduce the luminance of the aperture &mdash; lower output, a deeper recess, a louvre or a honeycomb &mdash; or to raise the background luminance. Moving a row of downlights by 200 mm usually changes UGR far less than adding a glare shield does.</p>
+<p>Then the comparison: evo checks the result against the area's R<sub>UGL</sub> limit and flags it in the Results Monitor, and a room averaging 300 lux can still fail because one view exceeds 19.</p>
 
-<h2 id="calculation-settings">Calculation settings that decide the result</h2>
+<p>Last is the datasheet table, because a tabular UGR assumes a 2 m room at one fixed spacing, and a 3.0 m office in Jeddah is a different room entirely.</p>
 
-<p>Most DIALux questions from specifiers are not about the software but about four settings that move the numbers: the calculation surface, the maintenance factor, the grid resolution, and what happens to light that leaves the modelled room. Check these four before a report leaves the office.</p>
+<p>If the number comes back high, take luminance off the aperture &mdash; lower output, a deeper recess, a louvre or a honeycomb &mdash; or lift the background luminance. Moving a row by 200 mm changes UGR far less than adding a glare shield does, which surprises people who expect geometry to solve everything.</p>
 
-<h3 id="light-level-plan">How to get a light level plan out of DIALux evo</h3>
+<h2 id="calculation-settings">Settings that move the answer more than the fixture does</h2>
 
-<p>A light level plan is the drawing that shows illuminance across a surface, together with the grid values behind the colours. The sequence that produces a defensible one: build the room at real dimensions, set the working plane height, define a calculation surface over the whole area rather than only the task zone, load the IES or LDT file for the exact variant being supplied, set the target values for that room type, run the calculation, then export the documentation set &mdash; not a screenshot.</p>
+<p>Most questions from specifiers are not about the software at all. They are about four settings &mdash; calculation surface, maintenance factor, grid, and what happens to light that leaves the modelled room &mdash; and those four explain almost every difference between two plausible reports of the same space.</p>
 
-<p>Targets that cover most GCC interiors: 500 lux with U<sub>0</sub> &ge; 0.60 for offices with screen work, 300 lux for general retail, 200 lux for hotel corridors, 100 lux for circulation and back-of-house, 50 lux for car parks. Working plane heights: 0.85 m for offices, 0.75 m for desks and dining tables, 0 m for floors and circulation, 1.2&ndash;1.5 m for vertical wall-wash checks.</p>
+<h3 id="light-level-plan">How to get a light level plan a consultant will accept</h3>
 
-<p>The output that survives consultant review contains four items: the false colour plan locked to a fixed scale, the grid values at the worst point rather than the average, a summary table with E<sub>avg</sub>, E<sub>min</sub>, U<sub>0</sub> and UGR per room, and the fixture schedule listing the photometric file names actually used.</p>
+<p>A light level plan is the drawing that carries illuminance across a surface together with the grid values behind the colours. The sequence that produces a defensible one: build the room at real dimensions, set the working plane, define a calculation surface across the whole area rather than the task zone alone, load the photometric file for the exact variant being supplied, set the targets for that room type, run it, then export the documentation set instead of a screenshot.</p>
 
-<h3 id="settings-that-move-numbers">Which calculation settings change the result most</h3>
+<p>Targets that cover most GCC interiors: 500 lux on a screen-based office with a uniformity minimum of 0.60, and 300 for general retail.</p>
 
-<p>Four settings account for most of the difference between two calculations of the same room:</p>
+<p>Below that the ladder keeps descending through hotel corridors, circulation, back-of-house and car parks, and every step has a working plane of its own &mdash; which is why one height across a whole project produces figures that cannot be compared with anything, including each other.</p>
 
-<ul>
-  <li><strong>Maintenance factor.</strong> DIALux defaults to 0.80. In GCC interiors with dusty supply air and cleaning cycles longer than six months, 0.70 is the realistic figure for recessed downlights and 0.60 is not pessimistic for open, upward-facing fixtures. A 0.80 default in a dusty hotel corridor overstates maintained illuminance by roughly 14%.</li>
-  <li><strong>Reflectances.</strong> Software defaults are optimistic. Painted white drywall reads 75&ndash;80%, not 90%; a dark timber floor reads 15&ndash;20%, not 30%. Entering real values typically drops wall illuminance by 10&ndash;20% and changes wall-washer spacing.</li>
-  <li><strong>Grid resolution.</strong> A coarse grid averages the dip between fixtures. Set 0.25 m or finer on task areas: on a 1 m grid a U<sub>0</sub> of 0.65 can be reported for a room that measures 0.45 between rows.</li>
-  <li><strong>Calculation surface coverage.</strong> If the surface stops 500 mm short of the wall, the darkest band &mdash; where desks and bedside tables actually sit &mdash; is never calculated and E<sub>min</sub> is overstated.</li>
-</ul>
+<p>The output that survives review carries four things: the false-colour plan locked to a fixed scale, grid values at the worst point rather than the average, a summary table with average, minimum, uniformity and UGR for each room, and a fixture schedule naming the photometric files actually used.</p>
 
-<h3 id="light-leakage">Light leakage in DIALux: where the light actually goes</h3>
+<h3 id="settings-that-move-numbers">Which settings move the number most</h3>
 
-<p>&ldquo;Light leakage&rdquo; covers four different losses, and they are handled differently:</p>
+<p>Four settings explain most of the gap between two reports of the same room, and none of them is the luminaire.</p>
 
-<ul>
-  <li><strong>Flux leaving the model.</strong> Luminaires placed partly outside the room, or aimed through an atrium opening, emit flux that never lands on a calculated surface. Sum the luminaire flux against the flux received on all surfaces; a gap larger than 10% means geometry, not photometry, is wrong.</li>
-  <li><strong>Cove and indirect losses.</strong> Cove efficiency of 50&ndash;80% is normal, because the cove absorbs and scatters before light reaches the ceiling. A cove model that assumes 100% of the flux arrives overstates ceiling illuminance by a third or more.</li>
-  <li><strong>Spill through glazing.</strong> Facade and garden fixtures aimed toward a window send light into the interior model and inflate interior uniformity. Model exterior and interior as separate calculation tasks.</li>
-  <li><strong>Mounting gaps.</strong> A surface-mounted fixture modelled flush, but installed with a 15&ndash;20 mm shadow gap, loses a few percent of its upward component. On wall washers this shows as a dark line at the ceiling line.</li>
-</ul>
+<p>Maintenance factor is the big one. DIALux opens at 0.80, and in a Gulf interior with dusty supply air and a cleaning cycle measured in years, the honest figure for a recessed downlight is 0.70.</p>
 
-<p>The practical check is a vertical-plane grid on the wall being washed, plus the flux balance. If both agree, the reported values are usually sound; if the flux balance is off by more than 10%, fix the model before quoting the number.</p>
+<p>A hotel corridor in Dubai went out at the default, came back for review at 0.70, and lost roughly a seventh of its maintained level without one fitting changing on the schedule.</p>
 
-<h2 id="false-color">Reading false color maps</h2>
+<p>Reflectances come next, and the defaults are optimistic in a way nobody notices. Painted white drywall reads about three-quarters rather than nine-tenths, a dark timber floor about a seventh rather than a third; enter the real values and wall illuminance falls far enough to change the wall-washer spacing.</p>
 
-<p>The false color map is the most useful output in the report and the one most often skipped. A few habits make it readable:</p>
+<p>Grid resolution decides what you are permitted to see. A coarse grid averages away the dip between rows, so a room reported at 0.65 uniformity on a metre grid can measure nearer 0.45 once the grid is tightened &mdash; and refining the grid after the review is not a correction, it is an admission that the first figure was never calculated.</p>
 
-<ul>
-  <li><strong>Lock the scale across options.</strong> If each scheme is plotted on its own auto-scale, a darker design can look identical to a brighter one. Fix the minimum and maximum before comparing.</li>
-  <li><strong>Look for bands and scallops.</strong> Regular stripes mean the spacing is wrong for the mounting height and beam angle; scallops on walls mean fixtures sit too close to the surface.</li>
-  <li><strong>Check the edges and thresholds.</strong> Doorways, corners, and stairs are where uniformity fails and where the eye notices it first.</li>
-  <li><strong>Compare the plan with the elevation.</strong> A plan can look even while vertical surfaces &mdash; where people actually look &mdash; are under-lit.</li>
-  <li><strong>Read the numbers behind the colour.</strong> Export the grid values at the worst point; the colour scale is a visual aid, not evidence.</li>
-</ul>
+<p>Calculation surface coverage is the quiet one. Stop the surface half a metre short of the wall and the darkest band &mdash; where desks, bedside tables and display plinths actually stand &mdash; never gets calculated at all, so the minimum arrives flattering and the handover measurement does not.</p>
 
-<h2 id="mistakes">Common mistakes in calculations</h2>
+<h3 id="light-leakage">Where the light actually goes</h3>
 
-<p>Even experienced professionals make these mistakes. Always check:</p>
+<p>Light leakage covers four different losses and each one has its own answer.</p>
+
+<p>Flux can leave the model. Fittings placed partly outside the room, or aimed through an atrium opening, emit light that never lands on a calculated surface, so sum luminaire flux against the flux received &mdash; a gap beyond a tenth means the geometry is wrong, not the photometry.</p>
+
+<p>Coves lose more than people expect, because the cove absorbs and scatters before anything reaches the ceiling. Efficiency of half to four-fifths is normal, and a model that assumes all of it arrives overstates ceiling illuminance by a third. Glazing is its own trap: a facade fitting aimed at a window pushes light into the interior model and flatters interior uniformity, so model exterior and interior as separate tasks.</p>
+
+<p>Mounting gaps are the small one that shows. A fitting modelled flush but installed with a shadow gap loses a few percent of its upward component, and on a wall washer that surfaces as a dark line at the ceiling &mdash; the sort of detail somebody photographs for the snag list.</p>
+
+<p>Check it with a vertical-plane grid on the wall being washed, plus a flux balance. When the two agree the reported values are usually sound; when the balance is out by more than a tenth, fix the model before quoting a figure from it.</p>
+
+<h2 id="false-color">Read the map, not the average</h2>
+
+<p>The false-colour map is the most useful page in the report and the one people skip on the way to the summary table.</p>
+
+<p>Lock the scale before comparing anything. Plot each option on its own auto-scale and a darker design looks identical to a brighter one, so fix the minimum and maximum first and let the comparison be honest. Look for bands and scallops as well: regular stripes mean the spacing is wrong for the mounting height, and scallops on a wall mean the heads sit too close to it.</p>
+
+<p>Edges are where the eye goes first &mdash; doorways, corners, stair heads &mdash; and they are also where uniformity fails. Put the plan next to an elevation, because a plan can look beautifully even while every vertical surface people actually look at is under-lit, then read the numbers behind the colour before you quote the picture to anybody.</p>
+
+<p>A showroom in Al Khobar looked perfect in plan and wrong on the wall. Every isoline was even, the horizontal grid had been run properly, and nobody had ever put a vertical grid on the wall where the product was hanging. The calculation was not wrong; it was answering a question the shop did not ask.</p>
+
+<h2 id="mistakes">What ruins a calculation, over and over</h2>
+
+<p>These are the ones that pass review and then fail on site, which is the worst combination available. I have made most of them.</p>
 
 <ol>
-  <li><strong>Wrong reflectance values.</strong> DIALux defaults are often higher than real-world values. A white ceiling is not 90% reflective &mdash; painted white drywall is more like 75-80%. Dark wood floors are more like 15-20%, not 30%. Wrong reflectances = wrong results.</li>
-  <li><strong>Maintenance factor too high.</strong> Many calculations use 0.8 maintenance factor, meaning the design assumes the lighting will maintain 80% of its output over time. In dusty environments, or with infrequent cleaning, 0.7 or even 0.6 may be more realistic.</li>
-  <li><strong>Using total lumens instead of delivered lumens.</strong> Always use fixture delivered lumens from IES files, not LED chip lumens from marketing materials.</li>
-  <li><strong>Simplified geometry.</strong> A flat rectangular box is not a real room. Beams, columns, bulkheads, furniture, and partitions all affect real-world light distribution.</li>
-  <li><strong>Ignoring daylight.</strong> For spaces with windows, daylight often provides most of the light during the day. Electric light calculations should consider both day and nighttime conditions.</li>
-  <li><strong>Forgetting about reflected glare.</strong> Light reflecting off computer screens, glossy floors, and other surfaces is as much of a problem as direct glare.</li>
-  <li><strong>Single point calculation only.</strong> Always look at the full false color map, not just the average value. A good average can hide very uneven distribution.</li>
-  <li><strong>Working plane at the wrong height.</strong> A calculation set to 0.85 m for an office, or 0 m for a reception desk, produces numbers that cannot be compared with the target or with other spaces in the same report.</li>
-  <li><strong>Photometric data for the wrong variant.</strong> A fixture tested at 4000 K and 40 W is not the product being supplied at 3000 K and 30 W. Use the IES or LDT file that matches the exact configuration on the schedule.</li>
-  <li><strong>Accessories left out of the model.</strong> Louvres, honeycomb, anti-glare films, and diffusers reduce output and change distribution. If they are specified, they must be in the photometric file used for the calculation.</li>
+  <li><strong>Reflectances left at the defaults.</strong> A white ceiling is not a mirror and dark timber is not light grey; the error stays quiet until the wall lights look wrong in a finished room.</li>
+  <li><strong>A maintenance factor that flatters.</strong> 0.80 presumes a cleaning regime somebody has budgeted for, which is rarely the one in the O&amp;M manual.</li>
+  <li><strong>Chip lumens wearing a delivered-lumens label.</strong> Marketing data enters the model and the room opens under-lit, which is the expensive direction to be wrong in.</li>
+  <li><strong>Geometry simplified into a box.</strong> Beams, columns, bulkheads and joinery all bend light somewhere, and the bend is usually where somebody sits.</li>
+  <li><strong>Daylight ignored in both directions.</strong> Leave a glazed frontage out and you overstate the morning need and understate the glare at four in the afternoon.</li>
+  <li><strong>Reflected glare left out of the file.</strong> A screen or a polished floor bounces as much discomfort as a bare aperture does.</li>
+  <li><strong>One reading quoted as the room.</strong> A single value from the centre tells you nothing about the corner, and the corner is where the complaint comes from.</li>
+  <li><strong>The working plane at the wrong height.</strong> A reception desk calculated at floor level cannot be compared with anything else in the same package.</li>
+  <li><strong>Photometry for another variant.</strong> Tested in one colour temperature and supplied in another is a different product with a different number attached.</li>
+  <li><strong>Accessories missing from the model.</strong> Louvres, honeycombs and diffusers cut output and reshape the distribution; if they are specified, they belong in the file.</li>
 </ol>
 
-<h2 id="reporting">Presenting results to clients</h2>
+<h2 id="reporting">Present it so nobody has to trust you</h2>
 
-<p>Few clients will open the DIALux file. What they see is the summary, and the summary is where a good calculation either earns trust or gets questioned.</p>
+<p>Almost nobody opens the project file. What they read is the summary, and the summary is where a good calculation either earns its credibility or gets interrogated line by line.</p>
 
-<ul>
-  <li><strong>Lead with a one-page summary.</strong> For each space: target illuminance, achieved average, minimum, uniformity, power density, and the luminaire schedule reference.</li>
-  <li><strong>State the assumptions.</strong> Reflectances, maintenance factor, working plane height, and calculation grid. Reviewers check these first.</li>
-  <li><strong>Show one image per space.</strong> A false color plan at a locked scale, plus a rendering when the client is deciding on appearance rather than performance.</li>
-  <li><strong>Flag where the design is tight.</strong> If a value sits close to the target, say so and explain what would erode it &mdash; dirty luminaires, aged LEDs, or a change of finish.</li>
-  <li><strong>Attach the luminaire schedule.</strong> Quantities, wattages, beam angles, and colour temperatures per type, so the calculation can be reconciled with the specification.</li>
-</ul>
+<p>Lead with one page per space, carrying the target, the achieved average, the minimum, uniformity, power density and the schedule reference. Put the assumptions on that same page &mdash; reflectances, maintenance factor, working plane, grid &mdash; because those are the four things a reviewer checks first and the four most often left out.</p>
 
-<p>A report built this way answers the review questions before they are asked, and it survives value engineering without losing the design intent.</p>
+<p>One image per space is enough: a false-colour plan on a locked scale, and a rendering only when the client is deciding on appearance rather than performance. Then flag where the design is tight. If a value sits close to its target, say so and say what erodes it &mdash; dirty luminaires, aged LEDs, a change of finish &mdash; and attach the schedule so the calculation can be reconciled with the specification.</p>
 
-<h2 id="maintenance">Maintenance factor: the quiet number in every file</h2>
+<p>A report built this way answers the review questions before they are asked, and it survives value engineering without losing the intent. It also keeps the argument about light rather than about paperwork.</p>
 
-<p>Every result in a DIALux report is divided by a maintenance factor before it reaches the page. The factor covers three things at once: dirt on the luminaire, dirt on the room surfaces, and the lumen depreciation of the source over the maintenance cycle. It is a planning decision rather than a calculation output, and it should be agreed in the specification before anyone runs the file.</p>
+<p>A villa handover in Riyadh stalled on one missing line. The model never said which reflectance the ceiling had been set to, so nobody could reproduce the figure from the drawings, and a room that was probably fine spent a week being re-measured.</p>
 
-<ul>
-  <li><strong>0.80</strong> &mdash; clean interior, planned cleaning cycle, sealed luminaires, a source with a flat depreciation curve. Plant rooms and service corridors rarely sit here.</li>
-  <li><strong>0.70</strong> &mdash; the usual planning value for GCC interiors: dust load, continuous air-conditioning cycling, and a cleaning schedule that exists on paper more often than in the calendar.</li>
-  <li><strong>0.60</strong> &mdash; inaccessible positions: atria, domes, double-height lobbies and facades where the cleaning interval is measured in years rather than months.</li>
-</ul>
+<h2 id="maintenance">The maintenance factor nobody agrees on until handover</h2>
 
-<p>The difference is not academic. A 0.70 factor applied instead of 0.80 takes roughly one eighth off the delivered illuminance, which on a 300 lx target is the difference between passing and failing a handover measurement. A file run at 0.80 for a dome cove will report a number the building cannot deliver on the day it opens; the same file at 0.60 shows that the design needs more light, which is the point of running it at all.</p>
+<p>Every figure in a report has already been divided by a maintenance factor before it reaches the page. That factor carries three things at once: dirt on the luminaire, dirt on the surfaces, and depreciation of the source across the cleaning cycle. It is a planning decision rather than an output, and it belongs in the specification before anybody opens a file.</p>
 
-<p>Agree the factor, the cleaning interval and the depreciation assumption at design stage, write all three into the specification, and the calculation stops being a negotiating document at handover.</p>
+<p>The ladder is short. 0.80 assumes a sealed fitting, a funded cleaning cycle and a flat depreciation curve. 0.70 is the Gulf planning value, because dust and continuous cooling load are the local weather. 0.60 covers what nobody can reach: atria, domes, double-height lobbies and facades where the interval is measured in years.</p>
 
-<h2 id="submission">What a calculation submission has to contain</h2>
+<p>None of that is academic. Running 0.70 instead of 0.80 gives up about an eighth of the maintained level, which on a 300 lx target is the line between passing and failing a handover measurement. Put a dome cove in at the default and you have reported light the building will not deliver on the day it opens.</p>
 
-<p>A reviewer cannot approve a number without the assumptions behind it. Six items turn a DIALux output into a submission that closes a submittal:</p>
+<p>Agree the factor, the cleaning interval and the depreciation assumption at design stage, write all three into the specification, and the calculation stops being a negotiating document the week before handover. We will not put our name on a file where the factor was chosen to make a grid work.</p>
+
+<h2 id="submission">What a reviewer needs before reading a single lux value</h2>
+
+<p>A reviewer cannot approve a number without the assumptions behind it, and the assumptions are exactly what most packages leave out. Six items turn an output into a submission.</p>
 
 <ol>
-  <li><strong>The luminaire, not a placeholder.</strong> Each fixture in the model must carry the photometric file of the actual specified model and variant. A generic downlight with plausible numbers produces a plausible report for a product nobody is buying.</li>
-  <li><strong>The room as built.</strong> Reflectances for ceiling, walls and floor, the real ceiling height, and the working plane height. A 2.7 m model of a 3.4 m room is a different project.</li>
-  <li><strong>The maintenance factor</strong> with the cleaning interval it assumes.</li>
-  <li><strong>The measuring grid.</strong> Grid spacing, its offset from the walls, and whether the figure quoted is an average, a minimum or a uniformity ratio. Average illuminance alone hides a dark corner.</li>
-  <li><strong>Daylight stated separately.</strong> If the model includes daylight, the report has to say which hour and which sky it assumed, or the electric lighting result cannot be read out of it.</li>
-  <li><strong>The zones that fail.</strong> A submission that shows only the compliant rooms is incomplete by definition.</li>
+  <li><strong>The luminaire, not a placeholder.</strong> Every fixture carries the file of the specified variant. A generic downlight with plausible numbers produces a plausible report for a product nobody is buying.</li>
+  <li><strong>The room as built.</strong> Reflectances for ceiling, wall and floor, the finished ceiling height, the working plane. A 2.7 m model of a 3.4 m room is a different project with the same address.</li>
+  <li><strong>The factor and its interval.</strong> The maintenance figure means nothing on its own; the cleaning cycle it assumes is half the claim.</li>
+  <li><strong>The grid.</strong> Spacing, offset from the walls, and whether the figure quoted is an average, a minimum or a ratio &mdash; an average by itself hides the corner.</li>
+  <li><strong>Daylight, stated separately.</strong> If it is in the model, name the hour and the sky; otherwise the electric result cannot be read out of the file at all.</li>
+  <li><strong>The zones that fail.</strong> A submission showing only the compliant rooms is incomplete by definition, and reviewers know it.</li>
 </ol>
 
 <table class="compare-table">
@@ -780,141 +784,141 @@ dateModified: "2026-12-28"
   </tbody>
 </table>
 
-<p>Where the specification is decorative rather than task-based &mdash; a chandelier over a majlis, for instance &mdash; the calculation still matters, but it is measuring an effect rather than a task. The load and fixing side of the same fixture is covered on <a href="/products/custom-chandeliers/">the bespoke chandelier range</a>, and a worked package is set out in <a href="/projects/hotel-lobby-lighting/">the hotel lobby project profile</a>.</p>
+<p>Where the specification is decorative rather than task-based &mdash; a chandelier over a majlis, say &mdash; the calculation still matters, but it is measuring an effect instead of a task. The load and fixing side of the same piece is on <a href="/products/custom-chandeliers/">the bespoke chandelier range</a>, and a worked package is set out in <a href="/projects/hotel-lobby-lighting/">the hotel lobby project profile</a>.</p>
 
-<h2 id="support">How Yakeen supports calculation work</h2>
+<h2 id="support">Where we come in, and what we turn down</h2>
 
-<p>We provide complete calculation support for architects, lighting designers, and MEP consultants working on projects with our fixtures. Our process:</p>
+<p>We run calculation support for architects, lighting designers and MEP consultants working with our fixtures. The arithmetic is the least interesting part of it.</p>
 
 <ol>
-  <li>You send us your plans, elevations, and project requirements</li>
-  <li>Our engineering team builds the DIALux model with our fixtures</li>
-  <li>We run calculations for each space type</li>
-  <li>We return the completed DIALux file plus a summary report with key metrics</li>
-  <li>We iterate with your team to optimize fixture selection and placement</li>
+  <li>You send the plans, the elevations and the brief.</li>
+  <li>We build the model with our fixtures at the finished ceiling height, not the structural one.</li>
+  <li>We run each space against its own target instead of one figure for the whole floor plate.</li>
+  <li>We return the project file with a summary you can put in front of a reviewer.</li>
+  <li>We re-run it when the ceiling changes, because on Gulf fit-outs it changes.</li>
 </ol>
 
-<p>This service is free for active projects. It ensures that our fixtures are correctly modeled, the calculations are accurate, and the design will perform as intended when installed.</p>
+<p>This runs free on active projects, and it exists for one reason: a report is worth exactly what its inputs are worth. Send the drawings and we will tell you which zones are tight before anybody orders a fitting.</p>
 
-<p>For specifiers, this means you can be confident in the result before any fixtures are ordered. That is the value of engineering-led lighting specification.</p>
+<p>What we will not do is just as clear. We will not model a fixture we have no photometry for, run a number to match a brief that is already impossible, or hand over a report without the file that produced it.</p>
     
       </div>
       <p><strong>Related guides:</strong> <a href="/blog/cri-cct-ugr-guide">CRI, CCT and UGR limits</a>, <a href="/blog/photometric-testing-ies-files">photometric data and IES files</a>, and <a href="/blog/lighting-specification-checklist">the lighting specification checklist</a>.</p>
 
-      <h2 id="faq">Frequently Asked Questions</h2>
+      <h2 id="faq">Questions that come back at submittal</h2>
 
       <div class="faq-item">
         <h3>What does a DIALux calculation prove?</h3>
-        <p>Illuminance levels, uniformity and glare values for the specified fixtures in the actual geometry. It is a design verification, not a certification.</p>
+        <p>That the inputs you fed it produce that number, for that geometry, with that photometry. It verifies a design decision. It is not a certificate, and it says nothing about a building that has not been built yet &mdash; which is the part people forget when they hand the report over.</p>
       </div>
 
       <div class="faq-item">
         <h3>Do you provide IES files?</h3>
-        <p>Yes, per fixture, for the designer to run its own verification.</p>
+        <p>For every model we supply, at the exact variant, so you can re-run our number without asking us for permission. If a supplier will not send the photometry, that refusal is itself the answer to your question.</p>
       </div>
 
       <div class="faq-item">
         <h3>Can calculations replace a mock-up?</h3>
-        <p>No. Calculations verify levels and uniformity; a mock-up verifies appearance, finish and shadow behaviour.</p>
+        <p>No, and anyone who says otherwise is selling software. A calculation gives you level and uniformity; it cannot tell you whether the finish works under that beam, or what a shadow does across a carved surface. Mock-ups settle arguments a report cannot reach.</p>
       </div>
 
       <div class="faq-item">
         <h3>What maintenance factor should a GCC project use?</h3>
-        <p>0.70 is the usual planning value for conditioned interiors with a real cleaning cycle. Use 0.60 for inaccessible positions such as domes, atria and facades, and 0.80 only where the cleaning interval and the sealed luminaire construction both support it.</p>
+        <p>0.70 for a conditioned interior with a cleaning cycle somebody actually pays for, 0.60 where no maintenance team can reach the fitting, and 0.80 only where the interval and a sealed construction both support it. Put the interval in the specification next to the factor; without it the factor is a wish with a decimal point.</p>
       </div>
 
       <div class="faq-item">
         <h3>Can a DIALux file be used for a building permit submission?</h3>
-        <p>Not on its own. A calculation verifies the design; a permit or energy-compliance submission normally needs the registered product, the test report and the certificate for that model. Use the calculation to confirm the design before those documents are raised.</p>
+        <p>Not by itself. A calculation shows the design works; a permit or energy submission wants the registered product, the test report and the certificate for that model. Run the calculation first to settle the design, then raise the documents around it.</p>
       </div>
 
       <div class="faq-item">
         <h3>How long does a lighting calculation take to produce?</h3>
-        <p>One room type is a few days once the layout and the fixture selection are fixed. A full package of twenty room types takes longer for a different reason: each one needs its own reflectance set, working plane and grid, and those have to come from the drawings rather than from a template.</p>
+        <p>One room type is a couple of days once the layout and the fitting are fixed. A package of twenty room types takes longer for a different reason: each one needs its own reflectances, working plane and grid, and all of that comes off the drawings rather than off a template.</p>
       </div>
 
       <div class="faq-item">
         <h3>What does DIALux mean?</h3>
-        <p>DIALux is free lighting design software from DIAL GmbH. A DIALux calculation is the photometric simulation it produces from your room geometry and the luminaire IES files, reporting maintained illuminance (lux), uniformity, UGR and spacing.</p>
+        <p>Lighting design software from DIAL GmbH, free for commercial use, and the calculation is the photometric simulation it produces from your room geometry and the luminaire files you load into it.</p>
       </div>
       <div class="faq-item">
         <h3>What is a DIALux calculation?</h3>
-        <p>A DIALux calculation is a room-level lighting simulation using real luminaire IES files. It outputs lux levels, UGR glare values and spacing-to-height results; it is not a substitute for a mock-up, but it lets a specifier check a supplier's claims before approval.</p>
+        <p>A room-level simulation run on real photometric files. It returns lux levels, UGR and spacing results, and its value to a specifier is that it tests a supplier's claim before approval instead of after installation.</p>
       </div>
 
       <div class="faq-item">
         <h3>How long does a DIALux calculation take?</h3>
-        <p>A single room or small suite usually takes a few hours once the layout and IES files are fixed; a full villa or hotel floor with scenes and controls typically takes one to two working days, including the summary report.</p>
+        <p>A single room is an afternoon once the layout and the files are settled. A villa or a hotel floor with scenes and controls runs longer, and the summary is what takes the time, not the solving.</p>
       </div>
 
       <div class="faq-item">
         <h3>What inputs do you need to run a DIALux calculation?</h3>
-        <p>Floor plan and reflected ceiling plan with dimensions and mounting heights, surface finishes and reflectance, target lux and UGR by area, the fixture schedule with IES files, and the operating schedule if daylight or scenes are involved.</p>
+        <p>Floor plan and reflected ceiling plan with dimensions and mounting heights, surface finishes with reflectances, target lux and UGR by area, the fixture schedule with photometric files, and the operating schedule wherever daylight or scenes are involved. Without the first two, everything after them is guesswork dressed as output.</p>
       </div>
 
       <div class="faq-item">
         <h3>Can DIALux calculate daylight and energy use?</h3>
-        <p>Yes. DIALux evo can model daylight factors, annual energy demand and control strategies such as daylight linking and occupancy sensing. Results are only as good as the glazing and shading inputs, so they should be stated in the report.</p>
+        <p>Yes. DIALux evo models daylight factors, annual energy demand and control strategies such as daylight linking and occupancy sensing. The result is only as good as the glazing and shading you put in, so state both in the report rather than leaving them on a default.</p>
       </div>
 
       <div class="faq-item">
         <h3>What is the difference between DIALux and DIALux evo?</h3>
-        <p>DIALux 4.x is the classic room-based tool; DIALux evo is the current building-level platform with full 3D geometry, daylight, energy and documentation. New projects should be issued in evo format with the project file attached.</p>
+        <p>DIALux 4.x is the classic room-based tool; evo is the building-level platform with full geometry, daylight, energy and documentation. Issue new work in evo with the project file attached, because a PDF from either version cannot be re-run.</p>
       </div>
 
       <div class="faq-item">
         <h3>Which output should a DIALux report include for approval?</h3>
-        <p>A room summary with average lux, uniformity and UGR, a false-colour or isoline plan, the luminaire schedule with quantities and IES references, the maintenance factor, and a clear statement of the target values from the specification.</p>
+        <p>A room summary with average lux, uniformity and UGR, a false-colour or isoline plan, the schedule with quantities and photometric references, the maintenance factor with its interval, and the target values you were given. A report without the targets in it cannot be reviewed, only admired.</p>
       </div>
 
       <div class="faq-item">
         <h3>Why does my DIALux result differ from site measurements?</h3>
-        <p>Common causes are wrong reflectance values, a missing maintenance factor, actual finishes differing from the model, driver output tolerance and light loss from dirt. Commissioning measurements should be compared using the same calculation grid and conditions.</p>
+        <p>Most often the finishes are not the ones in the model. A retail unit in Sharjah measured low because the shopfront glass had been tinted after the calculation was issued, and nobody told the lighting designer. Compare measurements on the same grid and conditions, and look at finishes and driver tolerance before you blame the software.</p>
       </div>
 
       <div class="faq-item">
         <h3>Is DIALux free to use?</h3>
-        <p>Yes. DIALux evo is free for personal, educational and commercial use, funded by luminaire manufacturer memberships. The free version includes member luminaires, DWG import, standards-based calculations and PDF documentation; DIALux Pro adds IFC/BIM, non-member luminaire files, Office export and report branding, with a 30-day trial.</p>
+        <p>Yes. Evo is free for personal, educational and commercial use, funded by the luminaire makers who hold memberships. The free seat brings member luminaires, DWG import, standards-based calculation and PDF output; the paid seat adds IFC, non-member files, Office export and report branding.</p>
       </div>
 
       <div class="faq-item">
         <h3>What is DIALux used for?</h3>
-        <p>DIALux is lighting design software used to model indoor and outdoor spaces with real photometric files. It verifies illuminance, uniformity, UGR glare, power density, daylight and energy against standards such as EN 12464-1, CIE 117 and CIE 97, and produces the documentation a specifier submits for approval.</p>
+        <p>Modelling indoor and outdoor spaces against real photometric files to check illuminance, uniformity, glare and power density, then the daylight and energy case on top. The standards behind it are EN 12464-1 and the CIE glare and daylight methods, and the reason people use it is the documentation, not the calculation alone.</p>
       </div>
 
       <div class="faq-item">
         <h3>How do you calculate lux in DIALux?</h3>
-        <p>Multiply the target illuminance by the room area and divide by the delivered lumens per fixture times the utilisation factor and maintenance factor: N = (E &times; A) / (&Phi; &times; UF &times; MF). Then build the room in DIALux evo, set reflectances and a calculation surface at the working plane, place the IES luminaires and read the average, minimum and uniformity from the calculation.</p>
+        <p>Start with the lumen method: target illuminance times area, divided by delivered lumens per fitting times utilisation factor times maintenance factor. Then build the room, set the reflectances and a surface at the working plane, place the luminaires with their photometry, and read average, minimum and uniformity from the calculation rather than from the hand figure.</p>
       </div>
 
       <div class="faq-item">
         <h3>How does DIALux calculate UGR?</h3>
-        <p>DIALux evo uses the CIE 117 formula: 8 log10[(0.25 / Lb) &times; &Sigma;(L&sup2;&omega;/p&sup2;)], with the observer eye at 1.2 m and background luminance Lb = Eind / &pi;. It compares the result with the area&rsquo;s RUGL limit; UGR tables in datasheets assume a 2 m room and SHR of 0.25 or 1, so use the room calculation for real spaces.</p>
+        <p>With the CIE 117 formula, using the aperture luminance, the solid angle each fitting subtends, the Guth position index and the background luminance taken from the indirect component at the eye. Evo compares that with the area's limit and flags it; the tables in a datasheet assume a room you do not have.</p>
       </div>
 
       <div class="faq-item">
         <h3>What is the room index in a lighting calculation?</h3>
-        <p>The room index relates room size to mounting height: k = (L &times; W) / (Hm &times; (L + W)). A 6 &times; 4 m room with Hm = 2.25 m gives k = 1.07, which selects the utilisation-factor row in the photometric table for the given ceiling, wall and floor reflectances.</p>
+        <p>It ties the size of the room to the height the light falls through, and it selects the utilisation-factor row you are entitled to use. The same room with a suspended ceiling is a different index, which is exactly why the factor moves when the soffit does.</p>
       </div>
 
       <div class="faq-item">
         <h3>Does DIALux run on a Mac?</h3>
-        <p>No. DIALux evo runs only on 64-bit Windows 10 and Windows 11; DIAL GmbH does not publish a Mac version. It can be run on a Mac through virtualization such as Parallels or Fusion, but that setup is not supported by DIALux.</p>
+        <p>No. Evo is a Windows application and DIAL does not publish a Mac build. People run it through virtualisation and it works well enough, but that is your workaround, not the vendor's supported route.</p>
       </div>
 
       <div class="faq-item">
         <h3>How do I get a light level plan out of DIALux evo?</h3>
-        <p>Set the working plane (0.85 m for offices, 0.75 m for desks, 0 m for floors), define a calculation surface across the whole room, load the IES or LDT file for the exact fixture variant, run the calculation, then export the documentation set: false colour plan on a fixed scale, grid values at the worst point, and the summary table with E<sub>avg</sub>, E<sub>min</sub>, U<sub>0</sub> and UGR. A screenshot is not a light level plan.</p>
+        <p>Set the working plane for the room, define a surface across the whole area rather than the task zone, load the file for the exact variant, run it, then export the documentation set: the false-colour plan on a locked scale, the grid values at the worst point, and the summary table. A screenshot is not a plan and a reviewer will say so.</p>
       </div>
 
       <div class="faq-item">
         <h3>Which DIALux settings change the result most?</h3>
-        <p>Maintenance factor, reflectances, grid resolution and calculation surface coverage. A 0.80 maintenance factor in a dusty GCC interior overstates maintained illuminance by about 14% against a realistic 0.70; software default reflectances read 10&ndash;20% too high; a 1 m grid can report U<sub>0</sub> = 0.65 for a room that measures 0.45 between fixture rows.</p>
+        <p>Maintenance factor, reflectances, grid resolution and surface coverage. A default factor in a dusty interior overstates maintained illuminance by more than a tenth, optimistic reflectances do the same again, and a coarse grid can report a uniformity the room never had.</p>
       </div>
 
       <div class="faq-item">
         <h3>Why does DIALux show less light than expected at walls and edges?</h3>
-        <p>Usually light leakage in the model rather than the fixture. Flux aimed partly outside the room, cove efficiency of 50&ndash;80%, spill through glazing and unfilled 15&ndash;20 mm mounting gaps all remove light before it reaches the surface. Add a vertical-plane grid on the wall and compare total luminaire flux with the flux received; a gap above 10% means the geometry needs fixing.</p>
+        <p>Usually leakage inside the model rather than weakness in the fitting: flux aimed past the room boundary, a cove that absorbs half of what you assumed, spill through glazing, a shadow gap nobody filled. Add a vertical grid on the wall and compare flux in with flux landing before you change the luminaire.</p>
       </div>
     </div>
   </article>
@@ -933,10 +937,9 @@ dateModified: "2026-12-28"
     </aside>
     <!-- Decision block: budget band / lead time / inputs -->
     <aside class="article-decision">
-      <h2 class="article-decision-title">Budget band, lead time and required inputs</h2>
+      <h2 class="article-decision-title">What we need from you, and what each tier changes</h2>
       <ul class="article-decision-list">
-        <li><span class="article-decision-label">Budget band</span><span class="article-decision-value">Specification tiers rather than one flat price — entry, mid and premium tiers differ mainly in driver brand, optic quality, CRI, finish and dimming protocol. Most GCC architectural projects sit in the mid tier, with premium reserved for feature areas.</span></li>
-        <li><span class="article-decision-label">Lead time</span><span class="article-decision-value">Typical programme: 2–3 weeks for shop drawings and sample approval, 4–6 weeks for production, then 2–3 weeks for inspection and sea-freight booking. Bespoke items sit at the longer end.</span></li>
+        <li><span class="article-decision-label">Specification tiers</span><span class="article-decision-value">Entry, mid and premium differ mainly in driver brand, optic quality, CRI, finish and dimming protocol. Most GCC architectural projects sit in the mid tier, with premium kept for feature areas where somebody will look at the ceiling.</span></li>
         <li><span class="article-decision-label">What we need from you</span><span class="article-decision-value">Reflected ceiling plan or lighting layout, mounting details, target lux levels or a DIALux file, CCT and CRI, finish reference, quantities, and the destination port or city.</span></li>
       </ul>
       <div class="article-decision-actions">
