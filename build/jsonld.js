@@ -60,7 +60,8 @@ function buildPageSchema(fm, base) {
   const type = fm.type || 'webpage';
 
   // WebPage schema (all pages)
-  schemas.push({
+  // WebPage schema (all pages)
+  const webPage = {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
     '@id': fm.canonical + '#webpage',
@@ -72,7 +73,13 @@ function buildPageSchema(fm, base) {
       '@type': 'WebSite',
       '@id': SITE_BASE + '#website',
     },
-  });
+  };
+  // 内容最后复核日期。只取 front-matter 里人工确认过的日期，不拿构建时间冒充
+  // —— 每次部署都写「今天」会让 lastmod 变成噪音，Google 会直接忽略。
+  if (fm.dateModified) webPage.dateModified = fm.dateModified;
+  else if (fm.datePublished) webPage.dateModified = fm.datePublished;
+  if (fm.datePublished) webPage.datePublished = fm.datePublished;
+  schemas.push(webPage);
 
   // Article schema (blog posts, insights, guides)
   if (type === 'article' || fm.datePublished) {
