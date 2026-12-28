@@ -36,7 +36,8 @@
         { "label": "Whole-Villa Lighting", "labelAr": "إضاءة الفيلا الكاملة", "href": "solutions/luxury-residential.html", "hrefAr": "solutions/luxury-residential-ar.html" },
         { "label": "Hospitality", "labelAr": "الضيافة والفنادق", "href": "solutions/hospitality.html", "hrefAr": "solutions/hospitality-ar.html" },
         { "label": "Retail", "labelAr": "المتاجر والتجزئة", "href": "solutions/retail.html", "hrefAr": "solutions/retail-ar.html" },
-        { "label": "Restaurants & F&B", "labelAr": "المطاعم والمقاهي", "href": "solutions/restaurants-fnb.html", "hrefAr": "solutions/restaurants-fnb-ar.html" }
+        { "label": "Restaurants & F&B", "labelAr": "المطاعم والمقاهي", "href": "solutions/restaurants-fnb.html", "hrefAr": "solutions/restaurants-fnb-ar.html" },
+        { "label": "Wireless Control", "labelAr": "التحكم اللاسلكي", "href": "solutions/wireless-control.html", "hrefAr": "solutions/wireless-control-ar.html" }
       ]
     },
     {

@@ -1,0 +1,337 @@
+---
+title: "Wireless Lighting Control & Retrofit — Casambi, DALI"
+description: "Wireless lighting control for retrofit: when BLE mesh beats a DALI bus, how Casambi and Tuya-style stacks actually differ, and what we deliver per project."
+navVariant: "transparent"
+lang: "en"
+ogImage: "https://www.yakeenlighting.com/images/hero-downlights.webp"
+canonical: "https://www.yakeenlighting.com/solutions/wireless-control.html"
+type: "service"
+serviceName: "Wireless Lighting Control and Retrofit"
+dateModified: "2026-12-28"
+---
+<section class="page-hero">
+    <div class="page-hero-bg" style="background-image: url('/images/hero-downlights.webp')"></div>
+    <div class="container">
+      <div class="hero-breadcrumb">
+        <a href="../index.html">Home</a> / <a href="index.html">Solutions</a> / <span>Wireless Control</span>
+      </div>
+      <h1 class="hero-title">Wireless control,<br><em>for ceilings you cannot open again.</em></h1>
+      <p class="hero-subtitle">Control for stone-clad walls, heritage rooms and villas already handed over &mdash; a BLE mesh or a DALI bridge instead of a bus cable. And an honest list of where it stops working.</p>
+      <div class="hero-actions">
+        <a href="../start-project.html" class="btn btn--gold">Start your project</a>
+        <a href="#decide" class="btn btn--outline">When it wins &rarr;</a>
+      </div>
+    </div>
+    <div class="hero-stat-row">
+      <div class="container hero-stats">
+        <div class="hero-stat"><span class="stat-num">64</span><span class="stat-label">Addresses per DALI bus</span></div>
+        <div class="hero-stat"><span class="stat-num">250</span><span class="stat-label">Devices per BLE mesh network</span></div>
+        <div class="hero-stat"><span class="stat-num">0</span><span class="stat-label">Control cables between fixtures</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="decide">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-header-left">
+          <div class="section-kicker">The Decision</div>
+          <h2 class="section-title">Wireless is a retrofit answer. <em>It is not a cheaper DALI.</em></h2>
+          <p class="section-desc">The question is never "wireless or wired" in the abstract. It is whether the control cable can still be run &mdash; and who has to maintain the thing in year eight.</p>
+        </div>
+      </div>
+
+      <div class="beam-compare">
+        <table class="beam-table">
+          <thead>
+            <tr>
+              <th>Situation</th>
+              <th>Wireless mesh</th>
+              <th>Wired DALI-2</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Finishes closed, no void access</strong></td>
+              <td>First choice &mdash; the only option that does not damage the ceiling</td>
+              <td>Bus cable cannot be pulled; destructive</td>
+            </tr>
+            <tr>
+              <td><strong>New build with tray already installed</strong></td>
+              <td>Works, but adds a gateway and a battery-free switch decision</td>
+              <td>Cheaper, simpler, no RF survey needed</td>
+            </tr>
+            <tr>
+              <td><strong>Heritage or listed interiors</strong></td>
+              <td>Wins on fabric protection &mdash; no new chases</td>
+              <td>Only where existing trunking can be reused</td>
+            </tr>
+            <tr>
+              <td><strong>Single system above ~500 nodes</strong></td>
+              <td>Splits into several mesh networks with gateways between them</td>
+              <td>8 bus lines at 64 addresses, or DALI+ over IP</td>
+            </tr>
+            <tr>
+              <td><strong>Emergency and escape lighting</strong></td>
+              <td>Keep it on its own circuit; do not route emergency through a dimming mesh</td>
+              <td>Standard arrangement, addressable and testable</td>
+            </tr>
+            <tr>
+              <td><strong>Tender names DALI-2 only</strong></td>
+              <td>Hybrid: BLE nodes bridge into a DALI bus through a gateway</td>
+              <td>Compliant as written</td>
+            </tr>
+            <tr>
+              <td><strong>Owner wants phone control in a villa</strong></td>
+              <td>Fine, and the reason most of these projects exist</td>
+              <td>Overkill for twelve rooms</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="platform-note">If the ceiling is open and a bus can be pulled, run the bus. Wireless costs more per point than cable once you count gateways, RF survey and commissioning time &mdash; it wins on access, not on unit price.</p>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="stacks">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-header-left">
+          <div class="section-kicker">Three Stacks, Not One</div>
+          <h2 class="section-title">"Smart" is three different products <em>sold under one word.</em></h2>
+          <p class="section-desc">A Wi-Fi module from a consumer IoT platform and a wireless node specified on an architectural project are not the same purchase, even when both are described as app-controlled.</p>
+        </div>
+      </div>
+
+      <div class="beam-compare">
+        <table class="beam-table">
+          <thead>
+            <tr>
+              <th>Dimension</th>
+              <th>DALI-2, wired</th>
+              <th>BLE mesh (Casambi-class)</th>
+              <th>Consumer IoT stack (Tuya-class)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Certification basis</strong></td>
+              <td>IEC 62386, DALI Alliance certification</td>
+              <td>Vendor ecosystem; DALI bridge for hybrid</td>
+              <td>Vendor platform; module-level approvals only</td>
+            </tr>
+            <tr>
+              <td><strong>Commissioning</strong></td>
+              <td>Addressing on site, software or handheld</td>
+              <td>App-based, no controller cabinet</td>
+              <td>Consumer app, one owner account per home</td>
+            </tr>
+            <tr>
+              <td><strong>Cloud dependency</strong></td>
+              <td>None</td>
+              <td>Optional &mdash; runs locally without internet</td>
+              <td>Normally required for remote access and voice</td>
+            </tr>
+            <tr>
+              <td><strong>Network size</strong></td>
+              <td>64 addresses per bus line</td>
+              <td>Up to 250 devices per network</td>
+              <td>Vendor-defined; often one mesh per home</td>
+            </tr>
+            <tr>
+              <td><strong>Accepted in a schedule</strong></td>
+              <td>Universal</td>
+              <td>Yes, when the consultant names it</td>
+              <td>Almost never &mdash; raises an RFI</td>
+            </tr>
+            <tr>
+              <td><strong>Who maintains it in year eight</strong></td>
+              <td>Any DALI-literate engineer</td>
+              <td>Any partner in the ecosystem</td>
+              <td>Whoever still holds the account and the app</td>
+            </tr>
+            <tr>
+              <td><strong>Radio approval per SKU</strong></td>
+              <td>Not applicable</td>
+              <td>Yes &mdash; CST in KSA, TDRA in UAE</td>
+              <td>Yes, and per module revision</td>
+            </tr>
+            <tr>
+              <td><strong>Where it belongs</strong></td>
+              <td>New build, hotels, public buildings</td>
+              <td>Retrofit, heritage, villas, fit-outs</td>
+              <td>Owner-supplied devices, single dwellings</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="platform-note">A consumer IoT stack is not a bad product &mdash; it is a different purchase. It assumes one person holds the account. A project assumes the building outlives that person.</p>
+    </div>
+  </section>
+
+  <section class="section" id="what-no-cable-removes">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-header-left">
+          <div class="section-kicker">What "No Wiring" Actually Means</div>
+          <h2 class="section-title">It removes the bus. <em>It does not remove first fix.</em></h2>
+          <p class="section-desc">Every fixture still needs a permanent live and a neutral. What disappears is the control pair between them &mdash; and with it the cabinet, the tray depth and the sequencing that usually forces the ceiling open.</p>
+        </div>
+      </div>
+
+      <div class="beam-compare">
+        <table class="beam-table">
+          <thead>
+            <tr>
+              <th>Removed by going wireless</th>
+              <th>Still required on site</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Control cable between luminaires</td>
+              <td>Permanent live and neutral at every fixture head</td>
+            </tr>
+            <tr>
+              <td>Dimmer cabinet and its wall space</td>
+              <td>A power point for the gateway, on the lighting circuit</td>
+            </tr>
+            <tr>
+              <td>Void depth for a control tray</td>
+              <td>An RF survey where ceilings are concrete, steel or plaster on metal lath</td>
+            </tr>
+            <tr>
+              <td>Weeks of first-fix sequencing before closing ceilings</td>
+              <td>Commissioning on site, by a person with the app and the schedule</td>
+            </tr>
+            <tr>
+              <td>Rewiring if the scene logic changes later</td>
+              <td>Address labels on every node, and a spare ratio in the order</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="eng-note">
+        <strong>The wall switch is the trap.</strong> A switch without a neutral has no power for a radio module, so "wireless" retrofits usually land on one of three answers: a battery-free kinetic switch, a module mounted at the fixture instead of the wall, or pulling a neutral to that box. Each is a different price and a different level of wall damage &mdash; settle it before the quotation, not after.
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="delivery">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-header-left">
+          <div class="section-kicker">What We Deliver</div>
+          <h2 class="section-title">The fixtures and the control layer, <em>from one schedule.</em></h2>
+          <p class="section-desc">Wireless control fails in handover far more often than in specification &mdash; unlabelled nodes, no as-built scene list, a gateway nobody documented. These four items are what we hand over.</p>
+        </div>
+      </div>
+
+      <div class="eng-grid">
+        <div class="eng-card">
+          <h3>Driver and node options</h3>
+          <p>DALI-2 D4i, 0-10V, phase-cut, or a wireless-ready driver per fixture type. One driver family per project, not one per room, so spares stay interchangeable.</p>
+        </div>
+        <div class="eng-card">
+          <h3>Addressing schedule</h3>
+          <p>Every node gets a type mark and a logical address before it leaves, printed on the fixture label and carried into the as-built control schedule.</p>
+        </div>
+        <div class="eng-card">
+          <h3>RF survey note</h3>
+          <p>Node placement, gateway position and any area where masonry or a lift core will need an extra node &mdash; issued as a drawing note the contractor can price.</p>
+        </div>
+        <div class="eng-card">
+          <h3>Handover pack</h3>
+          <p>Scene list, group map, gateway credentials policy, spare node ratio and a one-page restore procedure for when a gateway is replaced in five years.</p>
+        </div>
+      </div>
+
+      <p class="section-desc">Fixtures referenced in these schemes come from our own ranges &mdash; the <a href="../products/downlights/recessed-downlight-75mm.html">Φ75 recessed platform</a>, <a href="../products/track-spotlights/index.html">track and spot</a> and <a href="../products/linear-lighting/index.html">linear</a> &mdash; so the dimming curve, the driver and the control protocol are matched before the order, not discovered on site. For the protocol comparison behind a hotel schedule, see <a href="../resources/dali-2-vs-0-10v-hotel-lighting-control.html">DALI-2 vs 0-10V</a>.</p>
+    </div>
+  </section>
+
+  <section class="section" id="compliance">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-header-left">
+          <div class="section-kicker">Compliance</div>
+          <h2 class="section-title">A radio module adds an approval, <em>not a shortcut.</em></h2>
+        </div>
+      </div>
+
+      <div class="eng-note">
+        <strong>Four things a wireless fixture still has to clear.</strong>
+        <ul>
+          <li><strong>Radio type approval.</strong> In Saudi Arabia, luminaires with integrated wireless control need radio-equipment approval through CST (formerly CITC), separate from the lighting EMC assessment. In the UAE the equivalent sits with TDRA. It is granted per module and per product family &mdash; which is why module choice is a sourcing decision, not a detail.</li>
+          <li><strong>Energy efficiency label.</strong> SASO 2902:2018/AMD2:2023 still applies to the luminaire itself; going wireless does not exempt a product. RGB luminaires and most pendants sit on a separate exemption path, which is worth checking before assuming the label regime does not apply.</li>
+          <li><strong>G-Mark and IECEE recognition.</strong> Unchanged by the control layer &mdash; the luminaire still needs the same conformity evidence it needed before.</li>
+          <li><strong>Data residency and lifecycle.</strong> A cloud-dependent stack has to answer who holds the account, where the data sits and what happens when the vendor's app is retired. Government and hotel clients ask this before they ask the price.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt faq-section" id="faq">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-header-left">
+          <div class="section-kicker">FAQ</div>
+          <h2 class="section-title">Wireless control <em>questions.</em></h2>
+        </div>
+      </div>
+
+      <div class="faq-grid">
+        <div class="faq-item">
+          <h3>Can you retrofit wireless control without a neutral wire?</h3>
+          <p>Yes, but the switch changes. A wall switch with no neutral cannot power a radio module, so the options are a battery-free kinetic switch, a module installed at the fixture with the switch left as a simple input, or pulling a neutral to the box. We check which of the three your walls allow before quoting &mdash; the cost difference between them is larger than the fixtures.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Does a BLE mesh system need internet?</h3>
+          <p>No. A Casambi-class mesh commissions and runs locally from a phone; internet is only needed for remote access or voice control through a cloud gateway. That is the main practical difference from a Wi-Fi stack, which normally depends on a cloud account even for the app to open.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Will a consultant accept wireless control on a hotel project?</h3>
+          <p>Only if the specification names the ecosystem, or if the wireless layer bridges into a DALI bus. On a hotel we usually recommend DALI-2 for the back-of-house and public areas where the bus can be run, and wireless only in retrofit zones such as heritage wings or completed suites. A gateway lets both live in one system.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How many fixtures can one network hold?</h3>
+          <p>DALI allows 64 addresses per bus line, so a large project becomes several buses, or DALI+ over IP. BLE mesh systems in the Casambi class handle up to about 250 devices per network. Beyond that you split networks and link them with gateways &mdash; workable, but it changes the commissioning plan and the naming convention.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Do I still need DALI drivers if the fixtures are wireless?</h3>
+          <p>Not necessarily. A wireless-ready driver carries the radio module in the fixture, so the DALI bus disappears entirely. If you want both &mdash; local app control now and a future bus &mdash; specify a DALI-2 D4i driver and bridge it, which keeps the option open instead of locking the ceiling to one vendor.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Will concrete or stone walls break the mesh?</h3>
+          <p>They will reduce range, and that is predictable enough to design for. Dense concrete, steel studs and plaster on metal lath all attenuate 2.4 GHz; the answer is more nodes or a repositioned gateway, not a stronger transmitter. We ask for a section through the ceiling build-up before issuing node positions.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Can emergency lighting run through the same wireless system?</h3>
+          <p>Keep emergency and escape lighting on its own circuit with its own testing provision. A dimming mesh is the wrong place to route a statutory function, because a gateway failure or an app change should never be able to affect an escape route. Wireless monitoring of emergency fittings is a separate product from wireless dimming.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What happens when the vendor's app is retired?</h3>
+          <p>This is the question that separates the stacks. DALI-2 is an open standard, so any compliant controller can take over. Ecosystem-based BLE meshes depend on the vendor's continued support but are commissioned locally, so an existing scene survives an app change. A cloud-first consumer stack is the exposed one &mdash; if the account or the app goes, the control layer goes with it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="next">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-header-left">
+          <div class="section-kicker">Next Step</div>
+          <h2 class="section-title">Send the ceiling section <em>and the room list.</em></h2>
+          <p class="section-desc">With those two we can say within a working day whether the control cable can stay out, which stack fits the tender language, and what the gateway and survey will add. The <a href="../blog/lighting-calculations-dialux.html">calculation guide</a> covers the lux side if the scheme is still being sized.</p>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <a href="../start-project.html" class="btn btn--gold">Start your project</a>
+        <a href="../resources/dali-2-vs-0-10v-hotel-lighting-control.html" class="btn btn--outline">DALI-2 vs 0-10V &rarr;</a>
+      </div>
+    </div>
+  </section>
