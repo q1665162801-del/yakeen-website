@@ -37,6 +37,9 @@ dateModified: "2026-12-19"
       <aside class="article-toc">
         <h4>In this article</h4>
         <ul>
+    <li><a href="#fast-path">Fast path: estimate fixtures in 30 seconds</a></li>
+    <li><a href="#national-standards">Lux targets: Saudi, UAE, Qatar, Kuwait</a></li>
+    <li><a href="#rejections">Ten reasons a calculation gets sent back</a></li>
     <li><a href="#quick-reference">Quick reference: lux, UGR, uniformity</a></li>
     <li><a href="#worked-example">Worked example: 6 × 4 m office, 300 lux</a></li>
     <li><a href="#hand-vs-evo">Hand calculation vs DIALux</a></li>
@@ -67,6 +70,81 @@ dateModified: "2026-12-19"
           <img src="/images/blog/lighting-calculations-dialux.jpg" alt="DIALux Calculations: How to Verify Your Lighting Design">
           <figcaption>DIALux Calculations: How to Verify Your Lighting Design.</figcaption>
         </figure>
+
+<h2 id="fast-path">Fast path: estimate the fixture count before you open DIALux</h2>
+
+<p>Most calculation queries really mean "how many fixtures do I need?". You can answer that in one line with the lumen method, then use DIALux to prove it. The formula:</p>
+
+<p><strong>Fixtures = (target lux &times; floor area) &divide; (lumens per fixture &times; utilisation factor &times; maintenance factor)</strong></p>
+
+<p>Work it once before modelling, because a rough count tells you immediately whether the design is realistic. If the hand count says 18 fixtures and your layout has room for 9, no amount of rendering will fix it.</p>
+
+<table class="compare-table">
+  <thead>
+    <tr>
+      <th>Input</th>
+      <th>Where it comes from</th>
+      <th>Typical value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Target lux</td><td>Project brief, or the standard for the room type (see table below)</td><td>Office 300&ndash;500, hotel guest room 100&ndash;150, prayer hall 150&ndash;300</td></tr>
+    <tr><td>Floor area</td><td>Architectural drawing, finished dimensions</td><td>Length &times; width in metres</td></tr>
+    <tr><td>Lumens per fixture</td><td>Datasheet <em>delivered</em> lumens, not LED lumens</td><td>Downlight 1,500&ndash;4,000 lm, linear 3,000&ndash;8,000 lm</td></tr>
+    <tr><td>Utilisation factor (UF)</td><td>Room index and surface reflectances; from the fixture photometry</td><td>0.55&ndash;0.85 for interiors; use 0.7 when unknown</td></tr>
+    <tr><td>Maintenance factor (MF)</td><td>Cleaning cycle and environment</td><td>0.80 clean interiors, <strong>0.70 GCC default</strong>, 0.60 dusty or high spaces</td></tr>
+  </tbody>
+</table>
+
+<p><strong>Worked check.</strong> A 6 &times; 4 m office (24 m&sup2;) at 300 lux with 3,600 lm downlights, UF 0.8 and MF 0.7: (300 &times; 24) &divide; (3,600 &times; 0.8 &times; 0.7) = 7,200 &divide; 2,016 = <strong>3.6, so 4 fixtures</strong>. If your layout only fits three, either the target lux is wrong for the space, the fixture is too weak, or the room needs a different distribution. That is a design conversation, not a rendering problem.</p>
+
+<p>This is an average-illuminance check only. It says nothing about uniformity, glare or the wall and floor values &mdash; which is exactly what the DIALux model is for. Treat the hand count as a sanity gate, then read <a href="#worked-example">the worked example</a> for the full four-number review.</p>
+
+<h2 id="national-standards">Lux targets by country: Saudi, UAE, Qatar and Kuwait</h2>
+
+<p>GCC projects rarely cite one standard. A Saudi municipal submission leans on SASO and SBC, a UAE consultant on the municipality plus CIBSE or EN 12464-1 practice, and hotel operators on their own brand standard. The numbers below are planning targets, not a substitute for the brief: where the brief and the standard disagree, the stricter figure is what gets reviewed.</p>
+
+<table class="compare-table">
+  <thead>
+    <tr>
+      <th>Space</th>
+      <th>Saudi Arabia (SBC / SASO practice)</th>
+      <th>UAE (municipality + CIBSE / EN 12464-1)</th>
+      <th>Qatar / Kuwait</th>
+      <th>UGR guidance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Office, task area</td><td>300&ndash;500 lux</td><td>300&ndash;500 lux</td><td>300&ndash;500 lux</td><td>&le; 19</td></tr>
+    <tr><td>Prayer hall</td><td>150&ndash;300 lux</td><td>150&ndash;300 lux</td><td>150&ndash;300 lux</td><td>&le; 22</td></tr>
+    <tr><td>Hotel guest room</td><td>100&ndash;150 lux general, 300 lux at desk</td><td>100&ndash;150 lux general, 300 lux at desk</td><td>Brand standard usually governs</td><td>&le; 22</td></tr>
+    <tr><td>Retail, display</td><td>300&ndash;750 lux by merchandise</td><td>300&ndash;750 lux by merchandise</td><td>300&ndash;750 lux by merchandise</td><td>&le; 22</td></tr>
+    <tr><td>Corridor / circulation</td><td>100&ndash;150 lux</td><td>100&ndash;150 lux</td><td>100&ndash;150 lux</td><td>&le; 25</td></tr>
+    <tr><td>Car park, internal</td><td>75&ndash;100 lux</td><td>75&ndash;100 lux</td><td>75&ndash;100 lux</td><td>&le; 25</td></tr>
+    <tr><td>Facade / landscape</td><td>Set by design intent</td><td>Set by design intent</td><td>Set by design intent</td><td>Not applicable</td></tr>
+  </tbody>
+</table>
+
+<p>Two practical notes. First, uniformity on the working plane is usually specified as Uo &ge; 0.60 for offices and &ge; 0.40 for circulation; a design that hits average lux but fails Uo is a common rejection reason. Second, power density caps are increasingly written into Saudi and UAE submissions, so record W/m&sup2; from the calculation even when the brief does not ask for it &mdash; see <a href="sustainable-architectural-lighting.html">sustainable architectural lighting</a> for where those limits are heading.</p>
+
+<h2 id="rejections">Ten reasons a lighting calculation gets sent back</h2>
+
+<p>These are the failures that come back from consultants and municipality reviewers, in rough order of frequency. Check them against your own file before issuing.</p>
+
+<ol>
+  <li><strong>Wrong fixture variant.</strong> The IES file belongs to a different wattage, beam or driver than the schedule line item.</li>
+  <li><strong>Nominal instead of delivered lumens.</strong> The model uses LED lumens while the datasheet quotes delivered lumens, so the room is over-lit on paper and under-lit on site.</li>
+  <li><strong>Optimistic maintenance factor.</strong> A 0.80 MF used in a dusty or high-level space that will realistically see 0.70 or lower.</li>
+  <li><strong>Average lux passes, uniformity fails.</strong> Uo quoted as average/minimum, or simply not reported.</li>
+  <li><strong>UGR taken from the fixture datasheet</strong> rather than from the view position in the model.</li>
+  <li><strong>Reflectances left at defaults.</strong> White 0.70 / 0.50 / 0.20 across every room, including dark joinery and stone feature walls.</li>
+  <li><strong>Ceiling height not the finished height.</strong> Modelling slab-to-slab with a suspended ceiling still to be installed.</li>
+  <li><strong>Furniture and partitions missing</strong> where they block light, especially in open-plan offices and hotel lobbies.</li>
+  <li><strong>No emergency or maintained-lighting case</strong> where the brief requires it, or the emergency fittings not modelled at all.</li>
+  <li><strong>Report issued without the IES/LDT set.</strong> The reviewer cannot reproduce the result, so the submission cannot be approved.</li>
+</ol>
+
+<p>If you want the document side of this handled, the <a href="lighting-specification-checklist.html">lighting specification checklist</a> covers what a submission package needs, and <a href="photometric-testing-ies-files.html">photometric testing and IES files</a> covers how the photometry itself should be verified before it ever reaches a model.</p>
 
 <h2 id="quick-reference">Quick reference: lux, UGR, uniformity and maintenance factor</h2>
 
