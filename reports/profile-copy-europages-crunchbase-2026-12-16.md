@@ -25,19 +25,19 @@
 |---|---|
 | Company name | Yakeen Lighting |
 | Legal name (EN) | Taiyuan Yakeen Trading Co., Ltd. |
-| Legal name (中文) | 【待填：营业执照中文全称】 |
+| Legal name (中文) | 太原曜科贸易有限公司 |
 | Website | https://www.yakeenlighting.com |
 | Country of registration | China |
 | City / Region | Taiyuan, Shanxi, China |
 | Full address (中文) | 山西省太原市小店区北营街道太榆路太原南站西广场国际商务港北区1号楼3层194号 |
 | Full address (EN) | Room 194, Floor 3, Building 1, North Zone, International Business Harbour, West Square of Taiyuan South Railway Station, Taiyu Road, Beiyang Subdistrict, Xiaodian District, Taiyuan, Shanxi, China |
 | Legal representative | 马跃（Alan Ma） |
-| VAT / Tax ID | 【待填：统一社会信用代码（Europages 强制必填，仓库内无此项）】 |
+| VAT / Tax ID | 91140105MAKGNY4D8A（统一社会信用代码，2026-12-28 从营业执照副本读取） |
 | Contact person | Alan Ma |
 | Job title | Founder & Lead Engineer |
 | Email | alan@yakeenlighting.com |
 | Phone / WhatsApp | +86 181 0343 4722 |
-| Year founded | 【待填（仓库内无此项）】 |
+| Year founded | 2026（营业执照成立日期 2026-06-16） |
 | Employees | 【待填（仓库内无此项）】 |
 | Languages | English, Arabic, Chinese |
 | Markets served | Saudi Arabia, UAE, Qatar, Kuwait, Oman, Bahrain |
