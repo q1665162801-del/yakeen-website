@@ -72,6 +72,10 @@
 /ar/blog/g-mark-certification-guide/            /blog/g-mark-certification-guide-ar      301
 /ar/privacy-policy                              /privacy                                 301
 /ar/privacy-policy/                             /privacy                                 301
+
+# GSC 仍报 404 的已下架产品线 → 产品总览（唯一一条实测为真 404 的旧 URL）
+/products/modular-street-light                  /products                                301
+/products/modular-street-light/                 /products                                301
 /ar/certifications                              /certifications-ar                       301
 /ar/certifications/                             /certifications-ar                       301
 
