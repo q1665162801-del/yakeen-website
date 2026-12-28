@@ -323,6 +323,13 @@ function buildPageSchema(fm, base) {
       warrantyYears: ['Warranty Period', 'years'],
       lifespanHours: ['Rated Lifespan (L70)', 'hours'],
       testingStandards: ['Testing Standards', ''],
+      // Model-level pages (SKU pages) describe the physical build, not only the
+      // light output — an answer engine asked "what cutout does it need" has to
+      // find that in structured data, not infer it from prose.
+      cutout: ['Cut-out Diameter', ''],
+      fixtureSize: ['Fixture Dimensions', ''],
+      opticType: ['Optical System', ''],
+      driverType: ['Driver Type', ''],
     };
 
     for (const [key, [name, unit]] of Object.entries(specMap)) {
@@ -372,6 +379,17 @@ function buildPageSchema(fm, base) {
       ],
     };
     if (props.length > 0) product.additionalProperty = props;
+
+    // A SKU page names its own model code and points back at the family entity,
+    // so a model-level answer ("YK-DL-075-10") resolves to the family page's
+    // Product instead of becoming an orphan entity that competes with it.
+    if (fm.sku) {
+      product.sku = fm.sku;
+      product.model = fm.sku;
+    }
+    if (fm.familyUrl) {
+      product.isVariantOf = { '@type': 'Product', '@id': fm.familyUrl + '#product' };
+    }
     schemas.push(product);
 
     // Model-level entities. A category-only Product ("Architectural COB Downlights")

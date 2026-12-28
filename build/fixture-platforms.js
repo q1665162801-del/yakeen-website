@@ -17,7 +17,12 @@ const COLUMNS = ['Platform', 'Cutout', 'Fixture (Ø × H)', 'Base power', 'Beam 
 
 const REGISTRY = [
   {
-    path: /\/products\/downlights\//,
+    // Anchored on the trailing slash: only the family index page carries the
+    // platform tables and the model-level Product entities. SKU pages live one
+    // level deeper (/products/downlights/<slug>) and are their own Product —
+    // letting them inherit the whole family would republish ten variants under
+    // every SKU and put two competing parents on the same models.
+    path: /\/products\/downlights\/$/,
     section: {
       id: 'platforms',
       kicker: 'Product Platforms',
