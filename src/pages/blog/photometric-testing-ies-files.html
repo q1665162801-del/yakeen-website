@@ -1,13 +1,13 @@
 ---
-title: "Photometric Testing & IES Files: How to Verify a Report"
-description: "Photometric data explained: what photometric testing covers, how to read an IES photometric file, and a six-point check to verify a supplier's report."
+title: "IES Files and Photometric Data: Check It Before You Order"
+description: "A photometric file is a promise about one build. How to check that the IES matches the LED bin, the optic and the driver you are actually shipping."
 navVariant: "transparent"
 lang: "en"
 ogImage: "https://www.yakeenlighting.com/images/blog/photometric-testing-ies.jpg"
 canonical: "https://www.yakeenlighting.com/blog/photometric-testing-ies-files.html"
 type: "article"
 datePublished: "2026-04-20"
-dateModified: "2026-12-19"
+dateModified: "2026-12-28"
 ---
 <!-- Article Hero -->
   <section class="article-hero">
@@ -20,7 +20,7 @@ dateModified: "2026-12-19"
         <span class="article-read-time">8 min read</span>
       </div>
       <h1 class="article-title">Photometric Data &amp; IES Files: How to Verify a Report</h1>
-      <p class="article-subtitle">If a provider can't give you IES files, stop the conversation. Here's what they are, what to look for, and why they matter.</p>
+      <p class="article-subtitle">A file is a promise about one build &mdash; that LED bin, that optic, that driver. The maths in a submittal is almost never the problem; a file measured on something else is.</p>
       <div class="article-author">
         <span class="article-author-label">Reviewed by</span>
         <a class="article-author-name" href="../about.html">Alan Ma, Founder &amp; Lead Engineer</a>
@@ -37,19 +37,19 @@ dateModified: "2026-12-19"
       <aside class="article-toc">
         <h4>In this article</h4>
         <ul>
-    <li><a href="#what-is">What is photometric data?</a></li>
-    <li><a href="#ies-format">The IES file format</a></li>
-    <li><a href="#parameters">Key photometric parameters explained</a></li>
-    <li><a href="#verify">How to verify photometric data</a></li>
-    <li><a href="#software">Using IES files in design software</a></li>
-    <li><a href="#pitfalls">Common pitfalls and red flags</a></li>
+    <li><a href="#what-is">What an IES file promises, and what it cannot</a></li>
+    <li><a href="#ies-format">The header tells you whether the file is real</a></li>
+    <li><a href="#parameters">Which of these figures changes what you order?</a></li>
+    <li><a href="#verify">How to check a file in one afternoon</a></li>
+    <li><a href="#software">Importing it into DIALux proves nothing</a></li>
+    <li><a href="#pitfalls">The failure that gets through: the wrong bin</a></li>
   </ul>
       </aside>
 
       <!-- Article Content -->
       <div class="article-content">
 
-        <p><strong>Short answer.</strong> Photometric data is the measured light distribution of a fixture, normally delivered as an LM-63 IES file from an accredited laboratory. It records luminous intensity in every direction, from which DIALux derives lux, uniformity and UGR. A credible report names the lab, test date, fixture model, lumen output, power, CCT and CRI, and comes with the full IES file &mdash; not a single lumen number on a datasheet.</p>
+        <p><strong>Short answer.</strong> An IES file is a promise that the luminaire you buy behaves like the one in the calculation. It is measured on a single build &mdash; that LED bin, that optic, that driver &mdash; and the promise dies the moment any one of the three changes. Our rule is blunt: no openable file for the exact variant, no quotation.</p>
 
         <table class="compare-table">
           <thead>
@@ -70,43 +70,33 @@ dateModified: "2026-12-19"
           </tbody>
         </table>
 
-<h2 id="what-is">What is photometric data?</h2>
+<h2 id="what-is">What an IES file promises, and what it cannot</h2>
 
-<p>Photometric data is the quantitative measurement of how a light fixture distributes light in space. It tells you exactly how much light goes in which direction, at what intensity, and with what distribution pattern.</p>
+<p>A submittal in Dubai came back with one comment on it, and the comment was about the file rather than the room. The IES in the pack had been measured on a warm build whose LED bin the supply chain had quietly stopped buying; the schedule would ship the successor bin, unmeasured. The reviewer found the model code before we did.</p>
         <figure class="article-figure">
           <img src="/images/blog/photometric-testing-ies.jpg" alt="Understanding Photometric Data &amp; IES Files: A Specifier's Guide">
           <figcaption>Understanding Photometric Data &amp; IES Files: A Specifier's Guide.</figcaption>
         </figure>
 
-<p>Without photometric data, specifying a lighting fixture is like specifying a paint color based on a description rather than a sample. You can be confident in the result only if you have measured data.</p>
+<p>The calculation was never wrong.</p>
 
-<p>For professional lighting design and specification, photometric data is not optional. It is the foundation of every lighting calculation, every energy code compliance check, and every design review.</p>
+<p>An IES file is the angular record of one luminaire, measured once, in one laboratory, on one day, and the header at the top of that plain text file states which luminaire it was &mdash; model, lamp count, lumens per lamp, photometric type, the lab that ran the test &mdash; which is why a document that arrives without a model code, a test date and a named laboratory is not photometric data at all but a description of photometric data, and cannot be defended in front of a reviewer who asks what exactly was measured.</p>
 
-<h2 id="ies-format">The IES file format</h2>
+<p>So we do not quote a fixture whose IES we cannot open. Send the file before the offer; where the two disagree, we would rather lose the line than defend it at submittal.</p>
 
-<p>The standard format for photometric data in North America and most of the world is the IES file &mdash; named after the Illuminating Engineering Society. The format (LM-63-1995, updated as LM-63-02 and TM-24-19) defines a structured text file that contains all the measured data from a photometric test.</p>
+<h2 id="ies-format">The header tells you whether the file is real</h2>
 
-<p>An IES file contains:</p>
+<p>Two containers dominate the market. IES, defined by LM-63, is the North American format and the default input for DIALux, Relux and AGi32; EULUMDAT, the .ldt file, is what a European consultant still asks for. Both come off the same goniophotometer run, so supplying both costs a supplier nothing.</p>
 
-<ul>
-  <li>Fixture identification and product information</li>
-  <li>Lamp type and rated lumens</li>
-  <li>Number of lamps and lumens per lamp</li>
-  <li>Measurement laboratory and test date</li>
-  <li>Photometric type (Type A, B, or C)</li>
-  <li>Unit dimensions and luminous opening size</li>
-  <li>Vertical angle data (0&deg; to 90&deg; or 180&deg;)</li>
-  <li>Horizontal angle data (0&deg; to 360&deg;)</li>
-  <li>Candela values at each angle point</li>
-</ul>
+<p>Below the header sit the angle tables. Vertical angles step outwards from nadir, horizontal angles wrap the full circle, and at every intersection the laboratory recorded a candela value; that grid, rather than the summary line at the top, is what the software integrates when it returns lux, uniformity and glare.</p>
 
-<p>When a product company provides an IES file, you have the raw data you need to calculate exactly how the fixture will perform in any space.</p>
+<p>Everything else is packaging.</p>
 
-<p>Read in plain terms, photometric data is the record of what a finished luminaire actually does with its light, and an IES file is the machine-readable container for that record. Start with the header: it gives the luminaire description, the number of lamps, lumens per lamp, the photometric type (almost always Type C for architectural products) and the test laboratory. Below the header sit the angle tables &mdash; vertical angles from nadir outwards &mdash; and the candela value measured at each angle. Divide the centre-beam candela by the square of the mounting distance for a rough illuminance figure, or load the file into DIALux and let the software integrate the distribution. A file with no test date, no laboratory name and no candela table is not photometric data; it is a description.</p>
+<p>The photometric type deserves a second look. Type C is the convention for architectural luminaires and covers nearly every file you will be sent for a ceiling product; drop a Type A or Type B measurement into a Type C calculation and the numbers stay plausible while the result is wrong, which is the worst kind of error because nobody catches it until the room is built.</p>
 
-<h2 id="parameters">Key photometric parameters explained</h2>
+<h2 id="parameters">Which of these figures changes what you order?</h2>
 
-<p>Beyond the raw data in the IES file, several derived parameters are commonly used in specification.</p>
+<p>Five derived values get copied between specifications, and only some of them decide anything about the purchase.</p>
 
 <div class="spec-box">
   <h3 id="key-photometric-parameters-explained">Key photometric parameters</h3>
@@ -122,77 +112,67 @@ dateModified: "2026-12-19"
     </div>
   </div>
   
-  <p><strong>Beam Angle</strong> &mdash; The angle between the two directions in which the intensity is 50% of the maximum intensity (the half-peak points). Narrow beam = spotlight. Wide beam = flood.</p>
+  <p>Beam angle tells you how wide the pool on the table is: it is the angle between the two directions where intensity has fallen to half of peak, and a narrow figure means a spot while a wide one means a flood. Field angle is taken at a tenth of peak and marks where the pool stops being a pool; read the two together and you know how soft the edge will be before anything is ordered.</p>
   
-  <p><strong>Field Angle</strong> &mdash; The angle where intensity drops to 10% of maximum. Defines the outer edge of the light distribution. The difference between beam angle and field angle determines how "soft" the edge of the beam is.</p>
+  <p>CBCP is the centre-beam intensity in candela, and it is the straightforward way to compare throw between two fixtures of different wattage. LOR is the share of lamp lumens that survives the optic and leaves the aperture &mdash; an optic that looks identical can lose a tenth of the light. UGR is the discomfort-glare figure produced in a standard room, and it is the number most often inherited from a different fixture.</p>
   
-  <p><strong>CBCP</strong> &mdash; Center Beam Candlepower. The intensity (in candelas) at the center of the beam. Important for calculating throw distance.</p>
-  
-  <p><strong>LOR / LOR</strong> &mdash; Light Output Ratio. The percentage of lamp lumens that actually exit the fixture. A measure of optical efficiency.</p>
-  
-  <p><strong>UGR</strong> &mdash; Unified Glare Rating. A measure of how much discomfort glare the fixture produces in a standard room. Lower = less glare. UGR < 19 is general office standard.</p>
+  <p>Two of the five decide a purchase.</p>
 </div>
 
-<h2 id="verify">How to verify photometric data</h2>
+<h2 id="verify">How to check a file in one afternoon</h2>
 
-<p>Not all photometric data is equally reliable. Manufacturers self-publish IES files, and quality varies enormously. Some are measured in accredited laboratories. Some are calculated by simulation. Some are simply made up.</p>
+<p>Accredited measurement, a ray-traced simulation and a curve drawn by hand all arrive as .ies files, and in a folder they look identical.</p>
 
-<p>How to verify:</p>
+<p>Start with the laboratory, because NVLAP and ILAC numbers are checkable in minutes and a header that names no laboratory has already told you something. Then the date &mdash; an old file is not automatically a lie, but a file older than the current LED board describes a different product, and the gap usually surfaces as a delivered-lumen figure that no longer agrees with the datasheet.</p>
 
-<ul>
-  <li><strong>Check the test lab.</strong> Is the IES file from an independent, accredited photometric laboratory? Look for NVLAP, ILAC, or similar accreditation.</li>
-  <li><strong>Check the date.</strong> Photometric data should be current (within the last few years). Older data may not reflect current production.</li>
-  <li><strong>Verify with a goniophotometer report.</strong> Request the full goniophotometer test report, not just the IES file. The report includes methodology and calibration information.</li>
-  <li><strong>Compare similar products.</strong> If one product company claims dramatically higher efficacy than competitors with similar specifications, be skeptical.</li>
-  <li><strong>Test a sample.</strong> For large projects, test a sample fixture in a laboratory or on site to verify performance.</li>
-  <li><strong>Use your judgment.</strong> If the beam looks too perfect, the efficacy too high, or the data too clean, it may be simulated rather than measured.</li>
-</ul>
+<p>In Doha a corridor scheme was approved on a file measured with the 24&deg; optic. Value engineering swapped to the 36&deg; version of the same family to widen coverage, the original file stayed in the pack, and the corridor finished with a scalloped wall and a dark floor. The lux average held. The room still read wrong.</p>
 
-<h2 id="software">Using IES files in design software</h2>
+<p>A file is not the fixture.</p>
 
-<p>IES files are the input format for all major lighting calculation programs:</p>
+<p>Then request the goniophotometer report behind the file and read the calibration line, take one room of your own at the maintenance factor you genuinely expect rather than the one that flatters the layout, and see whether the uniformity still passes. That single check has ended more conversations for us than any review of a datasheet, and it costs an afternoon.</p>
+
+<p>The six questions worth asking, in order:</p>
 
 <ul>
-  <li><strong>DIALux</strong> &mdash; The most widely used software in Europe and the Middle East. Free, powerful, and industry-standard.</li>
-  <li><strong>Relux</strong> &mdash; Popular in Europe, especially for indoor and roadway lighting.</li>
-  <li><strong>AGi32</strong> &mdash; Widely used in North America. Very powerful but more expensive.</li>
-  <li><strong>Visual</strong> &mdash; From the Lighting Research Center at RPI. Good for educational use and basic calculations.</li>
+  <li><strong>Which laboratory, and is the accreditation number real?</strong> A name without a number is a claim.</li>
+  <li><strong>When was it measured, and against which LED board?</strong> Ask for the board reference, not the year.</li>
+  <li><strong>Is the full goniophotometer report available, or only the IES?</strong> The report carries the methodology.</li>
+  <li><strong>Does the file belong to the exact wattage, CCT and optic on your schedule?</strong> Family files are the usual failure.</li>
+  <li><strong>Is the efficacy plausible against comparable products?</strong> A dramatic claim needs a laboratory name attached to it.</li>
+  <li><strong>Can a sample be measured for a large order?</strong> Costly, and cheaper than a rejected floor.</li>
 </ul>
 
-<p>When using IES files in calculations, always:</p>
+<h2 id="software">Importing it into DIALux proves nothing</h2>
 
-<ul>
-  <li>Verify the IES file matches the exact fixture model and options being specified</li>
-  <li>Use the correct mounting height and orientation</li>
-  <li>Apply appropriate maintenance factors</li>
-  <li>Cross-check calculations with hand calculations for critical areas</li>
-  <li>Document all assumptions</li>
-</ul>
+<p>Every mainstream package reads the same input and will print a tidy report from a bad file. What keeps a calculation honest is not the software but three habits: match the file to the exact variant, use the mounting height and tilt from the reflected ceiling plan instead of the default, and write the maintenance factor down where the reviewer can see it.</p>
 
-<p>At Yakeen, photometric data is prepared per project rather than published as a blanket catalog. Tell us the fixture, beam angle and output you are specifying, and LM-63 IES files and LM-79 reports are issued for that configuration. Where a project requires a calculation, we review the layout with your lighting designer and advise on fixture selection.</p>
+<p>The fourth habit is the one people skip, and it is the useful one &mdash; cross-check a single room by hand, because a symmetry error in a layout copies itself into every report the software prints afterwards, and the crew on site will build the error rather than the drawing.</p>
 
-<h2 id="pitfalls">Common pitfalls and red flags</h2>
+<p>Software cannot smell a swapped optic.</p>
 
-<p>Watch for these common problems with photometric data:</p>
+<p>It also cannot smell a wrong ceiling. A fit-out in Sharjah ran the layout at the program&rsquo;s default mounting height instead of the one in the section drawing, so the report promised a level on the floor that the room could not reach, and the file was never the problem.</p>
 
-<ol>
-  <li><strong>Generic IES files.</strong> One IES file used for an entire product family with different wattages and beam angles. Each variant should have its own IES file.</li>
-  <li><strong>Simulated only.</strong> "Simulated" or "calculated" photometric data has not been measured on an actual product. Treat it as approximate at best.</li>
-  <li><strong>Luminous flux vs. delivered lumens.</strong> Manufacturers often quote LED chip lumens, not fixture delivered lumens. The difference can be 20-40%.</li>
-  <li><strong>Missing optical accessories.</strong> Lenses, louvers, and diffusers change the distribution. Make sure the IES file includes the actual accessories being specified.</li>
-  <li><strong>Outdated data.</strong> LED technology evolves quickly. Data from five years ago may not match current production.</li>
-  <li><strong>Incorrect photometric type.</strong> Most fixtures use Type C photometry. Using the wrong type will give incorrect calculation results.</li>
-</ol>
+<p>On our side, IES files and LM-79 reports are issued for the configuration on the schedule rather than published as a blanket catalogue file, and we will not attach a measurement taken on an earlier build to a new variant &mdash; the pack is either current or it does not leave the office.</p>
 
-<p>The rule is simple: if a product company cannot or will not provide IES files and test reports, their products are not specification-grade. Move on.</p>
+<h2 id="pitfalls">The failure that gets through: the wrong bin</h2>
+
+<p>The expensive mistakes are not exotic. A family file used across four wattages, a simulated curve presented as measured, chip lumens quoted where fixture lumens belong, a lens added after the test, an old report attached to a new board, Type C quietly replaced by something else: each of these survives a casual read and fails a real one.</p>
+
+<p>One file per variant is the discipline that holds.</p>
+
+<p>A hotel in Dammam added a diffuser after the test to soften the glare, kept the old file in the pack, and the room that had been calculated and approved delivered less than the drawing promised. The diffuser was not a mistake. Keeping the file was.</p>
+
+<p>A warm 24&deg; build and a neutral 36&deg; build are two products that happen to share a housing, and they need two files. The same is true of a louvre version, a lens version and anything with a diffuser, because every one of them moves light that the original test never saw.</p>
+
+<p>If a supplier cannot produce a file for the exact code you are buying, that is your answer. Skip the fixture and specify one that comes with a file, even at a higher line cost.</p>
     
       </div>
       <p><strong>Related guides:</strong> <a href="/blog/cri-cct-ugr-guide">CRI, CCT and UGR limits</a>, <a href="/blog/lighting-calculations-dialux">DIALux calculation and lux results</a>, and <a href="/blog/lighting-specification-checklist">the lighting specification checklist</a>.</p>
 
       
-<h2 id="lm79-lm80-tm21">LM-79, LM-80 and TM-21: which test answers which question</h2>
+<h2 id="lm79-lm80-tm21">LM-79, LM-80 and TM-21 answer three different questions</h2>
 
-<p>Three documents are requested together but they measure different things. Confusing them is how a fixture with a good lumen figure still fails a lifetime claim.</p>
+<p>They arrive as a bundle and get read as one document, which is how a fixture with a respectable lumen figure ends up attached to a lifetime claim that nobody in the room can actually support.</p>
 
 <table class="article-table">
   <thead>
@@ -205,110 +185,115 @@ dateModified: "2026-12-19"
   </tbody>
 </table>
 
-<p>Driver life is a separate question: check the driver datasheet for rated ambient temperature and capacitor life, and confirm it is accessible for replacement. The <a href="/blog/cri-cct-ugr-guide">CRI, CCT and UGR guide</a> covers the colour values inside the LM-79 report.</p>
+<p>Read the second column as a set of limits rather than a set of guarantees. A hotel in Abu Dhabi built a lifetime argument on an LM-80 run at a comfortable ambient, then installed the fixture into a ceiling void that does not run at a comfortable ambient, which is the one thing the test is not able to tell you.</p>
+
+<p>Driver life sits outside all three documents. Check the driver datasheet for rated ambient temperature and capacitor life, and check that a technician can physically reach the driver &mdash; the <a href="/blog/cri-cct-ugr-guide">CRI, CCT and UGR guide</a> covers the colour values that live inside the LM-79 report.</p>
 
 
-<h2 id="delivery-pack">The IES and LDT delivery pack: what a supplier should hand over</h2>
+<h2 id="delivery-pack">What has to be in the pack before you issue a submittal</h2>
 
-<p>A photometric file is only useful if it belongs to the fixture being supplied. The delivery pack below is what a specifier can require line by line, and what makes a calculation defensible at submittal stage.</p>
+<p>A pack is either auditable or it is noise, and the difference is decided line by line.</p>
 
 <ul>
-  <li><strong>One file per variant, not one per family.</strong> CCT, wattage, beam angle, lens or louvre all change the distribution. A 3000 K 24&deg; version and a 4000 K 36&deg; version need separate files. If a supplier sends a single IES for a whole range, the range has not been measured.</li>
-  <li><strong>LM-63 IES plus EULUMDAT LDT.</strong> IES is the North American format and the default for DIALux evo, Relux and AGi32; LDT (EULUMDAT) is the European format some consultants still require. Both come from the same goniophotometer run, so supplying both costs nothing and removes a review comment.</li>
-  <li><strong>Absolute photometry, Type C.</strong> For LED luminaires the file must carry absolute candela values, not relative intensity normalised to 1000 lm. A relative file forces the software to rescale and hides the real delivered lumens.</li>
-  <li><strong>The LM-79 summary behind the file.</strong> Total luminous flux, efficacy, CCT, CRI and power are measured values; the IES file is the angular distribution of those values. One without the other cannot be checked.</li>
-  <li><strong>LM-80 and TM-21 for the lifetime claim.</strong> LM-80 covers lumen maintenance of the LED package, TM-21 projects it to the quoted hours. A 50,000 h claim without the two documents is a marketing figure.</li>
-  <li><strong>BIM and drawing data matched to the same variant.</strong> A Revit family or dimensioned drawing with a different cut-out or trim than the tested fixture creates a site problem that no calculation catches.</li>
+  <li><strong>One file per variant, not one per family.</strong> Wattage, CCT, beam angle, lens or louvre all move the distribution. If a supplier sends a single IES for a whole range, the range has not been measured.</li>
+  <li><strong>LM-63 IES plus EULUMDAT LDT.</strong> Same goniophotometer run, two containers. Sending both removes a review comment before it is written.</li>
+  <li><strong>Absolute photometry, Type C.</strong> The file has to carry absolute candela values, not intensity normalised to 1000 lm, because a relative file forces the software to rescale and hides the real delivered lumens.</li>
+  <li><strong>The LM-79 summary behind the file.</strong> Flux, efficacy, CCT, CRI and power are measured values; the IES is their angular distribution. One without the other cannot be checked by anyone.</li>
+  <li><strong>LM-80 and TM-21 where a lifetime is quoted.</strong> Without the two documents, an hours figure is marketing copy.</li>
+  <li><strong>BIM and drawing data for the same variant.</strong> A Revit family with a different cut-out or trim than the tested fixture creates a site problem that no calculation will catch.</li>
 </ul>
 
-<p>File naming matters more than it sounds. A pack that arrives as <code>IES_files.zip</code> cannot be audited; a pack named <code>YK-DL150-30K-24D-1000lm.ies</code> can be matched to the schedule in seconds. Ask for the naming convention before the order, not after the calculation fails review.</p>
+<p>File naming is the cheapest control available. A pack that arrives as a zip of three hundred unnamed files cannot be matched to a schedule, while a name carrying model, CCT, beam and output is checked in seconds; a fit-out in Jeddah was held up for a week because the reviewer could not tell the two files apart, and the whole submittal came back on the file list rather than on the fixtures.</p>
 
 <h3 id="check-file">How to check a file actually matches the fixture</h3>
 
 <ol>
-  <li>Open the IES in DIALux evo and compare total lumens in the file with the datasheet figure. A gap above 5% means a different variant or a relative file.</li>
-  <li>Check the beam angle at 50% of peak intensity against the specified optic, not against the catalogue photo.</li>
-  <li>Confirm the CCT and CRI fields inside the file, not just in the PDF report.</li>
-  <li>Compare the luminous opening dimensions with the cut-out drawing; a mismatched aperture changes the ceiling interface and the glare result.</li>
-  <li>Run one room at the specified maintenance factor and target lux, and check whether U<sub>0</sub> still meets the standard. Files that only work at a 0.80 maintenance factor usually fail at a realistic 0.70.</li>
+  <li>Open the IES in DIALux evo and compare the total lumens in the file with the datasheet figure. A gap above 5% means a different variant, or a relative file.</li>
+  <li>Check the beam angle at half of peak intensity against the optic you specified, not against the photograph in the catalogue.</li>
+  <li>Confirm the CCT and CRI fields inside the file itself, not only in the PDF report.</li>
+  <li>Compare the luminous opening with the cut-out drawing; a mismatched aperture changes the ceiling interface and the glare result together.</li>
+  <li>Run one room at the maintenance factor you expect and the target you promised, then check whether the uniformity still meets the standard. Files that only work at a generous maintenance factor usually fail at a realistic one.</li>
 </ol>
 
-      <h2 id="faq">Frequently Asked Questions</h2>
+      <h2 id="faq">Frequently asked: what comes back after the calculation fails</h2>
 
       <div class="faq-item">
         <h3>How do I check that an IES file matches the fixture I ordered?</h3>
-        <p>Open it in DIALux evo and compare the file&rsquo;s total lumens with the datasheet: a gap above 5% means a different variant or a relative (normalised) file. Then check beam angle at 50% of peak, the CCT and CRI fields inside the file, the luminous opening against the cut-out drawing, and whether U<sub>0</sub> still meets the standard at a realistic 0.70 maintenance factor.</p>
+        <p>Open it in DIALux evo and put the file&rsquo;s total lumens next to the datasheet: a gap above 5% means a different variant or a relative file. Then check the beam angle at half of peak, the CCT and CRI fields inside the file, and the luminous opening against the cut-out drawing.</p>
+        <p>Last, run the room at the maintenance factor you expect rather than the one that flatters it, and see whether the uniformity still holds. That is the step that finds the substitution.</p>
       </div>
 
       <div class="faq-item">
         <h3>What is an IES file?</h3>
-        <p>A photometric data file describing a fixture light distribution, used for calculation and verification.</p>
+        <p>A text file that records how one luminaire distributes light in every direction, measured in a laboratory rather than estimated. It is the input a calculation program needs before it can tell you anything true about a room.</p>
       </div>
 
       <div class="faq-item">
         <h3>Does photometric testing replace safety testing?</h3>
-        <p>No. Photometric testing describes light output, IECEE CB covers electrical safety, and SASO 2902 covers energy performance. All three are separate.</p>
+        <p>No, and the two are often confused in a submittal. Photometric testing describes light output; IECEE CB evidence covers electrical safety; SASO 2902 covers energy performance. Three separate routes, three separate documents.</p>
       </div>
 
       <div class="faq-item">
         <h3>When are IES files available?</h3>
-        <p>After the prototype is measured, before production.</p>
+        <p>After the prototype is measured and before production is released. If a supplier only offers files after the order, the measurement is happening too late to change anything.</p>
       </div>
 
       <div class="faq-item">
         <h3>How do I verify photometric data from a supplier?</h3>
-        <p>Ask for the full goniophotometer test report rather than the IES file alone, confirm the lab is accredited and the test date is current, check that the IES file matches the exact model and options, and test a sample on large projects.</p>
+        <p>Ask for the goniophotometer report rather than the IES alone, confirm the laboratory is accredited and the date is current, and hold the file against the exact model and options on your schedule. On a large order, measure a sample.</p>
       </div>
       <div class="faq-item">
         <h3>What is photometric testing?</h3>
-        <p>Photometric testing measures a luminaire's light output, efficiency, distribution and colour temperature in an accredited laboratory, usually under LM-79. The results become the photometric report and IES file used in DIALux calculations.</p>
+        <p>A luminaire is put into an integrating sphere or under a goniophotometer and measured for output, distribution and colour, normally under LM-79. What comes out is a report plus the IES file, and both belong in the submittal.</p>
       </div>
 
       <div class="faq-item">
         <h3>What is an IES file used for?</h3>
-        <p>An IES file describes how a luminaire distributes light in space. Designers import it into DIALux, Relux or AGi32 to calculate lux, uniformity and UGR for the actual fixture instead of a generic assumption.</p>
+        <p>It is what lets a designer calculate lux, uniformity and glare for the actual fixture instead of a generic assumption. Without it, every number on the drawing is an opinion with a decimal point.</p>
       </div>
 
       <div class="faq-item">
         <h3>What is the difference between LM-79 and LM-80?</h3>
-        <p>LM-79 is a single-point measurement of a complete luminaire &mdash; lumens, efficacy, colour and distribution. LM-80 measures LED source lumen maintenance over time and supports a lifetime claim when combined with TM-21 extrapolation.</p>
+        <p>LM-79 is one measurement of a complete luminaire at one moment: lumens, efficacy, colour and distribution. LM-80 follows the LED source over thousands of hours at controlled temperatures, and only becomes a lifetime statement when TM-21 projects it.</p>
       </div>
 
       <div class="faq-item">
         <h3>How can I tell if an IES file is genuine?</h3>
-        <p>Check that the file lists the exact model, CCT and CRI, matches the datasheet lumens within tolerance, has a realistic polar curve, and comes with an LM-79 report from an accredited laboratory. A file with no report behind it should be treated as marketing data.</p>
+        <p>Look for the exact model, CCT and CRI inside the file, lumens that agree with the datasheet, a polar curve with a believable shape, and a report from an accredited laboratory behind it. A file with nothing behind it is marketing material.</p>
       </div>
 
       <div class="faq-item">
         <h3>Can I use a generic IES file for a similar fixture?</h3>
-        <p>No &mdash; a generic file can misstate beam angle, intensity and UGR, especially for asymmetric and wall-wash optics. If the exact model is not available, require a measured file or select a fixture that has one.</p>
+        <p>Not on anything you will be held to. A generic file misstates beam angle, intensity and glare, and asymmetric and wall-wash optics are where it goes wrong most quietly. If the exact model has no file, require one or pick another fixture.</p>
       </div>
 
       <div class="faq-item">
         <h3>Which photometric tests should be requested for a GCC submittal?</h3>
-        <p>LM-79 for output, efficacy, CCT, CRI and distribution; LM-80 and TM-21 for lifetime; IP/IK reports for exterior or wet locations; and IEC 60598 / CB safety reports where certification applies.</p>
+        <p>LM-79 for output, efficacy, colour and distribution; LM-80 with TM-21 wherever a lifetime figure appears; IP and IK reports for exterior or wet positions.</p>
+        <p>Add IEC 60598 and CB safety evidence where certification applies, and check that every document names the model you are shipping rather than the family it belongs to.</p>
       </div>
 
       <div class="faq-item">
         <h3>What is the difference between an IES file and an LDT file?</h3>
-        <p>Both describe the light distribution for a fixture. IES is the North American format widely used in DIALux and most GCC submittals; LDT is the EULUMDAT format common in European design practice. Ask for the format your consultant uses and confirm it belongs to the exact model and optics.</p>
+        <p>Nothing optical. Both describe the same distribution; IES is the North American container that DIALux and most GCC submittals expect, and LDT is the EULUMDAT container common in European practice. Ask for the one your consultant reads, and confirm it belongs to the exact optic.</p>
       </div>
 
       <div class="faq-item">
         <h3>What do LM-80 and TM-21 cover that LM-79 does not?</h3>
-        <p>LM-79 measures the complete fixture at one point in time for lumens, efficacy, colour and distribution. LM-80 tests the LED source lumen maintenance over thousands of hours at controlled temperatures, and TM-21 projects that data to 25,000&ndash;50,000 hours. None of them covers driver life.</p>
+        <p>Time. LM-79 measures a complete fixture once; LM-80 watches the LED source decline over thousands of hours at controlled temperatures, and TM-21 turns that into a projection.</p>
+        <p>Neither of them covers the driver, which is the part that fails first in a Gulf ceiling void.</p>
       </div>
 
       <div class="faq-item">
         <h3>How old can a photometric report be for a GCC submittal?</h3>
-        <p>The report must be issued for the exact model, CCT, CRI and optics on the schedule; check the project submittal requirements for how recent it must be. If a driver, LED board or optic changes, the previous report no longer describes the delivered fixture.</p>
+        <p>It has to describe the build you are shipping, so the date matters less than the configuration. If the driver, the LED board or the optic has changed since the test, the report is now about a different luminaire and should be reissued.</p>
       </div>
     </div>
   </article>
 
     <!-- GCC Certification & Specification Cluster cross-links -->
     <aside class="related-cluster">
-      <h2>Related: GCC Lighting Certification & Specification</h2>
+      <h2>Related: GCC Lighting Certification &amp; Specification</h2>
       <ul class="related-cluster-list">
           <li><a href="/certifications.html">Certifications Overview</a></li>
           <li><a href="/certifications-resources.html">Certification Resources Hub</a></li>
@@ -318,12 +303,12 @@ dateModified: "2026-12-19"
           <li><a href="/blog/saso-2902-complete-guide.html">SASO 2902 Energy Efficiency Complete Guide</a></li>
       </ul>
     </aside>
-    <!-- Decision block: budget band / lead time / inputs -->
+    <!-- Decision block: budget band / programme / inputs -->
     <aside class="article-decision">
-      <h2 class="article-decision-title">Budget band, lead time and required inputs</h2>
+      <h2 class="article-decision-title">Budget band, programme and required inputs</h2>
       <ul class="article-decision-list">
-        <li><span class="article-decision-label">Budget band</span><span class="article-decision-value">Specification tiers rather than one flat price — entry, mid and premium tiers differ mainly in driver brand, optic quality, CRI, finish and dimming protocol. Most GCC architectural projects sit in the mid tier, with premium reserved for feature areas.</span></li>
-        <li><span class="article-decision-label">Lead time</span><span class="article-decision-value">Typical programme: 2–3 weeks for shop drawings and sample approval, 4–6 weeks for production, then 2–3 weeks for inspection and sea-freight booking. Bespoke items sit at the longer end.</span></li>
+        <li><span class="article-decision-label">Budget band</span><span class="article-decision-value">Specification tiers rather than one flat figure &mdash; entry, mid and premium differ mainly in driver brand, optic quality, CRI, finish and dimming protocol. Most GCC architectural projects sit in the mid tier, with premium reserved for feature areas.</span></li>
+        <li><span class="article-decision-label">Programme</span><span class="article-decision-value">The sequence is drawings and sample approval, then production, then inspection and freight booking. Bespoke items sit at the long end, and the date that matters is the one agreed after the mock-up is signed.</span></li>
         <li><span class="article-decision-label">What we need from you</span><span class="article-decision-value">Reflected ceiling plan or lighting layout, mounting details, target lux levels or a DIALux file, CCT and CRI, finish reference, quantities, and the destination port or city.</span></li>
       </ul>
       <div class="article-decision-actions">
@@ -337,10 +322,9 @@ dateModified: "2026-12-19"
   <section class="article-cta-section">
     <div class="container article-cta-inner">
       <h2>Specifying a project?</h2>
-      <p>Send us your plans &mdash; our engineering team will add our fixtures, run DIALux calculations, and return a completed specification package with IES files and Revit families.</p>
+      <p>Send the drawings and we will put our fixtures into them, run the calculation at the maintenance factor you will actually live with, and return the schedule with the IES files and Revit families attached to each line rather than to a family.</p>
       <a href="../start-project.html" class="btn btn-primary">Start Your Specification &rarr;</a>
     </div>
   </section>
 
 <!-- Footer -->
-

@@ -126,3 +126,19 @@ node scripts/voice-audit.js --only blog/<slug>.html
 A page is done when its score drops by at least a third, no banned phrase is introduced, and
 `npm run build && npm run gate` still pass. Score alone is not proof: read the page once,
 out loud, before it ships.
+
+### Do not lose the FAQ marker
+
+`build/jsonld.js` finds a page's FAQ block by looking for a `<section class="…faq…">`, a
+`.section-label` that says FAQ, or a heading that contains "FAQ", "Frequently asked" or
+"الأسئلة الشائعة". A rewritten heading like "Questions that come back at submittal" looks
+better and silently drops the FAQPage schema — the page then ships with either no questions
+structured or, worse, a canned set from `faq: true` that does not match the page.
+
+Rewrite the back half of the heading, keep the marker:
+
+- `Frequently asked: what comes back at submittal`
+- `Frequently asked, before the first mock-up`
+- `الأسئلة الشائعة: ما يعود في كل تقديم`
+
+`npm run gate` catches the mismatch, so run it before believing any rewrite is finished.
