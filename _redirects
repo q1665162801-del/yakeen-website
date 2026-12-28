@@ -543,6 +543,10 @@
 # DIALux calculation guide → merged into blog article
 /resources/dialux-lighting-calculation-guide.html /blog/lighting-calculations-dialux            301
 /resources/dialux-lighting-calculation-guide      /blog/lighting-calculations-dialux            301
+# Arabic guide had no content the blog article did not already carry, and split
+# the same AR query set across two URLs (GSC: 60 impressions at 6.3 vs 12 at 5.1).
+/resources/dialux-lighting-calculation-guide-ar.html /blog/lighting-calculations-dialux-ar      301
+/resources/dialux-lighting-calculation-guide-ar      /blog/lighting-calculations-dialux-ar      301
 
 # SASO 2902 compliance checklist → merged into complete guide
 /resources/saso-2902-compliance-checklist.html    /blog/saso-2902-complete-guide                301

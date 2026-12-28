@@ -1,13 +1,13 @@
 ---
-title: "DIALux Calculation: 300 Lux Example + UGR Check (2026)"
-description: "Worked DIALux calculation for a 6 × 4 m office at 300 lux: real inputs, fixture table, UGR and U0 checks, plus the four settings that change results."
+title: "DIALux Calculation: 300 Lux, UGR & Maintenance Factor"
+description: "Worked DIALux calculation for a 6 × 4 m office at 300 lux: fixture count, uniformity, UGR and maintenance factor, re-run with a real 1,420 lm downlight."
 navVariant: "transparent"
 lang: "en"
 ogImage: "https://www.yakeenlighting.com/images/blog/lighting-calculations-dialux.jpg"
 canonical: "https://www.yakeenlighting.com/blog/lighting-calculations-dialux.html"
 type: "article"
 datePublished: "2026-05-25"
-dateModified: "2026-12-19"
+dateModified: "2026-12-28"
 ---
 <!-- Article Hero -->
   <section class="article-hero">
@@ -345,6 +345,53 @@ dateModified: "2026-12-19"
 </table>
 
 <p>For the sizing of decorative fixtures in the same model, see <a href="/blog/chandelier-size-ceiling-height-guide">chandelier size and ceiling height</a>. For the photometric data behind the numbers, see <a href="/blog/photometric-testing-ies-files">photometric data and IES files</a>. All planning values are also collected in the <a href="/resources/gcc-lighting-reference">GCC lighting reference data</a> page.</p>
+
+<h3 id="real-fixture">Step 7 &mdash; swap in a real fixture from the schedule</h3>
+
+<p>Every number above uses a generic 24 W, 2,400 lm downlight. Real schedules rarely land on round numbers, so the same room is worth running once with a fixture from an actual catalogue &mdash; <a href="../products/downlights/recessed-downlight-75mm.html">YK-DL-075-10</a>, the Φ75 platform whose measured photometry we publish. It delivers 1,420 lm at 12 W with CRI 90, and its 36&deg; optic gives a utilisation factor of 0.62 at this room index (k = 1.07), lower than a wide-body fixture because a narrower distribution puts less light on the walls.</p>
+
+<table class="compare-table">
+  <thead>
+    <tr>
+      <th>Option</th>
+      <th>&Phi; (lm)</th>
+      <th>W</th>
+      <th>UF</th>
+      <th>N</th>
+      <th>Grid</th>
+      <th>Predicted average</th>
+      <th>Load / LPD</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Generic 24 W downlight</td>
+      <td>2,400</td>
+      <td>24</td>
+      <td>0.55</td>
+      <td>8</td>
+      <td>4 &times; 2</td>
+      <td>308 lux</td>
+      <td>192 W / 8.0 W/m&sup2;</td>
+    </tr>
+    <tr>
+      <td>YK-DL-075-10, 36&deg;, CRI 90</td>
+      <td>1,420</td>
+      <td>12</td>
+      <td>0.62</td>
+      <td>12</td>
+      <td>4 &times; 3</td>
+      <td>308 lux</td>
+      <td>144 W / 6.0 W/m&sup2;</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>N = (300 &times; 24) &divide; (1,420 &times; 0.62 &times; 0.70) = 7,200 &divide; 616 = 11.7, so 12 fixtures on a 4 &times; 3 grid at 1.5 m &times; 1.33 m. Back-check: (12 &times; 1,420 &times; 0.62 &times; 0.70) &divide; 24 = 308 lux. Same average as the eight-fixture scheme, 25 % less connected load, and a tighter grid &mdash; which is also what lifts uniformity on a 3 m ceiling.</p>
+
+<p>That is the trade the lumen method exposes in one line: more, weaker fixtures on a wider beam use less power and light the room more evenly, as long as the ceiling can take the extra apertures. Twelve 75 mm cutouts in 24 m&sup2; is one per 2 m&sup2;, which is normal for 300 lux from downlights &mdash; and the reason the same 12-fixture grid with a 24 W fixture would push the room to about 460 lux.</p>
+
+<p>The glare check does not change with the count. At 36&deg; this platform holds UGR below 19 at 0.70/0.50/0.20 reflectances, so the eight- and twelve-fixture schemes both pass on the same optic; the per-optic UGR table on the <a href="../products/downlights/recessed-downlight-75mm.html">model page</a> is what to quote at review.</p>
 
 <h2 id="hand-vs-evo">Hand calculation vs DIALux: what each one is for</h2>
 
