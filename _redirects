@@ -368,7 +368,7 @@
 /faq/* /faq 301
 
 # Cases
-/cases/* /projects/ 301
+/cases/* /projects 301
 
 # --- 旧产品 URL 格式补充 ---
 
