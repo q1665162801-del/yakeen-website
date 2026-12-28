@@ -195,7 +195,9 @@ function buildPage(pagePath, templates, buildAssets = {}) {
       else name = part.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
 
       accumPath += '/' + part;
-      const itemUrl = isLast ? null : SITE_BASE + accumPath.replace(/\.html$/, '').replace(/\/index$/, '/');
+      // SITE_BASE already ends with "/", so drop the leading slash or every
+      // directory breadcrumb ships as "https://site//solutions".
+      const itemUrl = isLast ? null : SITE_BASE + accumPath.replace(/\.html$/, '').replace(/\/index$/, '/').replace(/^\//, '');
       breadcrumbItems.push({ name, url: itemUrl });
     }
     // Fix last item: use page title, no URL (current page)
