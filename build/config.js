@@ -100,7 +100,10 @@ const ROOT_FILES = [
 
 // Analytics — third-party IDs. Empty string = provider disabled, zero bytes shipped.
 const ANALYTICS = {
-  ga4MeasurementId: 'G-1H38J762Z4',       // Google Analytics 4 — GA4 property "Yakeen Lighting" web stream
+  // Google Analytics 4 — this is the stream the site owner can actually open.
+  // The previous ID (G-1H38J762Z4) belonged to an account nobody could access,
+  // so every hit was landing in a property no one could read.
+  ga4MeasurementId: 'G-65J2K64QPD',
   clarityProjectId: '',       // Microsoft Clarity — e.g. 'abcdefghij'
   cloudflareBeaconToken: '',  // Cloudflare Web Analytics — beacon token
 };
