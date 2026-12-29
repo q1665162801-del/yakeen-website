@@ -12,7 +12,10 @@ const path = require('path');
 
 const DIST = path.join(__dirname, '..', 'dist');
 const SITE = 'https://www.yakeenlighting.com';
-const MAX_PER_PAGE = 6000;
+// 6000 会切掉 96% 页面的中后段（2026-12-29 发现：hospitality 正文 3.9 万字符，
+// 真实项目案例在后段全部丢失，AI 语料里只剩页面开头）。20000 仍漏掉 hospitality。
+// llms-full 的定位就是全文语料，因此不再实际截断，只留一个防御性的异常上限。
+const MAX_PER_PAGE = 100000;
 
 const SKIP = new Set([
   'thank-you.html', 'offline.html', '404.html', 'admin.html', 'studio.html',
