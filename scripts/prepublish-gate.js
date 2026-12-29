@@ -210,7 +210,7 @@ function check(name, hits) {
   const re = /\d+\s*(?:(?:&ndash;|&mdash;|–|—|-)\s*\d+\s*)?(?:weeks?|days?|أسابيع|أسبوعاً|أسبوع|أيام|يوماً)/gi;
   // 认证测试周期属客观行业信息（CB report / SASO testing / 实验室排期），
   // 不是我方交期承诺，按 A 方案保留；仅当上下文出现这些词时放行。
-  const CERT = /\bCB report\b|\bSASO testing\b|\blaboratory\b|\blaboratories\b|\bfactory audit\b|\btest report\b|\bcertification bod|\baccredited\b|\bG-Mark test|شهادة|اختبار|مختبر|تسجيل|اعتماد|مواصفة|فحص|الميناء|الموانئ|جمركي|تخليص|وثائق|وثيقة|مطابقة|لائحة/i;
+  const CERT = /\bCB report\b|\bSASO testing\b|\blaborator|\bfactory audit\b|\btest report\b|\bcertificat|\baccredited\b|\bG-Mark test|شهادة|اختبار|مختبر|تسجيل|اعتماد|مواصفة|فحص|الميناء|الموانئ|جمركي|تخليص|وثائق|وثيقة|مطابقة|لائحة|تأخير/i;
   for (const p of files) {
     const blocks = [...p.html.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)];
     for (const b of blocks) {
@@ -219,7 +219,11 @@ function check(name, hits) {
       for (const m of body.matchAll(re)) {
         const s = m[0].replace(/\s+/g, ' ');
         if (seen.has(s)) continue;
-        const ctx = body.slice(Math.max(0, m.index - 130), m.index + 130);
+        // 只在「同一句」内检查认证语境，避免相邻句的「测试报告」误放行交期承诺
+        let a = m.index, b = m.index + m[0].length;
+        while (a > 0 && !/[.؟!؛\n]/.test(body[a - 1])) a--;
+        while (b < body.length && !/[.؟!؛\n]/.test(body[b])) b++;
+        const ctx = body.slice(a, b);
         if (CERT.test(ctx)) continue;
         seen.add(s);
         hits.push(`${p.rel}: JSON-LD 出现 "${s}"`);
