@@ -201,6 +201,34 @@ function check(name, hits) {
   check('阿语术语（标准号拉丁写法）', hits);
 }
 
+// 7. 结构化数据交期周数（2026-12-29 新增）
+// 正文删掉交期后，FAQPage schema 可能因手写 JSON-LD 或旧模板残留而不同步。
+// Google 直接抓 JSON-LD，残留等于把交期公开承诺出去，且客户截图无法解释。
+// 正文与 schema 必须同时为零，故在门禁设卡。
+{
+  const hits = [];
+  const re = /\b\d+\s*(?:(?:&ndash;|&mdash;|–|—|-)\s*\d+\s*)?(?:weeks?|days?)\b/gi;
+  // 认证测试周期属客观行业信息（CB report / SASO testing / 实验室排期），
+  // 不是我方交期承诺，按 A 方案保留；仅当上下文出现这些词时放行。
+  const CERT = /\bCB report\b|\bSASO testing\b|\blaboratory\b|\blaboratories\b|\bfactory audit\b|\btest report\b|\bcertification bod|\baccredited\b|\bG-Mark test/i;
+  for (const p of files) {
+    const blocks = [...p.html.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)];
+    for (const b of blocks) {
+      const body = b[1];
+      const seen = new Set();
+      for (const m of body.matchAll(re)) {
+        const s = m[0].replace(/\s+/g, ' ');
+        if (seen.has(s)) continue;
+        const ctx = body.slice(Math.max(0, m.index - 130), m.index + 130);
+        if (CERT.test(ctx)) continue;
+        seen.add(s);
+        hits.push(`${p.rel}: JSON-LD 出现 "${s}"`);
+      }
+    }
+  }
+  check('结构化数据无交期周数', hits);
+}
+
 console.log('\n🚦 发布前门禁（dist）\n' + '='.repeat(50));
 let pass = 0, fail = 0;
 for (const r of results) {
