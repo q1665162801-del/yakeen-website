@@ -233,6 +233,37 @@ function check(name, hits) {
   check('结构化数据无交期周数', hits);
 }
 
+// 8. Product 结构化数据必填字段（2026-12-29 GSC 报错后新增）
+// 空壳 {"@type":"Product","@id":"..."} 会被 Google 当成缺 name/image 的实体，
+// 触发「产品摘要」严重错误并导致页面无法出现在搜索结果。@id 引用不应带 @type。
+{
+  const hits = [];
+  const walkObj = (o, rel, p) => {
+    if (!o || typeof o !== 'object') return;
+    if (Array.isArray(o)) { o.forEach((x, i) => walkObj(x, rel, p + '[' + i + ']')); return; }
+    const t = o['@type'];
+    const ts = Array.isArray(t) ? t : (t ? [t] : []);
+    if (ts.includes('Product')) {
+      const miss = [];
+      if (!o.name || !String(o.name).trim()) miss.push('name');
+      if (!o.image) miss.push('image');
+      if (miss.length) hits.push(`${rel}: Product${p} 缺 ${miss.join('/')}`);
+    }
+    for (const k of Object.keys(o)) {
+      if (k === '@type') continue;
+      walkObj(o[k], rel, p + '.' + k);
+    }
+  };
+  for (const p of files) {
+    for (const b of p.html.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)) {
+      let data;
+      try { data = JSON.parse(b[1].trim()); } catch (e) { continue; }
+      walkObj(data, p.rel, '');
+    }
+  }
+  check('Product 结构化数据必填字段', hits);
+}
+
 console.log('\n🚦 发布前门禁（dist）\n' + '='.repeat(50));
 let pass = 0, fail = 0;
 for (const r of results) {

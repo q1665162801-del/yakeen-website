@@ -402,7 +402,12 @@ function buildPageSchema(fm, base) {
     // Arabic pages stay variant-free until the Arabic platform table ships, so
     // the structured data never describes models that are not visible on that page.
     if (fm.lang !== 'ar') {
-      for (const variant of buildPlatformVariants(fm.canonical)) schemas.push(variant);
+      for (const variant of buildPlatformVariants(fm.canonical)) {
+        // Google 要求 Product 必须带 image，否则「产品摘要」报错（门禁第 8 条）。
+        // 变体沿用所属系列的页面主图，不另造图。
+        if (!variant.image) variant.image = absUrl(fm.ogImage);
+        schemas.push(variant);
+      }
     }
     }
   }
