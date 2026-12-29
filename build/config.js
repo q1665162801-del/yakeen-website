@@ -100,10 +100,10 @@ const ROOT_FILES = [
 
 // Analytics — third-party IDs. Empty string = provider disabled, zero bytes shipped.
 const ANALYTICS = {
-  // Google Analytics 4 — this is the stream the site owner can actually open.
-  // The previous ID (G-1H38J762Z4) belonged to an account nobody could access,
-  // so every hit was landing in a property no one could read.
-  ga4MeasurementId: 'G-65J2K64QPD',
+  // Google Analytics 4 — confirmed by the site owner 2026-12-29: this is the
+  // property that already holds the December data (1,138 users / 4,437 events).
+  // G-65J2K64QPD is a separate empty property and must not be used.
+  ga4MeasurementId: 'G-1H38J762Z4',
   clarityProjectId: '',       // Microsoft Clarity — e.g. 'abcdefghij'
   cloudflareBeaconToken: '',  // Cloudflare Web Analytics — beacon token
 };
