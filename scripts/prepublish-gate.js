@@ -207,10 +207,10 @@ function check(name, hits) {
 // 正文与 schema 必须同时为零，故在门禁设卡。
 {
   const hits = [];
-  const re = /\b\d+\s*(?:(?:&ndash;|&mdash;|–|—|-)\s*\d+\s*)?(?:weeks?|days?)\b/gi;
+  const re = /\d+\s*(?:(?:&ndash;|&mdash;|–|—|-)\s*\d+\s*)?(?:weeks?|days?|أسابيع|أسبوعاً|أسبوع|أيام|يوماً)/gi;
   // 认证测试周期属客观行业信息（CB report / SASO testing / 实验室排期），
   // 不是我方交期承诺，按 A 方案保留；仅当上下文出现这些词时放行。
-  const CERT = /\bCB report\b|\bSASO testing\b|\blaboratory\b|\blaboratories\b|\bfactory audit\b|\btest report\b|\bcertification bod|\baccredited\b|\bG-Mark test/i;
+  const CERT = /\bCB report\b|\bSASO testing\b|\blaboratory\b|\blaboratories\b|\bfactory audit\b|\btest report\b|\bcertification bod|\baccredited\b|\bG-Mark test|شهادة|اختبار|مختبر|تسجيل|اعتماد|مواصفة|فحص|الميناء|الموانئ|جمركي|تخليص|وثائق|وثيقة|مطابقة|لائحة/i;
   for (const p of files) {
     const blocks = [...p.html.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)];
     for (const b of blocks) {
