@@ -387,8 +387,10 @@ function buildPageSchema(fm, base) {
       product.sku = fm.sku;
       product.model = fm.sku;
     }
+    // 只保留 @id 引用，不写 @type：带 @type 的空对象会被 Google 当成
+    // 缺 name/image 的 Product 实体，触发「产品摘要」严重错误（2026-12-29 GSC 报告）。
     if (fm.familyUrl) {
-      product.isVariantOf = { '@type': 'Product', '@id': fm.familyUrl + '#product' };
+      product.isVariantOf = { '@id': fm.familyUrl + '#product' };
     }
     schemas.push(product);
 

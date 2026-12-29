@@ -158,7 +158,7 @@ function buildPlatformVariants(canonical) {
         model: r.code,
         category: 'Architectural Lighting Fixtures',
         brand: { '@type': 'Brand', name: 'Yakeen Lighting' },
-        isVariantOf: { '@type': 'Product', '@id': parentId },
+        isVariantOf: { '@id': parentId },
         hasCertification: [
           'SASO 2902 Energy Efficiency Certified',
           'GCC G-Mark Conformity',
