@@ -79,6 +79,83 @@ Structures:
   a real project type we have supplied, described without identifying the client.
 - Photometric claims come from the platform table on the page; do not add new ones.
 
+## The four principles that got us here — do not forget again
+
+This section was added on 2026-12-29, after the first full rewrite pass shipped and the GSC
+data came back. The rewrite did what it was told: the site reads better. But it broke CTR on
+two of our biggest pages (0.7%–1.0% on pages ranking 8–9, where 3–5% is normal). Four mistakes
+were made, each traceable to one of the four rules below. Treat this section as mandatory.
+
+### 1. Title is not body copy. Two different jobs, two different rules.
+
+Body copy is for a reader who already clicked. Title is for a stranger on a SERP deciding
+whether to click at all. They obey opposite rules and must be written by two different passes.
+
+- Body copy: human voice, scene, refusal, rhythm. Banned phrases apply here.
+- Title: the search term first, intent second, the brand or number last. No commentary voice.
+
+Banned titles (commentary voice, written from the reader's perspective):
+
+> "A DIALux Calculation Is a Claim You Have to Defend"
+> "Restaurant Lighting: Four Briefs in One Room"
+
+Why these fail: the searcher typed "dialux calculation", not "thoughts on calculation
+reports". The title looks like an essay, not an answer. CTR 0.7% on page position 9 is the
+symptom.
+
+Required title shape (search term first, intent second):
+
+> "DIALux Calculation: Grid, Maintenance Factor, False Light at Review"
+> "Restaurant and F&B Lighting Design: Scenes, Dimming, Lux by Zone"
+
+Rule of thumb: if the title would work as the name of an opinion column, it is wrong.
+
+### 2. Rewrite from data, not from intuition. Read GSC first.
+
+Every rewrite starts with one question for the page: *what query brings us impressions, what
+is our current position, what is our current CTR?*
+
+- If position ≤ 12 and CTR < 2%: the page is already on page one. The job is to lift CTR.
+  Do not touch the body. Rewrite the title and description only.
+- If position > 20: the job is ranking. Rewrite the body, keep the search term visible in
+  h1/h2.
+- If impressions < 50 for the page overall: it is new content. Voice rules apply fully.
+
+Do not rewrite a page on gut feeling. The data decides which of the three jobs this is.
+
+### 3. GCC buyers, not English-language wanderers. US / IN / BR impressions are noise.
+
+The site sells to lighting designers, MEP consultants and fit-out contractors in Riyadh,
+Jeddah, Dubai, Doha, Kuwait, Muscat, Manama. Anyone searching from the US, India or Brazil
+for a generic term like "architectural lighting" is a browsing teacher or a student, not a
+procurement lead.
+
+- Optimise the page for the buyer query: certification terms, supplier terms, region terms,
+  contract-stage questions ("how long does it take", "what fails at SABER", "EU vs GCC
+  compliance").
+- Generic concept words ("architectural lighting", "interior design") are secondary. They
+  bring impressions but no leads.
+- A page ranking #30 for "architectural lighting" with 268 impressions and 0 clicks is not
+  a win. A page ranking #8 for "hospitality lighting suppliers" with 20 impressions and 1
+  click is a win.
+
+CTR and ranking numbers are only meaningful when filtered to GCC. The 2026-12-28 GSC export
+showed 1,727 impressions from the US against 682 from Saudi Arabia — that imbalance is
+exactly what this principle is here to correct.
+
+### 4. Procurement intent, not designer commentary.
+
+GCC buyers are not looking for design essays. They are looking for the next number on a
+submittal.
+
+- Use their vocabulary: "supplier", "certification", "submittal", "datasheet", "test
+  report", "SABER", "ESMA", "SASO", "MOIAT".
+- Do not use designer commentary: "a claim you have to defend", "the mismatch is the whole
+  argument", "four briefs in one room". That language fits a magazine essay, not a
+  procurement document.
+- When in doubt, write the page as if a consultant is defending the page to a quantity
+  surveyor. Every paragraph should help them win the argument, not sound pretty.
+
 ## Before / after
 
 Product short answer, now:
