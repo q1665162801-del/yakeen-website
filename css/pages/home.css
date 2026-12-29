@@ -132,6 +132,15 @@ body#yakeen-page .section-lead--home-light {
   color: rgba(245, 240, 227, 0.65);
 }
 
+/* A stat whose "number" is a standard name rather than a digit ("SASO 2902").
+   The display size is tuned for 1–2 glyphs; a 9-character string would push
+   the row wider than the container and squeeze the other three stats. */
+.hero-stat__num--text {
+  font-size: clamp(1rem, 1.45vw, 1.3rem);
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+}
+
 /* Four stats at the desktop gutter (36px each side) need 288px of padding
    before a single glyph fits on a 390px phone — the Arabic labels were
    breaking mid-word ("المهندسي / ن"). Two per row on mobile, and let words
